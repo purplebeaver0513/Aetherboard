@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 start
+> node server.js
+
+Aetherboard Online listening on http://0.0.0.0:8080

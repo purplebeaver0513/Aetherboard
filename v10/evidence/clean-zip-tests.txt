@@ -1,0 +1,368 @@
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test
+> npm run test:rules && npm run test:server && npm run test:commands && npm run test:client && npm run test:http && npm run test:art
+
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:rules
+> node tests/rules-test.mjs
+
+V9 shared rules passed: 56 spirits; 8 types; 1,000 connected/mirrored three-round arenas; seeded bans; affinities; zero-safe charge limits.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:server
+> node tests/server-smoke-test.mjs
+
+Aetherboard V9 matchmaking and private-lobby server smoke test passed.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:commands
+> node tests/commander-server-test.mjs
+
+V9 commander server validation passed: 6 rounds, per-round/match caps, independent players, idempotence, locked AOE, reconnect replay.
+[{"round":1,"freezeLeft":4,"aoeLeft":2},{"round":2,"freezeLeft":3,"aoeLeft":1},{"round":3,"freezeLeft":2,"aoeLeft":0},{"round":4,"freezeLeft":1,"aoeLeft":0},{"round":5,"freezeLeft":0,"aoeLeft":0},{"round":6,"freezeLeft":0,"aoeLeft":0}]
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:client
+> node --test tests/client-compat-test.mjs
+
+TAP version 13
+# Subtest: expedition: each unfinished draft pick survives save/reload
+ok 1 - expedition: each unfinished draft pick survives save/reload
+  ---
+  duration_ms: 23.993066
+  type: 'test'
+  ...
+# Subtest: endless: each unfinished draft pick survives save/reload
+ok 2 - endless: each unfinished draft pick survives save/reload
+  ---
+  duration_ms: 15.590733
+  type: 'test'
+  ...
+# Subtest: hardcore: each unfinished draft pick survives save/reload
+ok 3 - hardcore: each unfinished draft pick survives save/reload
+  ---
+  duration_ms: 15.408299
+  type: 'test'
+  ...
+# Subtest: local Duel: both private starter drafts persist independently
+ok 4 - local Duel: both private starter drafts persist independently
+  ---
+  duration_ms: 28.959371
+  type: 'test'
+  ...
+# Subtest: local Hardcore Duel: both private starter drafts persist independently
+ok 5 - local Hardcore Duel: both private starter drafts persist independently
+  ---
+  duration_ms: 27.450295
+  type: 'test'
+  ...
+# Subtest: online draft continues using its existing private snapshot envelope
+ok 6 - online draft continues using its existing private snapshot envelope
+  ---
+  duration_ms: 5.798234
+  type: 'test'
+  ...
+# Subtest: expedition: a sold-out unlocked shop stays sold out on init
+ok 7 - expedition: a sold-out unlocked shop stays sold out on init
+  ---
+  duration_ms: 7.946699
+  type: 'test'
+  ...
+# Subtest: expedition: a sold-out locked shop stays sold out on init
+ok 8 - expedition: a sold-out locked shop stays sold out on init
+  ---
+  duration_ms: 7.722493
+  type: 'test'
+  ...
+# Subtest: hardcore: a sold-out unlocked shop stays sold out on init
+ok 9 - hardcore: a sold-out unlocked shop stays sold out on init
+  ---
+  duration_ms: 8.899509
+  type: 'test'
+  ...
+# Subtest: hardcore: a sold-out locked shop stays sold out on init
+ok 10 - hardcore: a sold-out locked shop stays sold out on init
+  ---
+  duration_ms: 9.916325
+  type: 'test'
+  ...
+# Subtest: endless: a sold-out unlocked shop stays sold out on init
+ok 11 - endless: a sold-out unlocked shop stays sold out on init
+  ---
+  duration_ms: 7.277404
+  type: 'test'
+  ...
+# Subtest: endless: a sold-out locked shop stays sold out on init
+ok 12 - endless: a sold-out locked shop stays sold out on init
+  ---
+  duration_ms: 6.943743
+  type: 'test'
+  ...
+# Subtest: new installation still initializes its opening shop
+ok 13 - new installation still initializes its opening shop
+  ---
+  duration_ms: 3.99035
+  type: 'test'
+  ...
+# Subtest: a partially purchased saved shop is unchanged
+ok 14 - a partially purchased saved shop is unchanged
+  ---
+  duration_ms: 7.968872
+  type: 'test'
+  ...
+# Subtest: item: planning reconnect retains an unclaimed reward
+ok 15 - item: planning reconnect retains an unclaimed reward
+  ---
+  duration_ms: 4.791262
+  type: 'test'
+  ...
+# Subtest: item: settlement consumes exactly one pending reward and persists it
+ok 16 - item: settlement consumes exactly one pending reward and persists it
+  ---
+  duration_ms: 7.668562
+  type: 'test'
+  ...
+# Subtest: blessing: planning reconnect retains an unclaimed reward
+ok 17 - blessing: planning reconnect retains an unclaimed reward
+  ---
+  duration_ms: 4.588718
+  type: 'test'
+  ...
+# Subtest: blessing: settlement consumes exactly one pending reward and persists it
+ok 18 - blessing: settlement consumes exactly one pending reward and persists it
+  ---
+  duration_ms: 9.482845
+  type: 'test'
+  ...
+# Subtest: market: planning reconnect retains an unclaimed reward
+ok 19 - market: planning reconnect retains an unclaimed reward
+  ---
+  duration_ms: 4.471312
+  type: 'test'
+  ...
+# Subtest: market: settlement consumes exactly one pending reward and persists it
+ok 20 - market: settlement consumes exactly one pending reward and persists it
+  ---
+  duration_ms: 8.086007
+  type: 'test'
+  ...
+# Subtest: reward sequence retains Black Market, Blessing, item order across reconnects
+ok 21 - reward sequence retains Black Market, Blessing, item order across reconnects
+  ---
+  duration_ms: 5.70882
+  type: 'test'
+  ...
+# Subtest: V9 save fixture round-trips without changing roster, economy, maps or exhausted charges
+ok 22 - V9 save fixture round-trips without changing roster, economy, maps or exhausted charges
+  ---
+  duration_ms: 9.427982
+  type: 'test'
+  ...
+# Subtest: save/profile/session namespace and snapshot fields retain the V9 contract
+ok 23 - save/profile/session namespace and snapshot fields retain the V9 contract
+  ---
+  duration_ms: 5.030371
+  type: 'test'
+  ...
+# Subtest: malformed storage fails safely without erasing it; old V7/V8 saves remain untouched
+ok 24 - malformed storage fails safely without erasing it; old V7/V8 saves remain untouched
+  ---
+  duration_ms: 3.919503
+  type: 'test'
+  ...
+# Subtest: replacement socket reclaims its cached room seat
+ok 25 - replacement socket reclaims its cached room seat
+  ---
+  duration_ms: 4.798353
+  type: 'test'
+  ...
+# Subtest: replacement socket does not resume when starting a new queue
+ok 26 - replacement socket does not resume when starting a new queue
+  ---
+  duration_ms: 3.952073
+  type: 'test'
+  ...
+# Subtest: new socket without saved credentials connects without fabricating a resume
+ok 27 - new socket without saved credentials connects without fabricating a resume
+  ---
+  duration_ms: 5.053225
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 325.736577
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:http
+> node --test tests/http-contract-test.mjs
+
+TAP version 13
+# Subtest: /health keeps its JSON contract and no-store response
+ok 1 - /health keeps its JSON contract and no-store response
+  ---
+  duration_ms: 92.945188
+  type: 'test'
+  ...
+# Subtest: / serves the shipped file, not stale content or a replacement entrypoint
+ok 2 - / serves the shipped file, not stale content or a replacement entrypoint
+  ---
+  duration_ms: 11.806192
+  type: 'test'
+  ...
+# Subtest: /index.html serves the shipped file, not stale content or a replacement entrypoint
+ok 3 - /index.html serves the shipped file, not stale content or a replacement entrypoint
+  ---
+  duration_ms: 6.53544
+  type: 'test'
+  ...
+# Subtest: /rules.js serves the shipped file, not stale content or a replacement entrypoint
+ok 4 - /rules.js serves the shipped file, not stale content or a replacement entrypoint
+  ---
+  duration_ms: 2.377168
+  type: 'test'
+  ...
+# Subtest: invite query keeps the same game entrypoint
+ok 5 - invite query keeps the same game entrypoint
+  ---
+  duration_ms: 6.536782
+  type: 'test'
+  ...
+# Subtest: /server.js is not exposed as a public file
+ok 6 - /server.js is not exposed as a public file
+  ---
+  duration_ms: 1.75832
+  type: 'test'
+  ...
+# Subtest: /package.json is not exposed as a public file
+ok 7 - /package.json is not exposed as a public file
+  ---
+  duration_ms: 2.169226
+  type: 'test'
+  ...
+# Subtest: /missing-file.js is not exposed as a public file
+ok 8 - /missing-file.js is not exposed as a public file
+  ---
+  duration_ms: 2.127573
+  type: 'test'
+  ...
+# Subtest: malformed encoded path is rejected without crashing the server
+ok 9 - malformed encoded path is rejected without crashing the server
+  ---
+  duration_ms: 2.73835
+  type: 'test'
+  ...
+# Subtest: encoded directory traversal cannot read a repository file
+ok 10 - encoded directory traversal cannot read a repository file
+  ---
+  duration_ms: 2.071229
+  type: 'test'
+  ...
+# Subtest: /socket keeps the existing WebSocket greeting
+ok 11 - /socket keeps the existing WebSocket greeting
+  ---
+  duration_ms: 5.194537
+  type: 'test'
+  ...
+# Subtest: V10 CSS and art manifest JS are served with matching bytes and MIME
+ok 12 - V10 CSS and art manifest JS are served with matching bytes and MIME
+  ---
+  duration_ms: 5.914949
+  type: 'test'
+  ...
+# Subtest: Every bundled PNG is reachable through the unchanged public server
+ok 13 - Every bundled PNG is reachable through the unchanged public server
+  ---
+  duration_ms: 189.466089
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 387.977286
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:art
+> node --test tests/pixel-art-test.mjs
+
+TAP version 13
+# Subtest: All 56 stable spirit IDs have unique 32x32 RGBA pixel assets
+ok 1 - All 56 stable spirit IDs have unique 32x32 RGBA pixel assets
+  ---
+  duration_ms: 4.359064
+  type: 'test'
+  ...
+# Subtest: Every element, class, item and commander ability has a bundled icon
+ok 2 - Every element, class, item and commander ability has a bundled icon
+  ---
+  duration_ms: 9.19332
+  type: 'test'
+  ...
+# Subtest: All six existing maps have floors; all existing hazards/nodes have textures
+ok 3 - All six existing maps have floors; all existing hazards/nodes have textures
+  ---
+  duration_ms: 0.531218
+  type: 'test'
+  ...
+# Subtest: Backend, shared rules, ports, launchers and deployment configuration match v9.0.1
+ok 4 - Backend, shared rules, ports, launchers and deployment configuration match v9.0.1
+  ---
+  duration_ms: 0.413221
+  type: 'test'
+  ...
+# Subtest: Release 1.0.1 / edition 10 retains save and shared-rules schema 9
+ok 5 - Release 1.0.1 / edition 10 retains save and shared-rules schema 9
+  ---
+  duration_ms: 4.724172
+  type: 'test'
+  ...
+# Subtest: Bundled sprites are used without writing custom overrides or game state
+ok 6 - Bundled sprites are used without writing custom overrides or game state
+  ---
+  duration_ms: 4.662418
+  type: 'test'
+  ...
+# Subtest: Existing user custom images take priority and are safely escaped
+ok 7 - Existing user custom images take priority and are safely escaped
+  ---
+  duration_ms: 4.537492
+  type: 'test'
+  ...
+# Subtest: The prior placeholder path remains valid when art module is unavailable
+ok 8 - The prior placeholder path remains valid when art module is unavailable
+  ---
+  duration_ms: 3.515627
+  type: 'test'
+  ...
+# Subtest: Presentation script neither accesses persistence nor installs timers/gameplay handlers
+ok 9 - Presentation script neither accesses persistence nor installs timers/gameplay handlers
+  ---
+  duration_ms: 1.093271
+  type: 'test'
+  ...
+# Subtest: Art module gracefully falls back from a failed custom sprite
+ok 10 - Art module gracefully falls back from a failed custom sprite
+  ---
+  duration_ms: 0.971328
+  type: 'test'
+  ...
+# Subtest: Static HTML and CSS contain no missing bundled art references
+ok 11 - Static HTML and CSS contain no missing bundled art references
+  ---
+  duration_ms: 4.249528
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 93.563016

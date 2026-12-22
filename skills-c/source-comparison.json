@@ -1,0 +1,66 @@
+{
+  "baseline": "Visual polish B complete archive",
+  "baselineSha256": "d6d530745175c0ca054053a8137b694eb674dc40926b7a9e010a7e9ea20d1bba",
+  "baselineFileCount": 558,
+  "current": "Skills & awakenings C",
+  "unchangedCount": 548,
+  "changedFiles": [
+    "AETHERBOARD_HANDOFF.md",
+    "README.md",
+    "START_HERE_POLISHED.md",
+    "package.json",
+    "public/index.html",
+    "server.js",
+    "tests/animation-art-test.mjs",
+    "tests/helpers/client-harness.mjs",
+    "tests/http-contract-test.mjs",
+    "tests/pixel-art-test.mjs"
+  ],
+  "addedFiles": [
+    "CHANGELOG_SKILLS_C.md",
+    "SKILL_CATALOG.md",
+    "START_HERE_SKILLS.md",
+    "docs/skills-c/Aetherboard_Ultimate_Preview.gif",
+    "docs/skills-c/all-effects.png",
+    "docs/skills-c/all-effects.svg",
+    "docs/skills-c/baseline-tests.txt",
+    "docs/skills-c/product-changes.diff",
+    "docs/skills-c/source-comparison.json",
+    "docs/skills-c/syntax-and-markup.json",
+    "docs/skills-c/tests-final.txt",
+    "public/skill-catalog.js",
+    "public/skill-effects.js",
+    "public/skill-engine.js",
+    "public/skills-gallery.html",
+    "public/skills-gallery.js",
+    "public/skills-theme.css",
+    "tests/fixtures/server-before-skills-c.txt",
+    "tests/fixtures/v10-skills-approved-functions.json",
+    "tests/skills-awakening-test.mjs",
+    "tests/skills-online-test.mjs",
+    "tools/preview_skill_effects.mjs"
+  ],
+  "removedFiles": [],
+  "unchangedExistingPngCount": 420,
+  "unchangedCoreFiles": [
+    "public/rules.js",
+    "Dockerfile",
+    "render.yaml",
+    "START_AETHERBOARD.bat",
+    "start-aetherboard.sh"
+  ],
+  "protectedClientFunctions": {
+    "original": 261,
+    "skillsExceptionsFromPolishB": 12,
+    "cumulativeExceptions": 19,
+    "unchangedOriginal": 242
+  },
+  "serverExceptions": [
+    "skill-catalog import",
+    "sanitizeUnit",
+    "sanitizeSnapshot",
+    "applyHardcoreCasualties"
+  ],
+  "unchangedPublicPngCount": 388,
+  "currentFileCount": 580
+}

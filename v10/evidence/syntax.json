@@ -1,0 +1,22 @@
+[
+  {
+    "file": "server.js",
+    "status": 0,
+    "output": ""
+  },
+  {
+    "file": "public/rules.js",
+    "status": 0,
+    "output": ""
+  },
+  {
+    "file": "public/pixel-art.js",
+    "status": 0,
+    "output": ""
+  },
+  {
+    "file": "/tmp/aetherboard-v10-inline.js",
+    "status": 0,
+    "output": ""
+  }
+]

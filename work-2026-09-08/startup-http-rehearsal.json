@@ -1,0 +1,47 @@
+[
+  {
+    "path": "/health",
+    "status": 200,
+    "type": "application/json; charset=utf-8",
+    "bytes": 74,
+    "body": {
+      "ok": true,
+      "rooms": 0,
+      "matchmaking": {
+        "standard": 0,
+        "hardcore": 0
+      },
+      "uptime": 0
+    }
+  },
+  {
+    "path": "/",
+    "status": 200,
+    "type": "text/html; charset=utf-8",
+    "bytes": 423375
+  },
+  {
+    "path": "/rules.js",
+    "status": 200,
+    "type": "text/javascript; charset=utf-8",
+    "bytes": 38657
+  },
+  {
+    "path": "/pixel-theme.css",
+    "status": 200,
+    "type": "text/css; charset=utf-8",
+    "bytes": 29887
+  },
+  {
+    "path": "/pixel-art.js",
+    "status": 200,
+    "type": "text/javascript; charset=utf-8",
+    "bytes": 6008
+  },
+  {
+    "path": "/assets/pixel/units/cinderCub.png",
+    "status": 200,
+    "type": "image/png",
+    "bytes": 559
+  }
+]

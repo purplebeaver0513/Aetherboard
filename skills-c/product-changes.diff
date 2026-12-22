@@ -1,0 +1,915 @@
+--- polish-b/package.json
++++ skills-c/package.json
+@@ -7,7 +7,7 @@
+   "scripts": {
+     "start": "node server.js",
+     "dev": "node --watch server.js",
+-    "test": "npm run test:rules && npm run test:server && npm run test:commands && npm run test:client && npm run test:http && npm run test:art && npm run test:animation && npm run test:polish",
++    "test": "npm run test:rules && npm run test:server && npm run test:commands && npm run test:client && npm run test:http && npm run test:art && npm run test:animation && npm run test:polish && npm run test:skills && npm run test:skills-online",
+     "test:server": "node tests/server-smoke-test.mjs",
+     "test:rules": "node tests/rules-test.mjs",
+     "test:commands": "node tests/commander-server-test.mjs",
+@@ -15,7 +15,9 @@
+     "test:http": "node --test tests/http-contract-test.mjs",
+     "test:art": "node --test tests/pixel-art-test.mjs",
+     "test:animation": "node --test tests/animation-art-test.mjs",
+-    "test:polish": "node --test tests/visual-polish-test.mjs"
++    "test:polish": "node --test tests/visual-polish-test.mjs",
++    "test:skills": "node --test tests/skills-awakening-test.mjs",
++    "test:skills-online": "node tests/skills-online-test.mjs"
+   },
+   "engines": {
+     "node": ">=22"
+--- polish-b/server.js
++++ skills-c/server.js
+@@ -1,4 +1,6 @@
+ import "./public/rules.js";
++import "./public/skill-catalog.js";
++const SKILLS = globalThis.AetherSkills;
+ const RULES = globalThis.AetherRules;
+ import http from "node:http";
+ import crypto from "node:crypto";
+@@ -376,7 +378,8 @@
+     id,
+     defKey,
+     star: Math.max(1, Math.min(3, Number(raw.star) || 1)),
+-    awakening: ["force", "guard"].includes(raw.awakening) ? raw.awakening : null,
++    awakening: SKILLS.normalizeAwakening(raw.awakening, raw.star || 1),
++    ...(raw.skillChoice === "alternate" ? { skillChoice: "alternate" } : {}),
+     items
+   };
+ }
+@@ -439,7 +442,8 @@
+         id: String(entry.id || `grave_${index}`).slice(0, 80),
+         defKey: String(entry.defKey),
+         star: Math.max(1, Math.min(3, Number(entry.star) || 1)),
+-        awakening: ["force", "guard"].includes(entry.awakening) ? entry.awakening : null,
++        awakening: SKILLS.normalizeAwakening(entry.awakening, entry.star || 1),
++        ...(entry.skillChoice === "alternate" ? { skillChoice: "alternate" } : {}),
+         items,
+         diedRound: Math.max(1, Math.min(9999, Number(entry.diedRound) || 1))
+       };
+@@ -545,6 +549,7 @@
+       defKey: unit.defKey,
+       star: unit.star,
+       awakening: unit.awakening,
++      ...(unit.skillChoice === "alternate" ? { skillChoice: "alternate" } : {}),
+       items: [...(unit.items || [])],
+       diedRound: completedRound
+     });
+--- polish-b/public/index.html
++++ skills-c/public/index.html
+@@ -3016,6 +3016,7 @@
+   <link rel="stylesheet" href="pixel-theme.css?v=1.0.1" />
+   <link rel="stylesheet" href="animated-theme.css?v=1.0.1-animation-a" />
+   <link rel="stylesheet" href="polish-theme.css?v=1.0.1-polish-b" />
++  <link rel="stylesheet" href="skills-theme.css?v=1.0.1-skills-c" />
+   <link rel="icon" href="assets/pixel/ui/crest.png" type="image/png" />
+ </head>
+ <body class="title-open">
+@@ -3034,7 +3035,7 @@
+         <button class="primary-button opening-play" id="openingPlayButton" type="button">PLAY</button>
+         <p>Gather your spirits. Choose your adventure.</p>
+       </div>
+-      <p class="opening-version">Version 10 · 1.0.1 · Visual polish B</p>
++      <p class="opening-version">Version 10 · 1.0.1 · Skills & awakenings C</p>
+     </div>
+   </section>
+ 
+@@ -3051,7 +3052,7 @@
+         <div class="title-nav-brand">
+           <span class="title-nav-mark" aria-hidden="true"><img src="assets/pixel/ui/crest.png" width="32" height="32" alt="" /></span>
+           <span>Aetherboard</span>
+-          <small>v1.0.1 · Version 10 · Polish B</small>
++          <small>v1.0.1 · Version 10 · Skills C</small>
+         </div>
+         <div class="title-nav-actions">
+           <button class="small-button opening-back" id="titleBackButton" type="button">Title screen</button>
+@@ -3261,6 +3262,7 @@
+             <div class="board-zone-label player" id="playerZoneLabel">● Your start</div>
+             <div class="battle-timer" id="battleTimer" hidden>35.0s</div>
+             <div class="board-grid" id="boardGrid" role="grid" aria-label="Battle board"></div>
++            <div class="skill-effect-layer" id="skillEffectLayer" aria-hidden="true"></div>
+             <div class="floating-layer" id="floatingLayer"></div>
+           </div>
+         </div>
+@@ -3348,12 +3350,16 @@
+ 
+   <script src="rules.js?v=1.0.1-polish-b"></script>
+   <script src="pixel-text.js?v=1.0.1-polish-b"></script>
++  <script src="skill-catalog.js?v=1.0.1-skills-c"></script>
++  <script src="skill-engine.js?v=1.0.1-skills-c"></script>
++  <script src="skill-effects.js?v=1.0.1-skills-c"></script>
+   <script src="pixel-art.js?v=1.0.1"></script>
+   <script src="animated-art-data.js?v=1.0.1-animation-a"></script>
+   <script src="animated-art.js?v=1.0.1-animation-a"></script>
+   <script>
+   "use strict";
+   const RULES = globalThis.AetherRules;
++  const SKILLS = globalThis.AetherSkills;
+ 
+   const BOARD_ROWS = 6;
+   const BOARD_COLS = 8;
+@@ -3774,7 +3780,7 @@
+       "app", "brandSubtitle", "hpValue", "goldValue", "levelValue", "levelCap", "xpBar", "roundValue", "roundCap", "modeValue",
+       "soundButton", "helpButton", "newGameButton", "traitList", "battleLog", "streakLabel",
+       "roundTitle", "roundSubtitle", "phasePill", "phaseText", "boardWrap", "boardGrid",
+-      "floatingLayer", "battleTimer", "formationInfo", "autoPlaceButton", "speedButton",
++      "skillEffectLayer", "floatingLayer", "battleTimer", "formationInfo", "autoPlaceButton", "speedButton",
+       "battleButton", "selectedLocation", "selectedCard", "inventoryList", "enemyPowerLabel",
+       "enemyList", "lockButton", "xpButton", "rerollButton", "shopList", "benchList",
+       "toastLayer", "modalBackdrop", "modalTitle", "modalSubtitle", "modalBody", "modalActions",
+@@ -3953,8 +3959,12 @@
+   }
+ 
+   function showOpeningChangelog() {
+-    openModal({ title: "Changelog", subtitle: "Version 10 · 1.0.1 · Visual polish B", body: `
++    openModal({ title: "Changelog", subtitle: "Version 10 · 1.0.1 · Skills & awakenings C", body: `
+       <ul class="polish-changelog">
++        <li>Every spirit can equip one of two mana skills. Select your spirit while planning to choose.</li>
++        <li>Renewal heals the two most injured living allies after a mana cast.</li>
++        <li>Ascendance unlocks an elemental ultimate on the first full-mana cast of each battle.</li>
++        <li>Skill-specific pixel effects include beams, chains, blink strikes, wards and healing spells, plus eight ultimate animations.</li>
+         <li>A new landscape title screen. Play opens the familiar Expedition, Endless and multiplayer menu.</li>
+         <li>Damage, healing, shields and battle status popups use crisp pixel lettering.</li>
+         <li>Freeze and area-attack icons now have matching square frames.</li>
+@@ -5555,7 +5565,8 @@
+       id: uid("spirit"),
+       defKey,
+       star,
+-      awakening: extra.awakening || null,
++      awakening: SKILLS.normalizeAwakening(extra.awakening, star),
++      ...(extra.skillChoice === "alternate" ? { skillChoice: "alternate" } : {}),
+       items: Array.isArray(extra.items) ? [...extra.items] : []
+     };
+   }
+@@ -5661,7 +5672,10 @@
+       }
+       unit.id = id;
+       unit.star = clamp(Number(unit.star) || 1, 1, 3);
+-      unit.awakening = ["force", "guard"].includes(unit.awakening) ? unit.awakening : null;
++      unit.awakening = SKILLS.normalizeAwakening(unit.awakening, unit.star);
++      if (unit.skillChoice !== "alternate") delete unit.skillChoice;
++      // Battle-only usage flags never migrate into persistent roster data.
++      delete unit.ultimateUsed;
+       unit.items = Array.isArray(unit.items) ? unit.items.filter(key => ITEM_DEFS[key]).slice(0, 2) : [];
+     }
+     return clean;
+@@ -6416,7 +6430,9 @@
+       if (pos === undefined) pos = [...front, ...back].find(p => !used.has(p));
+       if (pos === undefined) pos = idx;
+       entry.pos = pos;
+-      entry.awakening = entry.star >= 2 ? (rng() < 0.5 ? "force" : "guard") : null;
++      entry.awakening = entry.star >= 2 ? ["force", "guard", "renewal", "ascendance"][Math.floor(rng() * 4)] : null;
++      // Use a stable rotation without consuming another gameplay random draw.
++      if (round >= 4 && (round + idx + def.cost) % 2) entry.skillChoice = "alternate";
+       entry.items = [];
+       entry.scale = endlessScale * (entry.boss ? 1.08 : 1);
+       if (round >= 8 && rng() < Math.min(0.62, 0.18 + round * 0.012)) {
+@@ -6751,6 +6767,8 @@
+   }
+ 
+   function renderBoard() {
++    if (els.skillEffectLayer) els.skillEffectLayer.innerHTML = state.phase === "battle" && combat
++      ? (globalThis.AetherSkillFX?.html(combat.skillEffects, combat.elapsed) || "") : "";
+     if (els.boardWrap?.dataset) els.boardWrap.dataset.artMap = state.mapState?.mapKey || "verdantChasm";
+     ensureBoardCells();
+     globalThis.AetherMotion?.begin(state.phase === "battle" ? combat : null);
+@@ -6840,6 +6858,13 @@
+     });
+   }
+ 
++  function awakeningMarkHtml(unit) {
++    const awakening = SKILLS.awakenings[unit.awakening];
++    if (!awakening) return "";
++    const spent = unit.awakening === "ascendance" && unit.ultimateUsed;
++    return `<span class="unit-awakening-mark ${unit.awakening}${spent ? " spent" : ""}" title="${awakening.name}${unit.awakening === "ascendance" ? (spent ? ": ultimate used this battle" : ": ultimate ready") : ""}">${spent ? "-" : awakening.mark}</span>`;
++  }
++
+   function unitTypeBadgeHtml(def) {
+     const trait = TRAIT_INFO[def.element];
+     return `<span class="unit-type-badge" style="--type-color:${def.colors?.[0] || "#a4c5bc"}" title="${def.element} · ${def.role}">${pixelIconHtml(def.element, trait?.icon || "")}${def.element}</span>`;
+@@ -6860,7 +6885,7 @@
+       <span class="unit-icon">${unitVisualHtml(unit.defKey, def.icon)}</span>
+       ${unitTypeBadgeHtml(def)}
+       <span class="unit-name-tiny">${def.name}</span>
+-      ${unit.awakening ? `<span class="unit-level-badge" title="Awakened">${unit.awakening === "force" ? "⚔" : "◆"}</span>` : ""}
++      ${awakeningMarkHtml(unit)}
+     `;
+     return button;
+   }
+@@ -6912,6 +6937,7 @@
+       <span class="unit-icon">${unitVisualHtml(unit.defKey, def.icon, visual)}</span>
+       ${unitTypeBadgeHtml(def)}
+       <span class="unit-name-tiny">${def.name}</span>
++      ${awakeningMarkHtml(unit)}
+       <span class="status-icons">${status.slice(0, 3).map(icon => `<span>${icon}</span>`).join("")}</span>
+       <span class="health-stack">
+         ${shieldPercent > 0.5 ? `<span class="shield-bar" title="${Math.round(unit.shield)} shield"><span style="width:${shieldPercent}%"></span></span>` : ""}
+@@ -6921,7 +6947,7 @@
+     `;
+     if (visual && globalThis.AetherMotion) {
+       const effect = stunned ? "stun" : actionClass === "cast"
+-        ? (def.role === "Healer" ? "heal" : def.role === "Buffer" ? "shield" : def.element)
++        ? (globalThis.AetherSkillFX ? null : (def.role === "Healer" ? "heal" : def.role === "Buffer" ? "shield" : def.element))
+         : actionClass === "attack" ? "slash" : actionClass === "hit" ? "impact" : null;
+       if (effect) button.insertAdjacentHTML("beforeend", globalThis.AetherMotion.effectHtml(effect, visual.frame));
+     }
+@@ -7061,13 +7087,16 @@
+     const unit = selectedUnit();
+     if (!unit) {
+       els.selectedLocation.textContent = "";
+-      els.selectedCard.innerHTML = `<div class="selected-empty">Select one of your spirits to inspect its ability, equip items, move it, or sell it.</div>`;
++      els.selectedCard.innerHTML = `<div class="selected-empty">Select a spirit to choose 1 of 2 mana skills, inspect its Awakening, equip items, move it, or sell it.</div>`;
+       return;
+     }
+ 
+     const location = findUnitLocation(unit.id);
+     els.selectedLocation.textContent = location?.area === "board" ? "On board" : "On bench";
+     els.selectedCard.innerHTML = unitDetailHtml(unit, false);
++    els.selectedCard.querySelectorAll("[data-skill-choice]").forEach(button => {
++      button.addEventListener("click", () => chooseUnitSkill(unit.id, button.dataset.skillChoice));
++    });
+ 
+     const sellButton = document.createElement("button");
+     sellButton.type = "button";
+@@ -7101,6 +7130,41 @@
+     return `<div class="type-bond-note">${info.icon} <strong>${def.element} Type Bond:</strong> ${message}</div>`;
+   }
+ 
++  function canConfigureSpirit(unitId) {
++    return Boolean(state?.phase === "planning" && state.units?.[unitId]
++      && (state.board.includes(unitId) || state.bench.includes(unitId))
++      && !(state.mode === "online" && state.online?.locked)
++      && !(state.mode === "duel" && state.duel?.ready?.[state.duel.active]));
++  }
++
++  function chooseUnitSkill(unitId, choice) {
++    if (!canConfigureSpirit(unitId) || !["primary", "alternate"].includes(choice)) return false;
++    const unit = state.units[unitId];
++    if (choice === "alternate") unit.skillChoice = "alternate";
++    else delete unit.skillChoice;
++    playSfx("select");
++    renderSelected();
++    saveGame();
++    return true;
++  }
++
++  function unitSkillsHtml(unit, enemy = false) {
++    const loadout = SKILLS.roster[unit.defKey], def = UNIT_DEFS[unit.defKey];
++    const selected = SKILLS.normalizeChoice(unit.skillChoice);
++    const editable = !enemy && canConfigureSpirit(unit.id);
++    const ultimate = loadout.ultimate;
++    return `<div class="skill-choice-heading"><strong>Mana skill</strong><small>Choose 1 of 2</small></div>
++      <div class="skill-choice-list" role="group" aria-label="Mana skill selection">${["primary", "alternate"].map(choice => {
++        const skill = loadout[choice], active = selected === choice;
++        return `<button type="button" class="skill-choice" data-skill-choice="${choice}" aria-pressed="${active}" ${editable ? "" : "disabled"}>
++          ${globalThis.AetherSkillFX?.icon(skill.pattern, def.element) || pixelIconHtml(def.element)}
++          <span><strong>${skill.name}</strong><small>${skill.mana} mana · ${active ? "Equipped" : "Alternative"}</small><p>${skill.text}</p></span>
++        </button>`;
++      }).join("")}</div>
++      <p class="skill-choice-help">${editable ? "Select either card. Switch freely while planning; the equipped skill casts automatically at full mana." : "Skills cast automatically at full mana. Change your own spirit's selection during unlocked planning."}</p>
++      ${unit.awakening === "ascendance" ? `<div class="ultimate-detail"><strong>${ultimate.name}</strong><p>${ultimate.text}</p><small>${ultimate.mana} mana · ${unit.ultimateUsed ? "Used this battle" : "First full-mana cast of each battle"} · replaces one normal cast</small></div>` : ""}`;
++  }
++
+   function unitDetailHtml(unit, enemy = false) {
+     const def = UNIT_DEFS[unit.defKey];
+     const formation = enemy ? (state.enemyPreview || []) : getPlayerFormationUnits();
+@@ -7108,13 +7172,10 @@
+     const blessingKeys = enemy && state.mode === "duel" ? (getDuelOpponentSnapshot()?.blessings || []) : (state.blessings || []);
+     const teamBonuses = isDeployed ? calculateTeamBonuses(formation, blessingKeys) : null;
+     const stats = getUnitPreviewStats({ ...unit, items: unit.items || [] }, teamBonuses);
+-    const awakeningText = unit.awakening === "force"
+-      ? "Primal Force: +20% attack and +22% ability power."
+-      : unit.awakening === "guard"
+-        ? "Adaptive Guard: +25% health and +12 armour."
+-        : unit.star >= 2
+-          ? "This spirit is ready to choose an Awakening."
+-          : "At two stars, this spirit unlocks an Awakening choice.";
++    const awakening = SKILLS.awakenings[unit.awakening];
++    const awakeningText = awakening ? `${awakening.name}: ${awakening.description}`
++      : unit.star >= 2 ? "This spirit is ready to choose one of four Awakenings."
++      : "At two stars, choose Primal Force, Adaptive Guard, Renewal or Ascendance.";
+ 
+     const itemsHtml = (unit.items || []).length
+       ? `<div class="equipped-row">${unit.items.map((key, index) => {
+@@ -7147,7 +7208,7 @@
+         <div class="stat-box"><span>Mana</span><strong>${def.manaMax}</strong></div>
+       </div>
+       ${unitMatchupHtml(def.element)}
+-      <div class="ability-box"><strong>${def.ability}</strong><p>${def.abilityText}</p></div>
++      ${unitSkillsHtml(unit, enemy)}
+       ${typeBondDetailHtml(def, enemy)}
+       <div class="awakening-note">${awakeningText}</div>
+       <div class="stack-rule-note"><strong>Boost rule:</strong> bonuses to the same stat do not add together. The strongest source is used. Elemental Type Bond damage remains its own separate bonus.</div>
+@@ -7161,6 +7222,8 @@
+       defKey: unit.defKey,
+       star: unit.star,
+       awakening: unit.awakening,
++      skillChoice: unit.skillChoice,
++      ultimateUsed: unit.ultimateUsed,
+       items: unit.items,
+       team: unit.team
+     };
+@@ -7383,6 +7446,7 @@
+   function showHelp() {
+     openModal({title:'How to play · Version 10',subtitle:'Draft, position, counter, then choose the right moment to intervene.',body:`<div class="tutorial-grid">
+       <div class="tutorial-step"><strong>Draft from nothing</strong><p>Choose your area attack, then three free starter spirits. Buy more from the shop. Three identical copies merge. Field up to eight as you level.</p></div>
++      <div class="tutorial-step"><strong>Choose your skills</strong><p>Select an owned spirit while planning, then equip one of its two mana skills. At two stars, choose one permanent Awakening: Force, Guard, Renewal healing or Ascendance for a once-per-battle ultimate.</p></div>
+       <div class="tutorial-step"><strong>Read the teams</strong><p>Blue YOU rings are yours; red ENEMY rings are opponents. Focus marks a living enemy for five seconds.</p></div>
+       <div class="tutorial-step"><strong>Use your charges wisely</strong><p>Freeze: 5 uses for the entire match. Chosen area attack: 3 uses. Use at most one of each per round; both can be used in the same fight. Shield and Focus each refresh every round. All actions share a 3.5s cooldown.</p></div>
+       <div class="tutorial-step"><strong>Three-round arenas</strong><p>Arena, weather, obstacles, hazards and mirrored buff nodes reroll after rounds 3, 6, 9 and so on. A new arena appears centrally, then moves into its information chip.</p></div>
+@@ -7512,6 +7576,7 @@
+         defKey: unit.defKey,
+         star: unit.star || 1,
+         awakening: unit.awakening || null,
++        ...(unit.skillChoice === "alternate" ? { skillChoice: "alternate" } : {}),
+         items: [...(unit.items || [])],
+         diedRound: completedRound,
+         id: sourceId
+@@ -8196,41 +8261,34 @@
+     }
+   }
+ 
++  function chooseAwakening(unitId, choice) {
++    const unit = state.units[unitId];
++    if (!canConfigureSpirit(unitId) || !unit || unit.star < 2 || unit.awakening || !SKILLS.awakenings[choice]) return false;
++    unit.awakening = choice;
++    addLog(`${UNIT_DEFS[unit.defKey].name} chose ${SKILLS.awakenings[choice].name}.`, "gold");
++    playSfx("awaken");
++    closeModal(true);
++    render();
++    saveGame();
++    setTimeout(processAwakeningQueue, 0);
++    return true;
++  }
++
+   function showAwakening(unitId) {
+     const unit = state.units[unitId];
+-    if (!unit) return;
+-    const def = UNIT_DEFS[unit.defKey];
++    if (!unit || unit.star < 2 || unit.awakening) return;
++    const def = UNIT_DEFS[unit.defKey], ultimate = SKILLS.roster[unit.defKey].ultimate;
+     const body = document.createElement("div");
+-    body.className = "choice-grid";
+-    body.innerHTML = `
+-      <button class="choice-card" data-choice="force">
+-        <span class="choice-icon">⚔️</span>
+-        <span class="choice-name">Primal Force</span>
+-        <span class="choice-desc">Gain 20% attack and 22% ability power. Best for aggressive carries and burst damage.</span>
+-      </button>
+-      <button class="choice-card" data-choice="guard">
+-        <span class="choice-icon">💠</span>
+-        <span class="choice-name">Adaptive Guard</span>
+-        <span class="choice-desc">Gain 25% maximum health and 12 armour. Best for frontline units and reliable casting.</span>
+-      </button>
+-    `;
+-    openModal({
+-      title: `${def.icon} ${def.name} awakened!`,
+-      subtitle: "Every two-star spirit chooses one permanent specialization for this run.",
+-      body,
+-      locked: true
+-    });
++    body.className = "choice-grid awakening-grid";
++    body.innerHTML = Object.entries(SKILLS.awakenings).map(([choice, awakening]) => `
++      <button type="button" class="choice-card" data-choice="${choice}">
++        <span class="choice-icon">${choice === "ascendance" && globalThis.AetherSkillFX ? globalThis.AetherSkillFX.icon(ultimate.pattern, def.element) : pixelIconHtml(awakening.icon)}</span>
++        <span class="choice-name">${awakening.name}</span>
++        <span class="choice-desc">${awakening.description}${choice === "ascendance" ? `<br><strong>${ultimate.name}</strong>: ${ultimate.text}` : ""}</span>
++      </button>`).join("");
++    openModal({title:`${def.name} awakened!`,subtitle:"Choose one permanent Awakening for this spirit. Mana skill selection stays separate.",body,locked:true});
+     body.querySelectorAll("[data-choice]").forEach(button => {
+-      button.addEventListener("click", () => {
+-        const current = state.units[unitId];
+-        if (current) current.awakening = button.dataset.choice;
+-        addLog(`${def.name} chose ${button.dataset.choice === "force" ? "Primal Force" : "Adaptive Guard"}.`, "gold");
+-        playSfx("awaken");
+-        closeModal(true);
+-        render();
+-        saveGame();
+-        setTimeout(processAwakeningQueue, 0);
+-      });
++      button.addEventListener("click", () => chooseAwakening(unitId, button.dataset.choice));
+     });
+   }
+ 
+@@ -8378,7 +8436,9 @@
+       defKey: source.defKey,
+       team,
+       star,
+-      awakening: source.awakening || null,
++      awakening: SKILLS.normalizeAwakening(source.awakening, star),
++      skillChoice: SKILLS.normalizeChoice(source.skillChoice),
++      ultimateUsed: false,
+       items: [...(source.items || [])],
+       boss: Boolean(source.boss),
+       x,
+@@ -8482,6 +8542,8 @@
+       lastRenderAt: -Infinity,
+       raf: null,
+       floating: [],
++      skillEffects: [],
++      skillEffectSequence: 0,
+       ended: false,
+       maxTime: 45000,
+       lastSoundAt: -999,
+@@ -8641,7 +8703,7 @@
+ 
+       const dist = gridDistance(unit, target);
+       if (unit.mana >= unit.manaMax && unit.castLock <= 0) {
+-        castAbility(unit, target);
++        castSelectedAbility(unit, target);
+         continue;
+       }
+ 
+@@ -9111,6 +9173,14 @@
+     unit.y = candidates[0].y;
+     unit.moveCooldown = 420;
+     return true;
++  }
++
++  function castSelectedAbility(caster, currentTarget) {
++    return globalThis.AetherSkillEngine.cast(caster, currentTarget, {
++      battle: combat, legacy: castAbility, attack: effectiveAttack, power: effectiveAbilityPower,
++      damage: dealDamage, heal: healUnit, shield: addShield, burn: applyBurn,
++      buff: applySupportBuff, teleport: teleportAdjacent, floating: addFloating, sound: playSfx
++    });
+   }
+ 
+   function castAbility(caster, currentTarget) {
+--- polish-b/public/skill-catalog.js
++++ skills-c/public/skill-catalog.js
+@@ -0,0 +1,101 @@
++/* Version 10 skill expansion C. Shared by the client and the existing Node server. */
++(function(root) {
++  'use strict';
++  const rules = root.AetherRules;
++  if (!rules) throw new Error('AetherRules must load before the skill catalog.');
++  const awakenings = {
++    force:{name:'Primal Force',icon:'Striker',mark:'F',description:'+20% attack and +22% ability power.'},
++    guard:{name:'Adaptive Guard',icon:'shield',mark:'G',description:'+25% maximum health, +12 armour and at least 10 starting mana.'},
++    renewal:{name:'Renewal',icon:'heart',mark:'R',description:'After each successful mana skill, heal the two most injured living allies for 8% of their own maximum health. The caster can be one of them.'},
++    ascendance:{name:'Ascendance',icon:'Arcane',mark:'U',description:'At full mana, replace the first mana skill of each battle with an elemental ultimate. Later casts use the selected skill. One ultimate per spirit per battle, even after revival.'}
++  };
++  // Damage/healing pairs are [flat × ability power, attack multiplier].
++  // Percent healing/shield values use the recipient's maximum HP.
++  const recipes = {
++    cleave:{pattern:'crescent',text:'Strike the target and enemies within 1 tile for 100 × power + 0.7 × attack damage. Gain 18% attack for 3 seconds.',ops:[{target:'cluster',radius:1,damage:[100,.7]},{target:'self',buff:{attackPct:.18},duration:3000}]},
++    eruption:{pattern:'eruption',text:'Hit the densest enemy cluster within 1 tile for 130 × power + 0.35 × attack damage; burn for 16 × power damage/second for 3 seconds.',ops:[{target:'denseCluster',radius:1,damage:[130,.35],burn:[16,3000]}]},
++    piercing:{pattern:'lance',text:'Pierce enemies in a straight line toward the current target for 145 × power + 0.55 × attack damage each.',ops:[{target:'line',damage:[145,.55]}]},
++    barrage:{pattern:'barrage',text:'Strike the three nearest enemies for 105 × power + 0.4 × attack damage each. The caster gains 20% attack speed for 3 seconds.',ops:[{target:'nearestEnemies',count:3,damage:[105,.4]},{target:'self',buff:{speedPct:.2},duration:3000}]},
++    rush:{pattern:'comet',text:'Blink beside the weakest enemy, hit it for 140 × power + 0.8 × attack damage, then shield yourself for 110 × power.',ops:[{target:'weakEnemies',count:1,blink:true,damage:[140,.8]},{target:'self',shield:[110,0]}]},
++    twinFang:{pattern:'double-slash',text:'Blink beside the weakest enemy and strike twice for 75 × power + 0.55 × attack per hit. Heal yourself for 20% of damage dealt.',ops:[{target:'weakEnemies',count:1,blink:true,hits:2,damage:[75,.55],leech:.2}]},
++    execution:{pattern:'reaper',text:'Strike the weakest enemy for 155 × power + 0.65 × attack damage, increased by 40% if it is below 40% health.',ops:[{target:'weakEnemies',count:1,damage:[155,.65],execute:1.4}]},
++    crossfire:{pattern:'crossfire',text:'Strike the weakest and strongest enemy for 145 × power + 0.45 × attack damage each. If there is one enemy, strike it once.',ops:[{target:'enemyExtremes',damage:[145,.45]}]},
++    chain:{pattern:'chain',text:'Chain through up to four enemies for 125 × power + 0.35 × attack damage, losing 15% damage per jump. Slow them for 1.5 seconds.',ops:[{target:'chain',count:4,damage:[125,.35],falloff:.15,slow:1500}]},
++    thunderhead:{pattern:'thunder',text:'Call lightning on the three highest-threat enemies for 125 × power + 0.3 × attack damage each; stun them for 0.6 seconds.',ops:[{target:'strongEnemies',count:3,damage:[125,.3],stun:600}]},
++    orb:{pattern:'orbit',text:'Send three homing orbs into the current enemy for 65 × power + 0.3 × attack damage each. Refund 12 mana after casting.',ops:[{target:'current',hits:3,damage:[65,.3]}],refund:12},
++    nova:{pattern:'nova',text:'Hit the densest cluster within 2 tiles for 105 × power + 0.3 × attack damage each. Slow victims for 2 seconds.',ops:[{target:'denseCluster',radius:2,damage:[105,.3],slow:2000}]},
++    frostCage:{pattern:'cage',text:'Trap the current target and enemies within 1 tile: 95 × power + 0.3 × attack damage and a 1-second stun.',ops:[{target:'cluster',radius:1,damage:[95,.3],stun:1000}]},
++    rootSnare:{pattern:'vines',text:'Entangle the three nearest enemies: 95 × power + 0.25 × attack damage, a 0.7-second stun and a 2.5-second slow.',ops:[{target:'nearestEnemies',count:3,damage:[95,.25],stun:700,slow:2500}]},
++    siphon:{pattern:'drain',text:'Drain the two weakest enemies for 120 × power + 0.4 × attack damage each. Heal the most injured ally for 40% of total damage dealt.',ops:[{target:'weakEnemies',count:2,damage:[120,.4]}],drainHeal:.4},
++    wave:{pattern:'wave',text:'Wash over the three nearest enemies for 110 × power + 0.4 × attack damage and slow them for 2 seconds. Heal yourself for 12% maximum HP.',ops:[{target:'nearestEnemies',count:3,damage:[110,.4],slow:2000},{target:'self',healPct:.12}]},
++    bulwark:{pattern:'bastion',text:'Shield the two most injured allies for 155 × power + 6% of their maximum HP. Give both 10 armour for 4 seconds.',ops:[{target:'hurtAllies',count:2,shield:[155,0],shieldPct:.06,buff:{armor:10},duration:4000}]},
++    retaliate:{pattern:'shockwave',text:'Shield yourself for 180 × power + 10% maximum HP. Strike the nearest enemy for 120 × power + 0.4 × attack and stun it for 0.8 seconds.',ops:[{target:'self',shield:[180,0],shieldPct:.1},{target:'nearestEnemies',count:1,damage:[120,.4],stun:800}]},
++    aegis:{pattern:'aegis',text:'Cleanse burn, slow and stun from the two most injured allies and shield each for 150 × power + 5% maximum HP.',ops:[{target:'hurtAllies',count:2,cleanse:true,shield:[150,0],shieldPct:.05}]},
++    sanctuary:{pattern:'sanctuary',text:'Heal the most injured ally for 140 × power + 8% of its maximum HP. Give it 15% damage reduction for 4 seconds.',ops:[{target:'hurtAllies',count:1,heal:[140,0],healPct:.08,buff:{damageReduction:.15},duration:4000}]},
++    healingRain:{pattern:'rain',text:'Heal all living allies for 55 × power + 4% maximum HP, then grant 9 × power regeneration per second for 4 seconds.',ops:[{target:'allAllies',heal:[55,0],healPct:.04,regen:9,duration:4000}]},
++    lifeLink:{pattern:'life-link',text:'Heal the three most injured allies for 90 × power + 3% maximum HP, then grant each 12 mana. The caster receives a refund if included.',ops:[{target:'hurtAllies',count:3,heal:[90,0],healPct:.03,mana:12}]},
++    cleanse:{pattern:'bloom',text:'Cleanse burn, slow and stun from the two most injured allies, then heal each for 120 × power + 5% maximum HP.',ops:[{target:'hurtAllies',count:2,cleanse:true,heal:[120,0],healPct:.05}]},
++    leechHeal:{pattern:'soul-stream',text:'Hit the weakest enemy for 145 × power + 0.3 × attack damage. Heal the most injured ally for 100 × power plus 45% of damage dealt.',ops:[{target:'weakEnemies',count:1,damage:[145,.3]},{target:'hurtAllies',count:1,heal:[100,0]}],drainHeal:.45},
++    pulseHeal:{pattern:'pulse',text:'Heal the two most injured allies for 150 × power. Give each 20% attack speed for 3 seconds.',ops:[{target:'hurtAllies',count:2,heal:[150,0],buff:{speedPct:.2},duration:3000}]},
++    battleHymn:{pattern:'war-banner',text:'Give the three highest-threat allies 20% attack and 15% attack speed for 4 seconds.',ops:[{target:'strongAllies',count:3,buff:{attackPct:.2,speedPct:.15},duration:4000}]},
++    wardChorus:{pattern:'ward-ring',text:'Shield all allies for 70 × power and give 12% damage reduction for 4 seconds.',ops:[{target:'allAllies',shield:[70,0],buff:{damageReduction:.12},duration:4000}]},
++    manaConduit:{pattern:'conduit',text:'Grant the three allies with the least mana 20 mana and 20% ability power for 4 seconds. If included, the caster receives a refund.',ops:[{target:'lowManaAllies',count:3,mana:20,buff:{abilityPct:.2},duration:4000}]},
++    hasteField:{pattern:'spiral',text:'Give all allies 18% attack speed for 4 seconds. Slow the two nearest enemies for 2 seconds.',ops:[{target:'allAllies',buff:{speedPct:.18},duration:4000},{target:'nearestEnemies',count:2,slow:2000}]},
++    dread:{pattern:'hex',text:'Damage the three strongest enemies for 85 × power + 0.2 × attack, slow them for 2.5 seconds, then give the two strongest allies 12% critical chance for 4 seconds.',ops:[{target:'strongEnemies',count:3,damage:[85,.2],slow:2500},{target:'strongAllies',count:2,buff:{crit:.12},duration:4000}]},
++    radiantStrike:{pattern:'sunburst',text:'Strike the two nearest enemies for 120 × power + 0.5 × attack damage. Shield the most injured ally for 100 × power.',ops:[{target:'nearestEnemies',count:2,damage:[120,.5]},{target:'hurtAllies',count:1,shield:[100,0]}]},
++    starShower:{pattern:'starfall',text:'Drop stars on the three highest-threat enemies for 135 × power + 0.3 × attack damage each. Grant yourself 18% ability power for 3 seconds.',ops:[{target:'strongEnemies',count:3,damage:[135,.3]},{target:'self',buff:{abilityPct:.18},duration:3000}]}
++  };
++  // Each entry is authored for a stable roster ID. No random generation or new unit IDs.
++  const alternates = {
++    cinderCub:['Cinder Cleave','cleave'],magmole:['Furnace Reprisal','retaliate'],ashwing:['Searing Pinion','piercing'],emberWyrm:['Volcanic Crown','eruption'],emberMedic:['Ember Sanctuary','sanctuary'],warflare:['March of Cinders','battleHymn'],coalback:['Coalheart Aegis','bulwark'],
++    ripplefin:['Healing Rain','healingRain'],shellsprout:['Shell Reprisal','retaliate'],tideclaw:['Riptide Rush','rush'],coralSage:['Pearl Conduit','manaConduit'],tideNurse:['Purifying Tide','cleanse'],currentCaller:['Undertide Tempo','hasteField'],mistotter:['Mistfang Waltz','twinFang'],
++    thornling:['Rootbound Snare','rootSnare'],mosskit:['Bramble Execution','execution'],bloombeak:['Petal Lifeline','lifeLink'],rootfox:['Briar Crossfire','crossfire'],bloomDoe:['Cleansing Bloom','cleanse'],groveHerald:['Grove Sanctuary','wardChorus'],brambletoad:['Living Bastion','bulwark'],
++    sparkit:['Ion Lance','piercing'],zapfin:['Comet Pounce','rush'],arcwhale:['Stormfront','thunderhead'],voltDrake:['Voltaic Barrage','barrage'],pulseHare:['Resonant Hearts','pulseHeal'],voltConductor:['Overcharge Relay','manaConduit'],teslalynx:['Tesla Chain','chain'],
++    snowpuff:['Rime Sanctuary','sanctuary'],frosthorn:['Glacier Reprisal','retaliate'],glacielle:['Crystal Crossfire','crossfire'],blizzardOwl:['Frozen Prison','frostCage'],frostFawn:['Snowmelt Rain','healingRain'],rimeBell:['Winter Aegis','aegis'],icecarapace:['Crystal Crescent','cleave'],
++    gloomimp:['Dusk Siphon','siphon'],duskmoth:['Twin Moon Cuts','twinFang'],shadeclaw:['Last Eclipse','execution'],voidseer:['Orbit of Ruin','orb'],duskLeech:['Soul Transfusion','leechHeal'],nightDrummer:['Midnight Hex','dread'],veilhound:['Veil Crossfire','crossfire'],
++    glimmerbug:['Dawn Sanctuary','sanctuary'],prismtail:['Prismatic Lance','piercing'],solara:['Cleansing Radiance','cleanse'],sunlion:['Solar Crescent','cleave'],haloDove:['Halo Lifeline','lifeLink'],dawnStandard:['Banner of Daybreak','battleHymn'],lumenkit:['Sunburst Pounce','radiantStrike'],
++    runelet:['Orbiting Runes','orb'],runebear:['Runic Bastion','bulwark'],starmage:['Astral Barrage','barrage'],aetherion:['Astral Singularity','nova'],runeOracle:['Oracle Pulse','pulseHeal'],aetherMaestro:['Aether Tempo','hasteField'],glyphmantis:['Glyph Comet','rush']
++  };
++  const primaryPatterns = {
++    flareBurst:'eruption',magmaPulse:'shockwave',fireVolley:'barrage',meteorBreath:'meteor',furnaceGuard:'bastion',
++    tidalMend:'life-link',shellWard:'aegis',tidalCrash:'wave',coralWard:'ward-ring',undertow:'drain',
++    barkBarrier:'bastion',vineAmbush:'vines',verdantSong:'bloom',thornVolley:'lance',brambleShelter:'sanctuary',
++    chainSpark:'chain',staticDash:'comet',arcSurge:'chain',thunderArc:'thunder',capacitorBurst:'nova',
++    snowBlessing:'rain',glacialRam:'shockwave',iceLance:'lance',blizzard:'snow',coldSnap:'cage',
++    gloomBolt:'reaper',shadowDive:'double-slash',eclipseCut:'crescent',voidPulse:'soul-stream',veilBolt:'hex',
++    sparkleWard:'conduit',prismVolley:'crossfire',sunrise:'sunburst',solarRoar:'sunburst',dawnPounce:'comet',
++    runeNova:'nova',arcaneBulwark:'ward-ring',starfall:'starfall',aetherBeam:'beam',riftCut:'double-slash'
++  };
++  const healingPatterns=['sanctuary','rain','bloom','pulse','life-link','soul-stream','sunburst','orbit'];
++  const buffPatterns=['war-banner','wave','vines','conduit','ward-ring','hex','aegis','spiral'];
++  const ultimates = {
++    Fire:{name:'Worldfire',pattern:'ultimate-inferno',text:'Blast the densest enemy cluster within 2 tiles for 300 × power + 0.8 × attack damage. Burn victims for 30 × power damage/second for 4 seconds.',ops:[{target:'denseCluster',radius:2,damage:[300,.8],burn:[30,4000]}]},
++    Water:{name:'Sovereign Tide',pattern:'ultimate-deluge',text:'Strike all enemies for 190 × power + 0.45 × attack damage and slow them for 3 seconds. Heal all allies for 90 × power + 8% maximum HP.',ops:[{target:'allEnemies',damage:[190,.45],slow:3000},{target:'allAllies',heal:[90,0],healPct:.08}]},
++    Nature:{name:'Worldtree Awakening',pattern:'ultimate-worldtree',text:'Entangle all enemies for 170 × power + 0.4 × attack damage and a 1.2-second stun. Heal all allies for 100 × power and grant 16 × power regeneration/second for 5 seconds.',ops:[{target:'allEnemies',damage:[170,.4],stun:1200},{target:'allAllies',heal:[100,0],regen:16,duration:5000}]},
++    Electric:{name:'Heavenstorm',pattern:'ultimate-tempest',text:'Chain through up to eight enemies for 280 × power + 0.65 × attack damage, losing 7% damage per jump. Stun each for 0.9 seconds.',ops:[{target:'chain',count:8,damage:[280,.65],falloff:.07,stun:900}]},
++    Ice:{name:'Absolute Winter',pattern:'ultimate-glacier',text:'Strike all enemies for 170 × power + 0.45 × attack damage, stun for 1.5 seconds and slow for 3 seconds. Shield all allies for 100 × power.',ops:[{target:'allEnemies',damage:[170,.45],stun:1500,slow:3000},{target:'allAllies',shield:[100,0]}]},
++    Shadow:{name:'Total Eclipse',pattern:'ultimate-eclipse',text:'Drain all enemies for 200 × power + 0.6 × attack damage, increased by 40% against targets below 40% HP. Heal yourself for 20% of total damage dealt.',ops:[{target:'allEnemies',damage:[200,.6],execute:1.4,leech:.2}]},
++    Light:{name:'Dawn of Aether',pattern:'ultimate-dawn',text:'Cleanse burn, slow and stun from all living allies, heal each for 150 × power + 8% maximum HP and shield for 100 × power. Hit all enemies for 130 × power + 0.3 × attack damage.',ops:[{target:'allAllies',cleanse:true,heal:[150,0],healPct:.08,shield:[100,0]},{target:'allEnemies',damage:[130,.3]}]},
++    Arcane:{name:'Celestial Collapse',pattern:'ultimate-cosmos',text:'Drop a star on each of the four strongest enemies for 260 × power + 0.6 × attack damage. Shield yourself for 180 × power and refund 20 mana.',ops:[{target:'strongEnemies',count:4,damage:[260,.6]},{target:'self',shield:[180,0]}],refund:20}
++  };
++  function normalizeChoice(value) {return value === 'alternate' ? 'alternate' : 'primary';}
++  function normalizeAwakening(value, star=2) {
++    if (value==='force'||value==='guard') return value;
++    return Number(star)>=2 && (value==='renewal'||value==='ascendance') ? value : null;
++  }
++  const roster={};
++  for(const [key,def] of Object.entries(rules.units)) {
++    const entry=alternates[key];if(!entry||!recipes[entry[1]])throw new Error('Missing alternate skill: '+key);
++    const i=rules.elements.indexOf(def.element);
++    const pattern=def.abilityKey==='supportHeal'?healingPatterns[i]:def.abilityKey==='supportBuff'?buffPatterns[i]:primaryPatterns[def.abilityKey];
++    if(!pattern)throw new Error('Missing primary animation: '+def.abilityKey);
++    roster[key]={
++      primary:{id:'primary',name:def.ability,text:def.abilityText,mana:def.manaMax,pattern},
++      alternate:{...recipes[entry[1]],id:'alternate',recipe:entry[1],name:entry[0],mana:def.manaMax},
++      ultimate:{...ultimates[def.element],mana:def.manaMax}
++    };
++  }
++  function deepFreeze(value) {Object.values(value).forEach(v=>{if(v&&typeof v==='object')deepFreeze(v);});return Object.freeze(value);}
++  root.AetherSkills=deepFreeze({revision:'skills-c',awakenings,recipes,roster,ultimates,normalizeChoice,normalizeAwakening,
++    selected:(unit)=>roster[unit.defKey]?.[normalizeChoice(unit.skillChoice)]});
++})(globalThis);
+--- polish-b/public/skill-effects.js
++++ skills-c/public/skill-effects.js
+@@ -0,0 +1,109 @@
++/* Pixel-cell SVG animation, driven only by the battle clock. No simulation RNG or timers. */
++(function(root) {
++  'use strict';
++  const palettes={Fire:['#ff713f','#ffd46a','#9c2d43'],Water:['#4abedc','#cef6ec','#25668b'],Nature:['#6ac768','#e8efa1','#277253'],Electric:['#f5d95d','#fcffe0','#748ef1'],Ice:['#8dd8f3','#efffff','#6584c9'],Shadow:['#b889da','#ead0fc','#493876'],Light:['#ffe49a','#fffce4','#c99852'],Arcane:['#a69af5','#dffbff','#635bb7']};
++  const patterns=['crescent','eruption','lance','barrage','comet','double-slash','reaper','crossfire','chain','thunder','orbit','nova','cage','vines','drain','wave','bastion','shockwave','aegis','sanctuary','rain','life-link','bloom','soul-stream','pulse','war-banner','ward-ring','conduit','spiral','hex','sunburst','starfall','meteor','snow','beam','renewal','ultimate-inferno','ultimate-deluge','ultimate-worldtree','ultimate-tempest','ultimate-glacier','ultimate-eclipse','ultimate-dawn','ultimate-cosmos'];
++  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
++  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
++  const loc=p=>({...p,x:Math.round((p.x+.5)*32),y:Math.round((p.y+.5)*32),team:p.team});
++  function draw(event,now) {
++    const t=clamp(Math.floor((now-event.start)/event.duration*20)/20,0,1);
++    const phase=clamp(t/.45,0,1),impact=clamp((t-.2)/.8,0,1);
++    const [color,light,dark]=event.pattern==='renewal'?palettes.Nature:(palettes[event.element]||palettes.Arcane);
++    const source=loc(event.source),allTargets=(event.targets||[]).map(loc),out=[];
++    const allies=allTargets.filter(p=>p.team===source.team),enemies=allTargets.filter(p=>p.team!==source.team);
++    const supportPatterns=['bastion','aegis','ward-ring','sanctuary','rain','life-link','bloom','renewal','pulse','war-banner','conduit','spiral'];
++    const isUltimate=event.pattern.startsWith('ultimate-');
++    const targets=isUltimate?allTargets:enemies.length?(supportPatterns.includes(event.pattern)&&allies.length?allies:enemies):allTargets;
++    const rect=(x,y,w,h,c=color,alpha=1)=>out.push(`<rect x="${Math.round(x)}" y="${Math.round(y)}" width="${Math.max(1,Math.round(w))}" height="${Math.max(1,Math.round(h))}" fill="${c}" opacity="${alpha}"/>`);
++    const star=(p,r=7,c=light)=>{rect(p.x-1,p.y-r,3,r*2,c);rect(p.x-r,p.y-1,r*2,3,c);rect(p.x-3,p.y-3,6,6,c);};
++    const ring=(p,r,c=color,n=12)=>{for(let i=0;i<n;i++){const a=i/n*Math.PI*2;rect(p.x+Math.cos(a)*r-1,p.y+Math.sin(a)*r-1,3,3,c);}};
++    const burst=(p,r=20,c=color)=>{ring(p,3+impact*r,c,10);for(let i=0;i<6;i++){const a=i*Math.PI/3+.3;rect(p.x+Math.cos(a)*(6+impact*r*1.3),p.y+Math.sin(a)*(6+impact*r*1.3),2,2,light);}};
++    const trace=(a,b,c=color,width=2,progress=1,zig=0)=>{
++      const n=Math.max(1,Math.ceil(Math.max(Math.abs(b.x-a.x),Math.abs(b.y-a.y))/3));
++      for(let i=0;i<=n*progress;i++){const f=i/n,z=zig?(i%4<2?zig:-zig):0;rect(a.x+(b.x-a.x)*f-width/2+z,a.y+(b.y-a.y)*f-width/2-z,width,width,c);}
++    };
++    const projectile=(a,b,c=color,offset=0)=>{const f=clamp(phase-offset,0,1),p={x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f};trace({x:p.x-(b.x-a.x)*.1,y:p.y-(b.y-a.y)*.1},p,dark,3);star(p,4,c);if(f===1)burst(b,12,c);};
++    const shield=(p,r=13)=>{out.push(`<path d="M${p.x-r} ${p.y-r}h${r*2}v${r*1.2}l-${r} ${r}l-${r} -${r}z" fill="${dark}" fill-opacity=".45" stroke="${color}" stroke-width="2"/>`);star(p,5,light);};
++    const heal=(p,r=10)=>{rect(p.x-2,p.y-r-4*phase,5,r*2,light);rect(p.x-r+3,p.y-3-4*phase,r*2-5,5,light);ring(p,8+impact*12,color,6);};
++    const slash=(p,mirror=false)=>{for(let i=0;i<7;i++)rect(p.x+(mirror?-1:1)*(i-3)*3,p.y-10+i*3,6,3,i<4?light:color);};
++    const rune=(p,r=17)=>{ring(p,r,color,8);trace({x:p.x-r,y:p.y},{x:p.x,y:p.y-r},light);trace({x:p.x,y:p.y-r},{x:p.x+r,y:p.y},color);trace({x:p.x+r,y:p.y},{x:p.x,y:p.y+r},light);trace({x:p.x,y:p.y+r},{x:p.x-r,y:p.y},color);};
++    const meteor=(p,offset=0)=>{const f=clamp(phase-offset,0,1),q={x:p.x-30*(1-f),y:p.y-65*(1-f)};trace({x:q.x-12,y:q.y-24},q,color,5);star(q,7,light);if(f===1){burst(p,24);rect(p.x-6,p.y-3,12,6,light);}};
++    const icicle=(p,r=16)=>{for(let i=0;i<6;i++)rect(p.x-i,p.y-r+i*4,i*2+2,4,i<3?light:color);};
++    const vine=(a,b)=>{trace(a,b,dark,4,phase,2);trace(a,b,color,2,phase,2);if(phase>.8){ring(b,10+impact*4,color,8);rect(b.x-10,b.y-5,5,3,light);rect(b.x+5,b.y+7,5,3,light);}};
++    const flag=(p)=>{rect(p.x-8,p.y-17,2,32,light);rect(p.x-6,p.y-17,19,12,color);rect(p.x+9,p.y-5,4,4,dark);star({x:p.x+2,y:p.y-11},3,light);};
++    switch(event.pattern) {
++      case 'crescent': targets.forEach(p=>{slash(p);ring(p,16+impact*8,color,8);});break;
++      case 'double-slash': targets.forEach(p=>{projectile(source,p,dark);slash(p);if(t>.2)slash(p,true);});break;
++      case 'reaper': targets.forEach(p=>{trace({x:p.x-10,y:p.y-17},{x:p.x+10,y:p.y+13},dark,5,phase);slash(p);star({x:p.x+8,y:p.y-8},5,light);});break;
++      case 'lance':targets.forEach(p=>{trace(source,p,color,4,phase);trace(source,p,light,1,phase);if(phase===1){slash(p);burst(p,12);}});break;
++      case 'barrage':targets.forEach(p=>{[-.12,0,.12].forEach((k,i)=>projectile({x:source.x+k*80,y:source.y+k*35},p,i===1?light:color,i*.08));});break;
++      case 'comet':targets.forEach(p=>{trace(source,p,dark,8,phase);projectile(source,p,light);ring(p,5+impact*18);});break;
++      case 'crossfire':targets.forEach(p=>{projectile({x:source.x-14,y:source.y},p);projectile({x:source.x+14,y:source.y},p,light,.1);if(t>.25){slash(p);slash(p,true);}});break;
++      case 'chain':case 'ultimate-tempest': {
++        let last=source;targets.forEach((p,i)=>{const progress=clamp(phase*targets.length-i,0,1);trace(last,p,dark,6,progress,2);trace(last,p,light,2,progress,2);if(progress===1)star(p,event.ultimate?12:7,color);last=p;});
++        if(event.ultimate){ring(source,30+impact*20,color,16);targets.forEach(p=>trace({x:p.x-8,y:0},p,light,2,phase,3));}break;
++      }
++      case 'thunder':targets.forEach(p=>{trace({x:p.x-5,y:p.y-48},p,light,3,phase,3);rect(p.x-10,p.y-45,20,5,dark);if(t>.2)burst(p,18);});break;
++      case 'orbit':targets.forEach(p=>{for(let i=0;i<3;i++){const a=t*Math.PI*3+i*Math.PI*2/3;const q={x:p.x+Math.cos(a)*18*(1-impact),y:p.y+Math.sin(a)*18*(1-impact)};star(q,5,i===0?light:color);}ring(p,22,dark,8);});break;
++      case 'nova':targets.forEach(p=>{ring(p,3+phase*22,color,16);ring(p,2+impact*16,light,8);star(p,5);});break;
++      case 'cage':targets.forEach(p=>{[-12,0,12].forEach(x=>icicle({x:p.x+x,y:p.y+8},12+phase*8));trace({x:p.x-14,y:p.y+13},{x:p.x+14,y:p.y+13},light);});break;
++      case 'vines':targets.forEach(p=>vine(source,p));break;
++      case 'drain':case 'soul-stream':targets.forEach(p=>{trace(p,source,dark,4,phase,event.pattern==='soul-stream'?3:0);projectile(p,source,light);ring(p,14-7*impact);});heal(source,7);break;
++      case 'wave':targets.forEach(p=>{for(let i=0;i<5;i++){const y=p.y-16+i*7;trace({x:p.x-18+phase*8,y},{x:p.x+12+phase*8,y:y-4},i%2?light:color,3);}ring(p,20,dark,8);});break;
++      case 'bastion':targets.forEach(p=>{shield(p,14+phase*2);rect(p.x-19,p.y+15,38,3,color);rect(p.x-19,p.y-12,4,27,dark);rect(p.x+15,p.y-12,4,27,dark);});break;
++      case 'aegis':targets.forEach(p=>{shield(p,11+Math.round(phase*4));for(let i=0;i<4;i++)star({x:p.x+(i%2?16:-16),y:p.y+(i<2?-15:15)},3,light);});break;
++      case 'ward-ring':targets.forEach(p=>{shield(p,9);ring(p,17+impact*6,color,16);});break;
++      case 'sanctuary':targets.forEach(p=>{rune(p,20);heal(p);rect(p.x-12,p.y-25,24,2,light);trace({x:p.x,y:p.y-25},p,color,2,phase);});break;
++      case 'rain':targets.forEach(p=>{for(let i=0;i<5;i++){const y=p.y-28+((t*40+i*7)%32);rect(p.x-15+i*7,y,2,6,i%2?light:color);}heal(p,7);});break;
++      case 'life-link':targets.forEach(p=>{trace(source,p,color,2,phase);heal(p,7);projectile(source,p,light);});break;
++      case 'bloom':case 'renewal':targets.forEach(p=>{for(let i=0;i<6;i++){const a=i*Math.PI/3;rect(p.x+Math.cos(a)*12-3,p.y+Math.sin(a)*12-3,6,6,color);}heal(p,7);if(event.pattern==='renewal')trace(source,p,dark,2,phase);});break;
++      case 'pulse':targets.forEach(p=>{ring(p,5+phase*17,light,12);ring(p,5+impact*13,color,12);heal(p,6);});break;
++      case 'war-banner':targets.forEach(p=>{flag(p);ring(p,20+impact*5,color,8);});break;
++      case 'conduit':targets.forEach(p=>{rune(p,13);trace(source,p,color,2,phase,2);for(let i=0;i<3;i++)rect(p.x-7+i*7,p.y-10-((t*20+i*5)%12),3,5,light);});break;
++      case 'spiral':targets.forEach(p=>{for(let i=0;i<16;i++){const a=i*.6+t*5,r=3+i;rect(p.x+Math.cos(a)*r,p.y+Math.sin(a)*r,3,3,i%3?color:light);}star(p,4);});break;
++      case 'hex':targets.forEach(p=>{rune(p,14+Math.round(phase*5));rect(p.x-9,p.y-5,5,3,light);rect(p.x+4,p.y-5,5,3,light);trace({x:p.x-5,y:p.y+5},{x:p.x+5,y:p.y+5},color,3);});break;
++      case 'sunburst':targets.forEach(p=>{for(let i=0;i<8;i++){const a=i*Math.PI/4;trace({x:p.x+Math.cos(a)*6,y:p.y+Math.sin(a)*6},{x:p.x+Math.cos(a)*(15+impact*10),y:p.y+Math.sin(a)*(15+impact*10)},color,3);}star(p,8,light);});break;
++      case 'starfall':targets.forEach((p,i)=>{const f=clamp(phase-i*.1,0,1);star({x:p.x+20*(1-f),y:p.y-45*(1-f)},8,light);if(f===1)burst(p,18);});break;
++      case 'meteor':case 'eruption':targets.forEach((p,i)=>{if(event.pattern==='meteor')meteor(p,i*.05);else{for(let j=0;j<4;j++)rect(p.x-10+j*6,p.y-5-phase*(j%2?20:14),5,8+phase*14,j%2?color:light);burst(p,20);}});break;
++      case 'snow':targets.forEach((p,j)=>{ring(p,20,dark,12);for(let i=0;i<5;i++)star({x:p.x-16+i*8,y:p.y-18+((t*25+i*5+j*3)%30)},3,i%2?light:color);});break;
++      case 'beam':targets.forEach(p=>{trace(source,p,dark,11,phase);trace(source,p,color,7,phase);trace(source,p,light,3,phase);if(t>.2)rune(p,19);});break;
++      case 'shockwave':targets.forEach(p=>{for(let i=0;i<3;i++)ring(p,6+impact*20+i*5,i===1?light:color,12);rect(p.x-5,p.y-6,10,12,light);});break;
++      case 'ultimate-inferno':enemies.forEach((p,i)=>{meteor(p,(i%3)*.07);for(let j=0;j<3;j++)rect(p.x-11+j*8,p.y+5-phase*(20+j*4),5,12+phase*20,j%2?light:color);burst(p,35);});rune(source,24);break;
++      case 'ultimate-deluge': {
++        const x=-24+phase*300;for(let i=0;i<12;i++)rect(x+Math.sin(i*.7)*10,i*16,12,14,i%3?color:light,.45);
++        targets.forEach(p=>{ring(p,10+impact*23,light,16);if(p.team===source.team)heal(p,10);else burst(p,22);});break;
++      }
++      case 'ultimate-worldtree': {
++        const trunk={x:128,y:96};rect(124,96-phase*50,8,50*phase+25,dark);rect(127,96-phase*50,3,50*phase+25,color);
++        targets.forEach(p=>{vine(trunk,p);if(p.team===source.team)heal(p,9);else ring(p,19,color,12);});for(let i=0;i<7;i++){const a=i/7*6.28;star({x:128+Math.cos(a)*22,y:51+Math.sin(a)*15},7,color);}break;
++      }
++      case 'ultimate-glacier':targets.forEach(p=>{if(p.team===source.team)shield(p,17);else{[-12,0,12].forEach((x,i)=>icicle({x:p.x+x,y:p.y+10},25+phase*10-i*3));ring(p,25,light,16);}});rune(source,24);break;
++      case 'ultimate-eclipse': {
++        const p={x:128,y:70};for(let i=-7;i<=7;i++){const w=Math.round(Math.sqrt(49-i*i)*3);rect(p.x-w,p.y+i*3,w*2,3,dark,.8);}ring(p,25+phase*6,color,20);
++        enemies.forEach(p=>{trace(p,source,color,3,phase,2);rune(p,20-impact*8);projectile(p,source,light);});allies.forEach(p=>heal(p,10));break;
++      }
++      case 'ultimate-dawn':targets.forEach(p=>{rect(p.x-4,0,8,p.y,light,.4);rect(p.x-9,0,3,p.y,color,.4);if(p.team===source.team){shield(p,16);heal(p,11);}else{star(p,16);burst(p,25);}});ring(source,32+impact*12,light,20);break;
++      case 'ultimate-cosmos':rune({x:128,y:96},45);ring({x:128,y:96},53,color,20);enemies.forEach((p,i)=>{meteor(p,i*.03);star(p,11,light);burst(p,27);});allies.forEach(p=>shield(p,16));for(let i=0;i<8;i++){const a=i*Math.PI/4+t;star({x:128+Math.cos(a)*45,y:96+Math.sin(a)*40},4,color);}break;
++      default:throw new Error('Missing animation pattern: '+event.pattern);
++    }
++    if(!isUltimate)allTargets.filter(p=>!targets.includes(p)).forEach(p=>{
++      if(p.team!==source.team) {projectile(source,p);burst(p,10);}
++      else {if(p.heal)heal(p,7);if(p.shield)shield(p,10);if(p.buff&&!p.heal&&!p.shield)ring(p,12+impact*8,light,8);}
++    });
++    return `<g opacity="${t>.8?Math.max(.15,(1-t)*5):1}">${out.join('')}</g>`;
++  }
++  function html(events,now,reduce=Boolean(root.matchMedia?.('(prefers-reduced-motion: reduce)').matches)) {
++    if(reduce)return '';
++    const active=(events||[]).filter(e=>e.start<=now&&e.expires>now).slice(-48);
++    if(!active.length)return '';
++    const ultimate=[...active].reverse().find(e=>e.ultimate);
++    const banner=ultimate?`<div class="skill-ultimate-banner">${root.AetherPixelText?.html(ultimate.name,1)||esc(ultimate.name)}</div>`:'';
++    return `<svg class="skill-field-svg" viewBox="0 0 256 192" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">${active.map(e=>draw(e,now)).join('')}</svg>${banner}`;
++  }
++  function icon(pattern,element) {
++    const e={start:0,duration:800,source:{x:3,y:2.5,team:'player'},targets:[{x:3.75,y:2.5,team:'enemy'}],pattern,element};
++    return `<svg class="skill-glyph" viewBox="96 64 64 64" shape-rendering="crispEdges" aria-hidden="true">${draw(e,320)}</svg>`;
++  }
++  root.AetherSkillFX=Object.freeze({patterns:Object.freeze(patterns),palettes:Object.freeze(palettes),draw,html,icon});
++})(globalThis);
+--- polish-b/public/skill-engine.js
++++ skills-c/public/skill-engine.js
+@@ -0,0 +1,152 @@
++/* Deterministic skill resolution. DOM, audio timing and animation do not drive combat. */
++(function(root) {
++  'use strict';
++  const skills=root.AetherSkills;
++  const distance=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
++  const ratio=u=>u.hp/Math.max(1,u.maxHp);
++  const threat=u=>(u.attack||0)+(u.abilityPower||1)*40;
++  const point=u=>({x:u.x,y:u.y,team:u.team});
++  function targets(op,caster,current,battle) {
++    const allies=battle.units.filter(u=>u.alive&&u.team===caster.team);
++    const enemies=battle.units.filter(u=>u.alive&&u.team!==caster.team);
++    const target=current?.alive&&current.team!==caster.team?current:[...enemies].sort((a,b)=>distance(caster,a)-distance(caster,b))[0];
++    let list=[];
++    switch(op.target) {
++      case 'self':list=[caster];break;
++      case 'current':list=target?[target]:[];break;
++      case 'allAllies':list=allies;break;
++      case 'allEnemies':list=enemies;break;
++      case 'hurtAllies':list=[...allies].sort((a,b)=>ratio(a)-ratio(b));break;
++      case 'strongAllies':list=[...allies].sort((a,b)=>threat(b)-threat(a));break;
++      case 'lowManaAllies':list=[...allies].sort((a,b)=>a.mana/a.manaMax-b.mana/b.manaMax);break;
++      case 'weakEnemies':list=[...enemies].sort((a,b)=>ratio(a)-ratio(b));break;
++      case 'strongEnemies':list=[...enemies].sort((a,b)=>threat(b)-threat(a));break;
++      case 'nearestEnemies':list=[...enemies].sort((a,b)=>distance(caster,a)-distance(caster,b));break;
++      case 'enemyExtremes': {
++        const sorted=[...enemies].sort((a,b)=>ratio(a)-ratio(b));
++        list=sorted.length?[...new Set([sorted[0],[...enemies].sort((a,b)=>threat(b)-threat(a))[0]])]:[];break;
++      }
++      case 'cluster':case 'denseCluster': {
++        const center=op.target==='cluster'?target:[...enemies].sort((a,b)=>
++          enemies.filter(u=>distance(u,b)<=op.radius).length-enemies.filter(u=>distance(u,a)<=op.radius).length)[0];
++        list=center?enemies.filter(u=>distance(u,center)<=op.radius):[];break;
++      }
++      case 'line': {
++        if(!target)break;
++        const dx=target.x-caster.x,dy=target.y-caster.y,length=Math.hypot(dx,dy)||1;
++        list=enemies.filter(u=>{
++          const ux=u.x-caster.x,uy=u.y-caster.y;
++          return ux*dx+uy*dy>=0 && Math.abs(ux*dy-uy*dx)/length<=.65;
++        }).sort((a,b)=>distance(caster,a)-distance(caster,b));break;
++      }
++      case 'chain': {
++        let next=target;const remaining=[...enemies];
++        while(next&&list.length<(op.count||4)) {
++          list.push(next);remaining.splice(remaining.indexOf(next),1);
++          const anchor=next;next=[...remaining].sort((a,b)=>distance(anchor,a)-distance(anchor,b))[0];
++        }break;
++      }
++      default:throw new Error('Unknown skill target selector: '+op.target);
++    }
++    return Number.isFinite(op.count)?list.slice(0,op.count):list;
++  }
++  function execute(spec,caster,current,api) {
++    const battle=api.battle, power=api.power(caster), attack=api.attack(caster);
++    const hpPotency=caster.healerPotency||1,buffPotency=caster.bufferPotency||1;
++    let totalDamage=0;const affected=[];
++    for(const op of spec.ops) {
++      const list=targets(op,caster,current,battle);
++      if(op.blink&&list[0])api.teleport(caster,list[0]);
++      list.forEach((unit,index)=>{
++        if(!unit.alive)return;
++        affected.push({...point(unit),damage:Boolean(op.damage),heal:Boolean(op.heal||op.healPct||op.regen),shield:Boolean(op.shield||op.shieldPct),buff:Boolean(op.buff||op.mana||op.cleanse)});
++        if(op.damage) {
++          let dealt=0;
++          for(let hit=0;hit<(op.hits||1)&&unit.alive;hit++) {
++            const executeBonus=op.execute&&ratio(unit)<.4?op.execute:1;
++            dealt+=api.damage(caster,unit,(op.damage[0]*power+op.damage[1]*attack)*Math.max(.1,1-index*(op.falloff||0))*executeBonus);
++          }
++          totalDamage+=dealt;
++          if(op.leech && api.heal(caster,dealt*op.leech)>0)affected.push({...point(caster),heal:true});
++        }
++        if(!unit.alive)return;
++        if(op.burn)api.burn(unit,op.burn[0]*power*(caster.damageMultiplier||1),op.burn[1]);
++        if(op.stun)unit.stunnedUntil=Math.max(unit.stunnedUntil||0,battle.elapsed+op.stun);
++        if(op.slow)unit.slowUntil=Math.max(unit.slowUntil||0,battle.elapsed+op.slow);
++        if(op.cleanse) {unit.burnUntil=0;unit.burnDps=0;unit.burnAccumulator=0;unit.slowUntil=0;unit.stunnedUntil=0;}
++        if(op.heal||op.healPct)api.heal(unit,((op.heal?.[0]||0)*power+(op.heal?.[1]||0)*attack+(op.healPct||0)*unit.maxHp)*hpPotency);
++        if(op.shield||op.shieldPct)api.shield(unit,((op.shield?.[0]||0)*power+(op.shield?.[1]||0)*attack+(op.shieldPct||0)*unit.maxHp)*buffPotency);
++        if(op.buff||op.regen) {
++          const buff=Object.fromEntries(Object.entries(op.buff||{}).map(([key,value])=>[key,value*buffPotency]));
++          if(op.regen)buff.regen=op.regen*power*hpPotency;
++          api.buff(unit,buff,(op.duration||4000)*(caster.bufferDuration||1));
++        }
++        if(op.mana) {
++          if(unit===caster)caster.manaRefundOnCast=Math.max(caster.manaRefundOnCast||0,op.mana);
++          else unit.mana=Math.min(unit.manaMax,unit.mana+op.mana);
++        }
++      });
++    }
++    if(spec.drainHeal&&totalDamage>0) {
++      const ally=targets({target:'hurtAllies',count:1},caster,current,battle)[0];
++      if(ally) {api.heal(ally,totalDamage*spec.drainHeal*hpPotency);affected.push({...point(ally),heal:true});}
++    }
++    if(spec.refund)caster.manaRefundOnCast=Math.max(caster.manaRefundOnCast||0,spec.refund);
++    return affected;
++  }
++  function finishCast(caster,api,ultimate) {
++    caster.mana=caster.manaRefundOnCast||0;caster.manaRefundOnCast=0;
++    if(caster.echoAvailable) {caster.mana=Math.min(caster.manaMax,caster.mana+30);caster.echoAvailable=false;api.floating(caster,'+30 mana','mana');}
++    caster.castLock=ultimate?800:360;
++    caster.attackCooldown=Math.max(caster.attackCooldown,ultimate?900:500);
++    caster.actionClass='cast';caster.actionUntil=api.battle.elapsed+(ultimate?1100:470);
++    api.sound('cast');
++  }
++  function emit(battle,caster,spec,source,affected,ultimate=false) {
++    const duration=ultimate?1650:800;
++    battle.skillEffects=(battle.skillEffects||[]).filter(e=>e.expires>battle.elapsed).slice(-47);
++    const unique=new Map();
++    for(const target of affected) {
++      const key=`${target.team}:${target.x}:${target.y}`,previous=unique.get(key)||{};
++      unique.set(key,{...target,damage:Boolean(previous.damage||target.damage),heal:Boolean(previous.heal||target.heal),shield:Boolean(previous.shield||target.shield),buff:Boolean(previous.buff||target.buff)});
++    }
++    battle.skillEffectSequence=(battle.skillEffectSequence||0)+1;
++    battle.skillEffects.push({id:battle.skillEffectSequence,
++      start:battle.elapsed,expires:battle.elapsed+duration,duration,source,targets:unique.size?[...unique.values()]:[point(caster)],
++      element:root.AetherRules.units[caster.defKey].element,pattern:spec.pattern,name:spec.name,ultimate});
++  }
++  function cast(caster,current,api) {
++    const battle=api.battle;
++    if(!battle||battle.ended||!caster?.alive||caster.mana<caster.manaMax||caster.castLock>0||caster.stunnedUntil>battle.elapsed)return false;
++    if(!battle.units.some(u=>u.alive&&u.team!==caster.team))return false;
++    const loadout=skills.roster[caster.defKey];if(!loadout)return false;
++    const ultimate=caster.awakening==='ascendance'&&caster.star>=2&&!caster.ultimateUsed;
++    const spec=ultimate?loadout.ultimate:loadout[skills.normalizeChoice(caster.skillChoice)];
++    const source=point(caster);let affected=[];
++    if(!ultimate&&spec.id==='primary') {
++      const before=new Map(battle.units.map(u=>[u,{hp:u.hp,shield:u.shield,mana:u.mana,stun:u.stunnedUntil,slow:u.slowUntil,burn:u.burnUntil,buffs:JSON.stringify(u.supportBuffs),regen:u.temporaryRegenUntil}]));
++      api.legacy(caster,current);
++      if(caster.castLock<=0||caster.actionClass!=='cast')return false;
++      affected=battle.units.filter(u=>{
++        const b=before.get(u);return !b||b.hp!==u.hp||b.shield!==u.shield||u.mana>b.mana||b.stun!==u.stunnedUntil||b.slow!==u.slowUntil||b.burn!==u.burnUntil||b.regen!==u.temporaryRegenUntil||b.buffs!==JSON.stringify(u.supportBuffs);
++      }).map(u=>{
++        const b=before.get(u)||{};
++        return {...point(u),damage:u.hp<b.hp,heal:u.hp>b.hp,shield:u.shield>b.shield,buff:u.mana>b.mana||b.buffs!==JSON.stringify(u.supportBuffs)};
++      });
++    } else {
++      affected=execute(spec,caster,current,api);
++      if(ultimate)caster.ultimateUsed=true;
++      finishCast(caster,api,ultimate);
++    }
++    caster.lastSkillName=spec.name;
++    emit(battle,caster,spec,source,affected,ultimate);
++    if(ultimate)api.floating(caster,'ULTIMATE','status');
++    if(caster.awakening==='renewal'&&caster.star>=2) {
++      const healed=targets({target:'hurtAllies',count:2},caster,current,battle).filter(u=>u.hp<u.maxHp);
++      healed.forEach(u=>api.heal(u,u.maxHp*.08));
++      if(healed.length)emit(battle,caster,{name:'Renewal',pattern:'renewal'},point(caster),healed.map(point));
++    }
++    return true;
++  }
++  root.AetherSkillEngine=Object.freeze({cast,targets});
++})(globalThis);
+--- polish-b/public/skills-gallery.html
++++ skills-c/public/skills-gallery.html
+@@ -0,0 +1,19 @@
++<!doctype html>
++<html lang="en">
++<head>
++<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
++<title>Aetherboard Arena — Skills & Ultimates</title>
++<link rel="stylesheet" href="skills-theme.css?v=1.0.1-skills-c">
++<style>
++:root{color-scheme:dark;--text:#f5e7c4;--muted:#b5cbbd}*{box-sizing:border-box}body{margin:0;background:#10262f;color:var(--text);font:14px/1.5 Verdana,Arial,sans-serif}main{max-width:1120px;margin:auto;padding:28px}a{color:#e9d094}header{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:2px solid #8b9172;margin-bottom:24px}h1{font:700 28px Georgia,serif;margin:0}header p{color:var(--muted);font-size:12px}nav{display:flex;gap:16px}label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}button,select{font:inherit;color:var(--text);background:#24474b;border:1px solid #8a9b85;border-radius:2px;min-height:42px;padding:8px 12px}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffe6a5;outline-offset:3px}button[aria-pressed=true]{background:#4e634f;border-color:#ffdfa1}select{width:100%;max-width:420px}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.review-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:22px}.preview-board{position:relative;aspect-ratio:4/3;border:3px solid #96a08a;overflow:hidden;background-color:#234344;background-image:linear-gradient(#5d7b6533 1px,transparent 1px),linear-gradient(90deg,#5d7b6533 1px,transparent 1px);background-size:12.5% 16.6667%}.preview-art{position:absolute;width:9%;height:12%;object-fit:contain;transform:translate(-50%,-50%);image-rendering:pixelated;filter:drop-shadow(0 3px 0 #0b242c)}.preview-art.ally{outline:1px solid #80cbe3}.preview-art.enemy{outline:1px solid #e79280}#effects{position:absolute;inset:0;pointer-events:none}.details{padding:18px;background:#16333b;border:1px solid #81917b;align-self:start}.details h2{margin:0 0 8px;font:700 21px Georgia,serif;color:#ffe1a0}.details p{font-size:12px}.details small{color:var(--muted)}.frame-tools{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}input[type=range]{flex:1;min-width:140px}footer{font-size:11px;color:var(--muted);margin-top:20px}@media(max-width:760px){main{padding:16px}.review-layout{grid-template-columns:1fr}.details{order:2}h1{font-size:24px}}
++</style>
++</head>
++<body><main>
++<header><div><h1>Spirit Skills & Ultimates</h1><p>Aetherboard Arena · 56 spirits · two mana skills each · eight elemental ultimates</p></div><nav><a href="/">Play the game</a><a href="art-gallery.html">Spirit animation gallery</a></nav></header>
++<label for="spirit">Choose a spirit</label><select id="spirit"></select>
++<div class="controls" role="group" aria-label="Skill to preview"><button type="button" data-mode="primary" aria-pressed="true">Skill 1</button><button type="button" data-mode="alternate" aria-pressed="false">Skill 2</button><button type="button" data-mode="ultimate" aria-pressed="false">Ultimate</button></div>
++<div class="review-layout"><section aria-label="Animation preview"><div class="preview-board" id="board"><div id="effects"></div></div><div class="frame-tools"><button type="button" id="playPause">Pause</button><button type="button" id="restart">Restart</button><label for="frame">Frame</label><input type="range" id="frame" min="0" max="19" value="0" step="1"><output id="frameValue">1 / 20</output></div></section><aside class="details" aria-live="polite"><h2 id="name"></h2><small id="meta"></small><p id="description"></p><p id="unlock"></p></aside></div>
++<footer>This gallery previews the actual animation renderer with sample targets. It does not run a battle or change your saved formation. In the game, select a spirit while planning to equip its skill; Ascendance grants its ultimate at two stars.</footer>
++</main>
++<script src="rules.js?v=1.0.1-polish-b"></script><script src="skill-catalog.js?v=1.0.1-skills-c"></script><script src="pixel-text.js?v=1.0.1-polish-b"></script><script src="skill-effects.js?v=1.0.1-skills-c"></script><script src="skills-gallery.js?v=1.0.1-skills-c"></script>
++</body></html>
+--- polish-b/public/skills-gallery.js
++++ skills-c/public/skills-gallery.js
+@@ -0,0 +1,40 @@
++/* Standalone animation review; never reads or writes a game save. */
++(function(){
++  const $=id=>document.getElementById(id),S=globalThis.AetherSkills,R=globalThis.AetherRules;
++  const select=$('spirit'),board=$('board'),effects=$('effects');
++  for(const [key,def] of Object.entries(R.units).sort((a,b)=>a[1].name.localeCompare(b[1].name))){const o=document.createElement('option');o.value=key;o.textContent=`${def.name} · ${def.element} ${def.role}`;select.append(o);}
++  select.value='cinderCub';let mode='primary',playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,time=0,last=null;
++  const actors=[{x:2,y:4,team:'player'},{x:5,y:1,team:'enemy'},{x:4,y:2,team:'enemy'},{x:6,y:2,team:'enemy'},{x:3,y:4,team:'player'}];
++  function sampleTargets(spec,def){
++    const points=[];
++    for(const op of spec.ops||[]){
++      const friendly=op.target==='self'||op.target.endsWith('Allies');
++      const pool=op.target==='self'?[actors[0]]:friendly?[actors[4],actors[0]]:actors.slice(1,4);
++      pool.slice(0,op.count||pool.length).forEach(p=>points.push({...p,damage:!!op.damage,heal:!!(op.heal||op.healPct||op.regen),shield:!!(op.shield||op.shieldPct),buff:!!(op.buff||op.mana||op.cleanse)}));
++      if(op.leech)points.push({...actors[0],heal:true});
++    }
++    if(spec.drainHeal)points.push({...actors[4],heal:true});
++    if(points.length)return points;
++    const supportive=def.abilityKey==='supportHeal'||def.abilityKey==='supportBuff'||['bastion','aegis','ward-ring','sanctuary','rain','life-link','bloom','conduit'].includes(spec.pattern);
++    return (supportive?[actors[4],actors[0]]:actors.slice(1,4)).map(p=>({...p,heal:def.abilityKey==='supportHeal',buff:supportive,damage:!supportive}));
++  }
++  function draw(){
++    const spec=S.roster[select.value][mode],def=R.units[select.value],duration=mode==='ultimate'?1650:800;
++    const event={start:0,duration,expires:duration,source:actors[0],targets:sampleTargets(spec,def),pattern:spec.pattern,name:spec.name,element:def.element,ultimate:mode==='ultimate'};
++    effects.innerHTML=AetherSkillFX.html([event],Math.min(time,duration-1),false);
++    $('frame').value=String(Math.min(19,Math.floor(time/duration*20)));$('frameValue').textContent=`${Number($('frame').value)+1} / 20`;
++  }
++  function load(){
++    const spec=S.roster[select.value][mode],def=R.units[select.value];
++    $('name').textContent=spec.name;$('meta').textContent=`${def.element} · ${def.role} · ${spec.mana} mana`;$('description').textContent=spec.text;
++    $('unlock').textContent=mode==='ultimate'?'Ascendance: replaces the first full-mana cast each battle. Cannot repeat after revival.':'Equip this skill in your spirit’s panel while planning.';
++    board.querySelectorAll('img').forEach(x=>x.remove());actors.forEach((p,i)=>{const img=document.createElement('img');img.src=`assets/pixel/units/${i===0?select.value:i===4?'thornling':['','gloomimp','frosthorn','ripplefin'][i]}.png`;img.className='preview-art '+(p.team==='player'?'ally':'enemy');img.alt=i===0?def.name:p.team==='player'?'Ally target':'Enemy target';img.style.left=`${(p.x+.5)/8*100}%`;img.style.top=`${(p.y+.5)/6*100}%`;board.insertBefore(img,effects);});
++    document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));time=0;draw();
++  }
++  select.addEventListener('change',load);document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;load();}));
++  function updateButton(){$('playPause').textContent=playing?'Pause':'Play';$('playPause').setAttribute('aria-pressed',String(playing));}
++  $('playPause').addEventListener('click',()=>{playing=!playing;last=null;updateButton();});$('restart').addEventListener('click',()=>{time=0;draw();});
++  $('frame').addEventListener('input',()=>{playing=false;updateButton();time=Number($('frame').value)/20*(mode==='ultimate'?1650:800);draw();});
++  function tick(now){if(playing&&last!==null){const duration=mode==='ultimate'?1650:800;time=(time+Math.min(100,now-last))%(duration+350);draw();}last=now;requestAnimationFrame(tick);}
++  load();updateButton();requestAnimationFrame(tick);
++})();
+--- polish-b/public/skills-theme.css
++++ skills-c/public/skills-theme.css
+@@ -0,0 +1,37 @@
++/* Skills & awakenings C — square motifs, readable loadouts, no pointer-blocking FX. */
++.skill-choice-heading {display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:12px 0 7px;font-size:11px;color:#f3d9a0;}
++.skill-choice-heading small {font-size:9px;color:var(--muted);}
++.skill-choice-list {display:grid;grid-template-columns:minmax(0,1fr);gap:7px;}
++.skill-choice {display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start;gap:8px;width:100%;padding:9px;border:1px solid #627d75;border-radius:2px;background:#132e36;color:var(--text);text-align:left;box-shadow:inset 0 0 0 1px #0d2129;}
++.skill-choice[aria-pressed="true"] {border:2px solid #edcc7f;padding:8px;background:#254747;}
++.skill-choice:disabled {opacity:1;cursor:default;}
++.skill-choice:focus-visible {outline:3px solid #fbe4a3;outline-offset:2px;}
++.skill-choice strong {display:block;color:#f4deb3;font-size:11px;line-height:1.35;}
++.skill-choice small {display:block;margin:3px 0;color:#97d8e7;font-size:9px;}
++.skill-choice p {margin:5px 0 0;font-size:10px;line-height:1.5;color:#c3d2bf;}
++.skill-glyph {display:block;width:36px;height:36px;overflow:visible;image-rendering:pixelated;pointer-events:none;}
++.skill-choice-help {margin:7px 0 10px;font-size:9px;line-height:1.45;color:var(--muted);}
++.awakening-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
++.awakening-grid .choice-card {min-height:170px;}
++.awakening-grid .choice-icon {display:flex;justify-content:center;align-items:center;height:48px;}
++.awakening-grid .choice-icon .skill-glyph {width:48px;height:48px;}
++.awakening-grid .choice-desc {font-size:11px;line-height:1.5;}
++.ultimate-detail {border:1px solid #b7a0eb;background:#292c49;padding:10px;margin:10px 0;color:#e9dcff;font-size:10px;line-height:1.55;}
++.ultimate-detail strong {display:block;color:#f0dbab;font-size:12px;}
++.ultimate-detail p {margin:5px 0;}
++.unit-awakening-mark {position:absolute;right:-1px;bottom:7px;z-index:12;display:grid;place-items:center;width:11px;height:11px;border:1px solid #e0d09d;background:#203b41;color:#fff0b9;font:bold 8px/1 monospace;pointer-events:none;}
++.unit-awakening-mark.renewal {border-color:#9ddb9c;color:#d4ffc1;background:#264b36;}
++.unit-awakening-mark.ascendance {border-color:#dbbaf5;color:#ffdf96;background:#49375d;}
++.unit-awakening-mark.spent {border-color:#8a91a4;color:#bdc4d0;background:#303640;}
++.skill-effect-layer {position:absolute;inset:7px;z-index:24;pointer-events:none;overflow:hidden;isolation:isolate;}
++.skill-field-svg {position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;image-rendering:pixelated;}
++.skill-ultimate-banner {position:absolute;left:50%;top:3px;transform:translateX(-50%);padding:5px 8px;border:1px solid #eed692;background:#182039eF;color:#ffe5a5;box-shadow:2px 2px 0 #102031;white-space:nowrap;}
++.skill-ultimate-banner .pixel-text {display:block;}
++@media(max-width:600px) {
++ .awakening-grid .choice-card {padding:10px;min-height:170px;}
++ .awakening-grid .choice-name {font-size:13px;}
++ .awakening-grid .choice-desc {font-size:10px;}
++ .unit-awakening-mark {width:8px;height:8px;font-size:6px;right:-2px;bottom:14px;}
++ .skill-choice strong {font-size:12px;}.skill-choice p {font-size:11px;}
++}
++@media(prefers-reduced-motion:reduce) {.skill-effect-layer {display:none;}}

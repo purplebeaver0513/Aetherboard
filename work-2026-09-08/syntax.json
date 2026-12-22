@@ -1,0 +1,22 @@
+[
+  {
+    "file": "aetherboard-work/server.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "aetherboard-work/public/rules.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "aetherboard-work/public/pixel-art.js",
+    "exit": 0,
+    "output": ""
+  },
+  {
+    "file": "client-syntax-check.js",
+    "exit": 0,
+    "output": ""
+  }
+]

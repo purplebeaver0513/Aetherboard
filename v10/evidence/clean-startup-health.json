@@ -1,0 +1,36 @@
+{
+  "command": "npm start",
+  "testPort": 18129,
+  "defaultPortUnchanged": 8080,
+  "health": {
+    "ok": true,
+    "rooms": 0,
+    "matchmaking": {
+      "standard": 0,
+      "hardcore": 0
+    },
+    "uptime": 0
+  },
+  "pages": {
+    "/": {
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "bytes": 423375
+    },
+    "/pixel-theme.css?v=1.0.1": {
+      "status": 200,
+      "mime": "text/css; charset=utf-8",
+      "bytes": 29887
+    },
+    "/pixel-art.js?v=1.0.1": {
+      "status": 200,
+      "mime": "text/javascript; charset=utf-8",
+      "bytes": 6008
+    },
+    "/assets/pixel/units/cinderCub.png": {
+      "status": 200,
+      "mime": "image/png",
+      "bytes": 559
+    }
+  }
+}

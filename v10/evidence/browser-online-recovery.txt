@@ -1,0 +1,1 @@
+Three actual socket reconnects preserved the same seat and all three reward decisions. Evidence: docs/v10/evidence/browser-online-recovery.json

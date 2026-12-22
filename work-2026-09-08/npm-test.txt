@@ -1,0 +1,119 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test
+> npm run test:rules && npm run test:server && npm run test:commands && npm run test:client && npm run test:http && npm run test:art
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:rules
+> node tests/rules-test.mjs
+
+V9 shared rules passed: 56 spirits; 8 types; 1,000 connected/mirrored three-round arenas; seeded bans; affinities; zero-safe charge limits.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:server
+> node tests/server-smoke-test.mjs
+
+Aetherboard V9 matchmaking and private-lobby server smoke test passed.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:commands
+> node tests/commander-server-test.mjs
+
+V9 commander server validation passed: 6 rounds, per-round/match caps, independent players, idempotence, locked AOE, reconnect replay.
+[{"round":1,"freezeLeft":4,"aoeLeft":2},{"round":2,"freezeLeft":3,"aoeLeft":1},{"round":3,"freezeLeft":2,"aoeLeft":0},{"round":4,"freezeLeft":1,"aoeLeft":0},{"round":5,"freezeLeft":0,"aoeLeft":0},{"round":6,"freezeLeft":0,"aoeLeft":0}]
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:client
+> node --test tests/client-compat-test.mjs
+
+✔ expedition: each unfinished draft pick survives save/reload (29.806768ms)
+✔ endless: each unfinished draft pick survives save/reload (20.413808ms)
+✔ hardcore: each unfinished draft pick survives save/reload (24.603648ms)
+✔ local Duel: both private starter drafts persist independently (38.452787ms)
+✔ local Hardcore Duel: both private starter drafts persist independently (37.511633ms)
+✔ online draft continues using its existing private snapshot envelope (14.09317ms)
+✔ expedition: a sold-out unlocked shop stays sold out on init (11.599037ms)
+✔ expedition: a sold-out locked shop stays sold out on init (10.744519ms)
+✔ hardcore: a sold-out unlocked shop stays sold out on init (12.884077ms)
+✔ hardcore: a sold-out locked shop stays sold out on init (15.484954ms)
+✔ endless: a sold-out unlocked shop stays sold out on init (11.793689ms)
+✔ endless: a sold-out locked shop stays sold out on init (10.795912ms)
+✔ new installation still initializes its opening shop (5.293659ms)
+✔ a partially purchased saved shop is unchanged (10.964023ms)
+✔ item: planning reconnect retains an unclaimed reward (9.197308ms)
+✔ item: settlement consumes exactly one pending reward and persists it (12.916816ms)
+✔ blessing: planning reconnect retains an unclaimed reward (18.561193ms)
+✔ blessing: settlement consumes exactly one pending reward and persists it (22.013386ms)
+✔ market: planning reconnect retains an unclaimed reward (10.766377ms)
+✔ market: settlement consumes exactly one pending reward and persists it (15.721007ms)
+✔ reward sequence retains Black Market, Blessing, item order across reconnects (8.251499ms)
+✔ V9 save fixture round-trips without changing roster, economy, maps or exhausted charges (11.969781ms)
+✔ save/profile/session namespace and snapshot fields retain the V9 contract (6.532216ms)
+✔ malformed storage fails safely without erasing it; old V7/V8 saves remain untouched (8.623818ms)
+✔ replacement socket reclaims its cached room seat (7.957822ms)
+✔ replacement socket does not resume when starting a new queue (6.690256ms)
+✔ new socket without saved credentials connects without fabricating a resume (11.068175ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 550.756523
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:http
+> node --test tests/http-contract-test.mjs
+
+✔ /health keeps its JSON contract and no-store response (233.110593ms)
+✔ / serves the shipped file, not stale content or a replacement entrypoint (43.139104ms)
+✔ /index.html serves the shipped file, not stale content or a replacement entrypoint (18.864666ms)
+✔ /rules.js serves the shipped file, not stale content or a replacement entrypoint (3.179772ms)
+✔ invite query keeps the same game entrypoint (17.910976ms)
+✔ /server.js is not exposed as a public file (2.903776ms)
+✔ /package.json is not exposed as a public file (3.189965ms)
+✔ /missing-file.js is not exposed as a public file (7.406589ms)
+✔ malformed encoded path is rejected without crashing the server (4.508386ms)
+✔ encoded directory traversal cannot read a repository file (3.630137ms)
+✔ /socket keeps the existing WebSocket greeting (9.170684ms)
+✔ V10 CSS and art manifest JS are served with matching bytes and MIME (7.875375ms)
+✔ Every bundled PNG is reachable through the unchanged public server (533.790624ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1026.656242
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:art
+> node --test tests/pixel-art-test.mjs
+
+✔ All 56 stable spirit IDs have unique 32x32 RGBA pixel assets (4.789199ms)
+✔ Every element, class, item and commander ability has a bundled icon (19.306121ms)
+✔ All six existing maps have floors; all existing hazards/nodes have textures (0.93896ms)
+✔ Backend, shared rules, ports, launchers and deployment configuration match v9.0.1 (0.579082ms)
+✔ Release 1.0.1 / edition 10 retains save and shared-rules schema 9 (11.138519ms)
+✔ Bundled sprites are used without writing custom overrides or game state (6.230411ms)
+✔ Existing user custom images take priority and are safely escaped (8.672318ms)
+✔ The prior placeholder path remains valid when art module is unavailable (6.800383ms)
+✔ Presentation script neither accesses persistence nor installs timers/gameplay handlers (1.557988ms)
+✔ Art module gracefully falls back from a failed custom sprite (1.808351ms)
+✔ Static HTML and CSS contain no missing bundled art references (6.206167ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 226.093908
+npm notice
+npm notice New major version of npm available! 11.9.0 -> 12.0.2
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.0.2
+npm notice To update run: npm install -g npm@12.0.2
+npm notice

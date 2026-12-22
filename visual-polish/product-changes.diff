@@ -1,0 +1,334 @@
+--- animation-a/public/index.html
++++ polish-b/public/index.html
+@@ -2970,7 +2970,7 @@
+     .aoe-choice-grid .tag { display:inline-block; margin-top:7px; }
+     .commander-budget-note { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 14px; padding:12px; border:1px solid rgba(154,204,255,.25); border-radius:11px; background:rgba(52,108,164,.12); }
+     .commander-budget-note b { font-size:13px; }
+-    .commander-budget-note span { display:block; width:100%; font-size:11px; line-height:1.5; color:var(--muted); }
++    .commander-budget-note > span { display:block; width:100%; font-size:11px; line-height:1.5; color:var(--muted); }
+     .random-ban-notice { padding:12px; margin:0 0 12px; border:1px solid rgba(255,126,153,.32); border-radius:12px; background:rgba(153,41,77,.12); }
+     .random-ban-notice strong { font-size:12px; color:#ffa5b7; }
+     .random-ban-notice p { font-size:13px; margin:8px 0; }
+@@ -3015,12 +3015,30 @@
+   </style>
+   <link rel="stylesheet" href="pixel-theme.css?v=1.0.1" />
+   <link rel="stylesheet" href="animated-theme.css?v=1.0.1-animation-a" />
++  <link rel="stylesheet" href="polish-theme.css?v=1.0.1-polish-b" />
+   <link rel="icon" href="assets/pixel/ui/crest.png" type="image/png" />
+ </head>
+ <body class="title-open">
+   <noscript><div class="noscript">This game needs JavaScript enabled to run.</div></noscript>
+ 
+-  <section class="title-screen" id="titleScreen" aria-labelledby="titleLogo">
++  <section class="opening-screen" id="openingScreen" aria-labelledby="openingTitle">
++    <img class="opening-landscape" src="assets/animated/ui/title-panorama.png" width="1536" height="1024" alt="" fetchpriority="high" />
++    <div class="arena-motes" aria-hidden="true"></div>
++    <div class="opening-inner">
++      <nav class="opening-nav" aria-label="Title controls">
++        <button class="small-button" id="openingSettingsButton" type="button">Settings</button>
++        <button class="small-button" id="openingChangelogButton" type="button">Changelog</button>
++      </nav>
++      <h1 class="opening-heading" id="openingTitle"><img src="assets/pixel/ui/logo.png" width="274" height="40" alt="Aetherboard" /><span class="opening-subtitle" id="openingArenaTitle">ARENA</span></h1>
++      <div class="opening-start">
++        <button class="primary-button opening-play" id="openingPlayButton" type="button">PLAY</button>
++        <p>Gather your spirits. Choose your adventure.</p>
++      </div>
++      <p class="opening-version">Version 10 · 1.0.1 · Visual polish B</p>
++    </div>
++  </section>
++
++  <section class="title-screen hidden" id="titleScreen" aria-labelledby="titleLogo">
+     <span class="title-orb" aria-hidden="true" style="--x:4%;--y:18%;--size:68px;--speed:7.4s;--delay:-1s;--orb-a:#ff8a58;--orb-b:#512334;--glow:rgba(255,112,82,.22);--opacity:.62"><img src="assets/pixel/units/cinderCub.png" width="32" height="32" alt="" draggable="false" /></span>
+     <span class="title-orb" aria-hidden="true" style="--x:89%;--y:13%;--size:84px;--speed:8.7s;--delay:-3s;--orb-a:#68b8ff;--orb-b:#243c76;--glow:rgba(76,156,255,.22);--opacity:.65"><img src="assets/pixel/units/ripplefin.png" width="32" height="32" alt="" draggable="false" /></span>
+     <span class="title-orb" aria-hidden="true" style="--x:1%;--y:74%;--size:96px;--speed:10s;--delay:-5s;--orb-a:#6dcf8d;--orb-b:#234c43;--glow:rgba(87,220,142,.20);--opacity:.38"><img src="assets/pixel/units/thornling.png" width="32" height="32" alt="" draggable="false" /></span>
+@@ -3033,9 +3051,10 @@
+         <div class="title-nav-brand">
+           <span class="title-nav-mark" aria-hidden="true"><img src="assets/pixel/ui/crest.png" width="32" height="32" alt="" /></span>
+           <span>Aetherboard</span>
+-          <small>v1.0.1 · Version 10 · Animated</small>
++          <small>v1.0.1 · Version 10 · Polish B</small>
+         </div>
+         <div class="title-nav-actions">
++          <button class="small-button opening-back" id="titleBackButton" type="button">Title screen</button>
+           <button class="title-circle-button" id="titleMusicButton" type="button" title="Toggle music" aria-label="Toggle music">♫</button>
+           <button class="title-circle-button" id="titleSoundButton" type="button" title="Toggle sound effects" aria-label="Toggle sound effects">🔊</button>
+           <button class="title-circle-button" id="titleHelpButton" type="button" title="How to play" aria-label="How to play">?</button>
+@@ -3327,7 +3346,8 @@
+     </div>
+   </div>
+ 
+-  <script src="rules.js"></script>
++  <script src="rules.js?v=1.0.1-polish-b"></script>
++  <script src="pixel-text.js?v=1.0.1-polish-b"></script>
+   <script src="pixel-art.js?v=1.0.1"></script>
+   <script src="animated-art-data.js?v=1.0.1-animation-a"></script>
+   <script src="animated-art.js?v=1.0.1-animation-a"></script>
+@@ -3758,6 +3778,7 @@
+       "battleButton", "selectedLocation", "selectedCard", "inventoryList", "enemyPowerLabel",
+       "enemyList", "lockButton", "xpButton", "rerollButton", "shopList", "benchList",
+       "toastLayer", "modalBackdrop", "modalTitle", "modalSubtitle", "modalBody", "modalActions",
++      "openingScreen", "openingPlayButton", "openingSettingsButton", "openingChangelogButton", "openingArenaTitle", "titleBackButton",
+       "titleScreen", "titleMusicButton", "titleSoundButton", "titleHelpButton", "titleNameInput", "titleName2Group", "titleName2Input", "titleModeHint",
+       "titlePlayButton", "titlePlaySub", "titleContinueButton", "titleContinueLabel", "titleHardcoreDuelOption", "titleHardcoreDuelToggle",
+       "titleContinueMeta", "titleBestValue", "musicButton", "teamBuffButton", "teamBuffCount", "runInfoButton",
+@@ -3810,7 +3831,7 @@
+   }
+ 
+   function titleScreenOpen() {
+-    return Boolean(els.titleScreen && !els.titleScreen.classList.contains("hidden"));
++    return openingScreenOpen() || Boolean(els.titleScreen && !els.titleScreen.classList.contains("hidden"));
+   }
+ 
+   function getTitleCommanderName() {
+@@ -3895,6 +3916,56 @@
+     els.titleContinueMeta.textContent = `Round ${state.round} · ${modeName(state.mode)} · ${totalOwned} total spirit${totalOwned === 1 ? "" : "s"}`;
+   }
+ 
++  function openingScreenOpen() {
++    return Boolean(els.openingScreen && !els.openingScreen.classList.contains("hidden"));
++  }
++
++  function showOpeningScreen() {
++    closeModal(true);
++    els.titleScreen?.classList.add("hidden");
++    els.openingScreen?.classList.remove("hidden");
++    document.body.classList.add("title-open");
++    els.app?.setAttribute("aria-hidden", "true");
++    if (els.app) els.app.inert = true;
++    if (els.openingArenaTitle && globalThis.AetherPixelText) els.openingArenaTitle.innerHTML = globalThis.AetherPixelText.html("ARENA", 4);
++    if (els.openingPlayButton && globalThis.AetherPixelText) els.openingPlayButton.innerHTML = globalThis.AetherPixelText.html("PLAY", 3);
++    requestAnimationFrame(() => els.openingPlayButton?.focus({ preventScroll: true }));
++  }
++
++  function enterModeMenu() {
++    showTitleScreen({ allowContinue: titleHasSavedRun, preserveMode: false });
++  }
++
++  function showOpeningSettings() {
++    openModal({
++      title: "Settings", subtitle: "Set the sound for your adventure.",
++      body: `<div class="settings-list">
++        <div class="settings-row"><div><strong>Music</strong><p>The arena soundtrack.</p></div><button id="openingMusicToggle" type="button" class="small-button" aria-label="Music" aria-pressed="${Boolean(state.music)}">${state.music ? "On" : "Off"}</button></div>
++        <div class="settings-row"><div><strong>Sound effects</strong><p>Combat, spells and menu sounds.</p></div><button id="openingSoundToggle" type="button" class="small-button" aria-label="Sound effects" aria-pressed="${Boolean(state.sound)}">${state.sound ? "On" : "Off"}</button></div>
++      </div>`,
++      actions: [{ label: "Done", onClick: () => { closeModal(true); els.openingSettingsButton?.focus(); } }]
++    });
++    const update = (button, enabled) => { button.setAttribute("aria-pressed", String(enabled)); button.textContent = enabled ? "On" : "Off"; };
++    const music = document.getElementById("openingMusicToggle"), sound = document.getElementById("openingSoundToggle");
++    music.addEventListener("click", () => { toggleMusic(); update(music, state.music); });
++    sound.addEventListener("click", () => { toggleSound(); update(sound, state.sound); });
++    music.focus();
++  }
++
++  function showOpeningChangelog() {
++    openModal({ title: "Changelog", subtitle: "Version 10 · 1.0.1 · Visual polish B", body: `
++      <ul class="polish-changelog">
++        <li>A new landscape title screen. Play opens the familiar Expedition, Endless and multiplayer menu.</li>
++        <li>Damage, healing, shields and battle status popups use crisp pixel lettering.</li>
++        <li>Freeze and area-attack icons now have matching square frames.</li>
++        <li>Spirit element badges are visible on the board, bench and enemy preview.</li>
++        <li>Arena hazards and weather fit their biome. Frozen Pass has ice, and lava belongs in Ember Foundry.</li>
++      </ul><p>Includes the animated spirits, items, spells and terrain from animation revision A.</p>`,
++      actions: [{ label: "Back", onClick: () => { closeModal(true); els.openingChangelogButton?.focus(); } }]
++    });
++    els.modalActions.querySelector("button")?.focus();
++  }
++
+   function showTitleScreen({ allowContinue = true, preserveMode = true } = {}) {
+     if (!els.titleScreen) return;
+     closeModal(true);
+@@ -3914,16 +3985,20 @@
+     if (els.titleHardcoreDuelToggle) els.titleHardcoreDuelToggle.checked = titleDuelHardcore;
+     updateTitleContinue();
+     updateTitleRecord();
++    els.openingScreen?.classList.add("hidden");
+     els.titleScreen.classList.remove("hidden");
+     document.body.classList.add("title-open");
+     els.app?.setAttribute("aria-hidden", "true");
++    if (els.app) els.app.inert = true;
+     requestAnimationFrame(() => els.titleNameInput?.focus({ preventScroll: true }));
+   }
+   function hideTitleScreen() {
++    els.openingScreen?.classList.add("hidden");
+     if (!els.titleScreen) return;
+     els.titleScreen.classList.add("hidden");
+     document.body.classList.remove("title-open");
+     els.app?.setAttribute("aria-hidden", "false");
++    if (els.app) els.app.inert = false;
+   }
+ 
+   function beginFromTitle() {
+@@ -5163,7 +5238,7 @@
+     const body = document.createElement('div');
+     const bans = hardcoreRulesActive() ? (state.hardcore?.bannedUnits || []) : [];
+     body.innerHTML = `${bans.length ? `<div class="random-ban-notice"><strong>☠ Random bans · this match</strong><p>${bans.map(key => `${UNIT_DEFS[key].icon} ${UNIT_DEFS[key].name}`).join(' &nbsp; · &nbsp; ')}</p><small>Chosen automatically once. All other spirits stay in the shop; no deck-building step.</small></div>` : ''}
+-      <div class="commander-budget-note"><b>❄ 5 Freezes</b><b>✹ 3 area attacks</b><span>These are your total charges for this entire run. At most one of each per battle, with a 3.5-second shared cooldown. Aegis Shield and Focus each refresh every round.</span></div>
++      <div class="commander-budget-note"><b>${pixelIconHtml("freeze", "❄")} 5 Freezes</b><b>${pixelIconHtml("meteor", "✹")} 3 area attacks</b><span>These are your total charges for this entire run. At most one of each per battle, with a 3.5-second shared cooldown. Aegis Shield and Focus each refresh every round.</span></div>
+       <div class="choice-grid aoe-choice-grid">${Object.entries(RULES.aoe).map(([key,spell]) => `<button type="button" class="choice-card" data-aoe-choice="${key}"><span class="choice-icon">${pixelIconHtml(key, spell.icon)}</span><span class="choice-name">${spell.name}</span><span class="tag">${spell.element} · radius ${spell.radius}</span><span class="choice-desc">${spell.text}</span><span class="draft-card-meta">3 uses for the whole run</span></button>`).join('')}</div>`;
+     openModal({title:`Choose ${sanitizeCommanderName(state.commanderName)}'s area attack`,subtitle:'Pick once before the starter draft. This choice remains locked until the next match.',body,locked:true});
+     body.querySelectorAll('[data-aoe-choice]').forEach(button => button.addEventListener('click', () => {
+@@ -5551,8 +5626,9 @@
+       inspectedEnemy: null,
+       streak: 0,
+       speed: 1,
+-      sound: true,
+-      music: true,
++      // Keep title-screen settings when creating a solo, local or online run.
++      sound: state?.sound !== false,
++      music: state?.music !== false,
+       battleLog: isHardcore ? [
+         { text: "Hardcore rule: a spirit knocked out in battle is permanently lost unless protected by a Grave Idol.", type: "bad" },
+         { text: "Two random spirit bans apply automatically. Choose an area attack, then draft.", type: "gold" }
+@@ -6755,7 +6831,7 @@
+       const unit = state.units[id];
+       const isSelected = selected?.unitId === id;
+       const element = createPlanningUnitElement(unit, false, isSelected);
+-      element.setAttribute("aria-label", `${UNIT_DEFS[unit.defKey].name}, ${unit.star} star`);
++      element.setAttribute("aria-label", `${UNIT_DEFS[unit.defKey].name}, ${UNIT_DEFS[unit.defKey].element}, ${UNIT_DEFS[unit.defKey].role}, ${unit.star} star`);
+       element.addEventListener("click", event => {
+         event.stopPropagation();
+         selectPlayerUnit("board", index);
+@@ -6764,18 +6840,25 @@
+     });
+   }
+ 
++  function unitTypeBadgeHtml(def) {
++    const trait = TRAIT_INFO[def.element];
++    return `<span class="unit-type-badge" style="--type-color:${def.colors?.[0] || "#a4c5bc"}" title="${def.element} · ${def.role}">${pixelIconHtml(def.element, trait?.icon || "")}${def.element}</span>`;
++  }
++
+   function createPlanningUnitElement(unit, enemy = false, selected = false) {
+     const def = UNIT_DEFS[unit.defKey];
+     const button = document.createElement("button");
+     button.type = "button";
+     const teamClass = enemy ? "enemy enemy-preview" : "player";
+     button.className = `board-unit ${teamClass}${selected ? " selected" : ""}`;
++    button.title = `${enemy ? "ENEMY" : "YOUR TEAM"} · ${def.name} · ${def.element} · ${def.role}`;
+     button.style.setProperty("--unit-a", def.colors[0]);
+     button.style.setProperty("--unit-b", def.colors[1]);
+     button.innerHTML = `
+       <span class="team-marker">${enemy ? "ENEMY" : "YOU"}</span>
+       <span class="unit-stars">${starString(unit.star)}</span>
+       <span class="unit-icon">${unitVisualHtml(unit.defKey, def.icon)}</span>
++      ${unitTypeBadgeHtml(def)}
+       <span class="unit-name-tiny">${def.name}</span>
+       ${unit.awakening ? `<span class="unit-level-badge" title="Awakened">${unit.awakening === "force" ? "⚔" : "◆"}</span>` : ""}
+     `;
+@@ -6801,7 +6884,7 @@
+     button.className = `board-unit ${displayTeam}${actionClass ? ` ${actionClass}` : ""}${stunned ? " stunned" : ""}${focusMarked ? " focus-marked" : ""}${targetableEnemy ? " command-target-enemy" : ""}`;
+     button.style.setProperty("--unit-a", def.colors[0]);
+     button.style.setProperty("--unit-b", def.colors[1]);
+-    button.title = `${displayTeam === "enemy" ? "ENEMY" : "YOUR TEAM"} · ${def.name} · ${Math.ceil(unit.hp)}/${Math.ceil(unit.maxHp)} HP`;
++    button.title = `${displayTeam === "enemy" ? "ENEMY" : "YOUR TEAM"} · ${def.name} · ${def.element} · ${def.role} · ${Math.ceil(unit.hp)}/${Math.ceil(unit.maxHp)} HP`;
+     button.addEventListener("click", event => {
+       event.stopPropagation();
+       if (state.phase === "battle" && commandTargeting === "focus" && displayTeam === "enemy") {
+@@ -6827,6 +6910,7 @@
+       <span class="team-marker">${displayTeam === "enemy" ? "ENEMY" : "YOU"}</span>
+       <span class="unit-stars">${starString(unit.star)}</span>
+       <span class="unit-icon">${unitVisualHtml(unit.defKey, def.icon, visual)}</span>
++      ${unitTypeBadgeHtml(def)}
+       <span class="unit-name-tiny">${def.name}</span>
+       <span class="status-icons">${status.slice(0, 3).map(icon => `<span>${icon}</span>`).join("")}</span>
+       <span class="health-stack">
+@@ -6851,8 +6935,10 @@
+     els.floatingLayer.innerHTML = combat.floating.map(entry => {
+       const source = combat.units.find(unit => unit.combatId === entry.unitId);
+       const displayTeam = source ? combatDisplayTeam(source) : (entry.team || "");
++      const text = globalThis.AetherPixelText?.html(entry.text) || artAttribute(entry.text);
++      const age = Math.max(0, now - (entry.lastAt ?? entry.createdAt ?? now));
+       return `
+-      <span class="float-text ${entry.kind} ${displayTeam}" style="left:${((entry.x + 0.5) / BOARD_COLS) * 100}%;top:${((entry.y + 0.5) / BOARD_ROWS) * 100}%;--lane-offset:${(entry.lane || 0) * 11}px;--side-offset:${entry.sideOffset || 0}px">${entry.text}</span>
++      <span class="float-text ${entry.kind} ${displayTeam}" style="left:${((entry.x + 0.5) / BOARD_COLS) * 100}%;top:${((entry.y + 0.5) / BOARD_ROWS) * 100}%;--lane-offset:${(entry.lane || 0) * 11}px;--side-offset:${entry.sideOffset || 0}px;--float-delay:-${age}ms">${text}</span>
+     `;
+     }).join("");
+   }
+@@ -6866,7 +6952,7 @@
+       slot.type = "button";
+       slot.className = `bench-slot${state.selected && state.phase === "planning" ? " move-target" : ""}`;
+       slot.disabled = state.phase !== "planning";
+-      slot.setAttribute("aria-label", unit ? `Bench: ${UNIT_DEFS[unit.defKey].name}` : `Empty bench slot ${index + 1}`);
++      slot.setAttribute("aria-label", unit ? `Bench: ${UNIT_DEFS[unit.defKey].name}, ${UNIT_DEFS[unit.defKey].element}, ${UNIT_DEFS[unit.defKey].role}` : `Empty bench slot ${index + 1}`);
+       slot.addEventListener("click", () => onBenchClick(index));
+       if (unit) {
+         const def = UNIT_DEFS[unit.defKey];
+@@ -6875,6 +6961,7 @@
+           <span class="bench-unit${selected ? " selected" : ""}" style="--unit-a:${def.colors[0]};--unit-b:${def.colors[1]}">
+             <span class="bench-stars">${starString(unit.star)}</span>${unitVisualHtml(unit.defKey, def.icon)}
+           </span>
++          ${unitTypeBadgeHtml(def)}
+         `;
+       }
+       els.benchList.appendChild(slot);
+@@ -7147,9 +7234,10 @@
+     els.enemyList.innerHTML = enemies.map(enemy => {
+       const def = UNIT_DEFS[enemy.defKey];
+       return `
+-        <button class="enemy-mini" data-enemy-pos="${enemy.pos}" title="Inspect ${def.name}">
++        <button class="enemy-mini" data-enemy-pos="${enemy.pos}" title="Inspect ${def.name} · ${def.element} · ${def.role}">
+           <div class="enemy-mini-icon">${unitVisualHtml(enemy.defKey, def.icon)}</div>
+           <div class="enemy-mini-name">${def.name}</div>
++          ${unitTypeBadgeHtml(def)}
+           <div class="enemy-mini-stars">${starString(enemy.star)}</div>
+         </button>
+       `;
+@@ -9798,6 +9886,10 @@
+   }
+ 
+   function bindEvents() {
++    els.openingPlayButton?.addEventListener("click", enterModeMenu);
++    els.openingSettingsButton?.addEventListener("click", showOpeningSettings);
++    els.openingChangelogButton?.addEventListener("click", showOpeningChangelog);
++    els.titleBackButton?.addEventListener("click", showOpeningScreen);
+     els.helpButton.addEventListener("click", showHelp);
+     els.titleHelpButton.addEventListener("click", showHelp);
+     els.titleHardcoreDuelToggle?.addEventListener("change", () => {
+@@ -9877,7 +9969,12 @@
+       const modalOpen = !els.modalBackdrop.classList.contains("hidden");
+       if (tag === "input" || tag === "textarea") return;
+       if (titleScreenOpen() && !modalOpen) {
+-        if (event.key === "Enter") beginFromTitle();
++        if (event.key === "Enter" && tag !== "button") {
++          event.preventDefault();
++          if (openingScreenOpen()) enterModeMenu();
++          else beginFromTitle();
++        }
++        if (event.key === "Escape" && !openingScreenOpen()) showOpeningScreen();
+         return;
+       }
+       if (event.key === "Escape") {
+@@ -9934,6 +10031,7 @@
+     setTitleMode(state.mode, true);
+     showTitleScreen({ allowContinue: titleHasSavedRun, preserveMode: true });
+     const savedOnlineSession = loadOnlineSession();
++    if (!savedOnlineSession && !new URLSearchParams(location.search).get("room")) showOpeningScreen();
+     if (savedOnlineSession && !new URLSearchParams(location.search).get("room")) {
+       setTimeout(() => {
+         showOnlineWaiting("Reconnecting", "Checking whether your previous online match is still active…", "📡");
+--- animation-a/public/rules.js
++++ polish-b/public/rules.js
+@@ -1446,11 +1446,22 @@
+       const featured = {emberFoundry:'lava',verdantChasm:'brush',frozenPass:'ice',stormCoast:'current',moonlitRuins:'brush',skyBastion:null}[mapKey];
+       if (featured) takePairs(3 + Math.floor(rng()*2), (a,b) => tileLists[featured].push(a,b));
+       // A secondary patch changes routing without obscuring the main arena identity.
+-      const other = shuffled(kinds.filter(k => k !== featured),rng)[0];
++      // Consume the original shuffle so obstacles, nodes and their RNG sequence stay stable.
++      const secondaryOrder = shuffled(kinds.filter(k => k !== featured),rng);
++      const biomeTerrain = {
++        emberFoundry:['lava'], verdantChasm:['brush','current'], frozenPass:['ice'],
++        stormCoast:['current','brush'], moonlitRuins:['brush','current'], skyBastion:['current']
++      }[mapKey];
++      const other = secondaryOrder.find(kind => biomeTerrain.includes(kind)) || featured;
+       takePairs(1, (a,b) => tileLists[other].push(a,b));
+       const nodes = {}, nodeKinds = shuffled(['speed','ward','mana'],rng);
+       takePairs(3, (a,b) => {const k=nodeKinds.shift(); nodes[a]=k; nodes[b]=k;});
+-      const weatherKeys=Object.keys(DATA.weather), weatherKey=weatherKeys[Math.floor(rng()*weatherKeys.length)];
++      const weatherKeys = {
++        emberFoundry:['clear','night','solar','arcane'], verdantChasm:['clear','night','rain','arcane'],
++        frozenPass:['clear','night','blizzard'], stormCoast:['clear','night','rain','arcane'],
++        moonlitRuins:['night','arcane'], skyBastion:['clear','night','arcane']
++      }[mapKey];
++      const weatherKey=weatherKeys[Math.floor(rng()*weatherKeys.length)];
+       terrain = {segment, segmentKey:cacheKey, startRound:segment*3+1, endRound:segment*3+3, mapKey,weatherKey,
+         blocked:[...blocked].sort((a,b)=>a-b),...tileLists,nodes};
+       if (arenaCache.size >= 64) arenaCache.delete(arenaCache.keys().next().value);

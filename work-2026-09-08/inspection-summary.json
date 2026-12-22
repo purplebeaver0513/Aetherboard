@@ -1,0 +1,25 @@
+{
+  "release": "1.0.1",
+  "edition": 10,
+  "baseline_archive": "aetherboard_v10_1_0_1.zip",
+  "baseline_archive_sha256": "8a5fb84960d597718db1472fab0dc36bd3185853ec0382883d02903db5d8b33d",
+  "baseline_files": 269,
+  "baseline_files_changed": [],
+  "node": "v24.19.0",
+  "npm": "11.9.0",
+  "python": "3.12.13",
+  "npm_test_exit_code": 0,
+  "node_suites": {
+    "rules": "passed",
+    "server": "passed",
+    "commands": "passed (six rounds)",
+    "client": "27 passed, 0 failed",
+    "http": "13 passed, 0 failed",
+    "art": "11 passed, 0 failed"
+  },
+  "syntax": "passed",
+  "npm_start_rehearsal": "passed; six HTTP 200 responses; process stopped afterward",
+  "browser": "incomplete; navigation stalled and was interrupted; existing Python browser suites not rerun",
+  "new_gameplay_increment": false,
+  "next_increment_status": "Local Duel interruption recovery proposed for user decision"
+}

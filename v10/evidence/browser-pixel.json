@@ -1,0 +1,1159 @@
+{
+  "titleLayouts": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "scrollHeight": 1080,
+      "menu": {
+        "x": 1067.25,
+        "y": 190.140625,
+        "width": 454.734375,
+        "height": 723.703125,
+        "right": 1521.984375,
+        "bottom": 913.84375
+      },
+      "play": {
+        "x": 1089.25,
+        "y": 812.84375,
+        "width": 410.734375,
+        "height": 60,
+        "right": 1499.984375,
+        "bottom": 872.84375
+      },
+      "logo": {
+        "x": 398,
+        "y": 252.28125,
+        "width": 625.25,
+        "height": 91.265625,
+        "right": 1023.25,
+        "bottom": 343.546875
+      },
+      "hiddenContinue": "none",
+      "missingImages": 0
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "menu": {
+        "x": 827.25,
+        "y": 100.140625,
+        "width": 454.734375,
+        "height": 723.703125,
+        "right": 1281.984375,
+        "bottom": 823.84375
+      },
+      "play": {
+        "x": 849.25,
+        "y": 722.84375,
+        "width": 410.734375,
+        "height": 60,
+        "right": 1259.984375,
+        "bottom": 782.84375
+      },
+      "logo": {
+        "x": 158,
+        "y": 162.28125,
+        "width": 625.25,
+        "height": 91.265625,
+        "right": 783.25,
+        "bottom": 253.546875
+      },
+      "hiddenContinue": "none",
+      "missingImages": 0
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "menu": {
+        "x": 786.890625,
+        "y": 165.5,
+        "width": 458.09375,
+        "height": 479,
+        "right": 1244.984375,
+        "bottom": 644.5
+      },
+      "play": {
+        "x": 802.890625,
+        "y": 567.5,
+        "width": 426.09375,
+        "height": 48,
+        "right": 1228.984375,
+        "bottom": 615.5
+      },
+      "logo": {
+        "x": 121,
+        "y": 179.59375,
+        "width": 598.390625,
+        "height": 87.34375,
+        "right": 719.390625,
+        "bottom": 266.9375
+      },
+      "hiddenContinue": "none",
+      "missingImages": 0
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "scrollHeight": 720,
+      "menu": {
+        "x": 743.890625,
+        "y": 139,
+        "width": 458.09375,
+        "height": 479,
+        "right": 1201.984375,
+        "bottom": 618
+      },
+      "play": {
+        "x": 759.890625,
+        "y": 541,
+        "width": 426.09375,
+        "height": 48,
+        "right": 1185.984375,
+        "bottom": 589
+      },
+      "logo": {
+        "x": 78,
+        "y": 155.59375,
+        "width": 598.390625,
+        "height": 87.34375,
+        "right": 676.390625,
+        "bottom": 242.9375
+      },
+      "hiddenContinue": "none",
+      "missingImages": 0
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "scrollHeight": 768,
+      "menu": {
+        "x": 603.578125,
+        "y": 165.5,
+        "width": 392.40625,
+        "height": 479,
+        "right": 995.984375,
+        "bottom": 644.5
+      },
+      "play": {
+        "x": 619.578125,
+        "y": 567.5,
+        "width": 360.40625,
+        "height": 48,
+        "right": 979.984375,
+        "bottom": 615.5
+      },
+      "logo": {
+        "x": 28,
+        "y": 185.84375,
+        "width": 512.59375,
+        "height": 74.828125,
+        "right": 540.59375,
+        "bottom": 260.671875
+      },
+      "hiddenContinue": "none",
+      "missingImages": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "scrollHeight": 2040,
+      "menu": {
+        "x": 124,
+        "y": 681.0625,
+        "width": 520,
+        "height": 709.390625,
+        "right": 644,
+        "bottom": 1390.453125
+      },
+      "play": {
+        "x": 142,
+        "y": 1293.453125,
+        "width": 484,
+        "height": 60,
+        "right": 626,
+        "bottom": 1353.453125
+      },
+      "logo": {
+        "x": 109,
+        "y": 123,
+        "width": 550,
+        "height": 80.28125,
+        "right": 659,
+        "bottom": 203.28125
+      },
+      "hiddenContinue": "none",
+      "missingImages": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 1781,
+      "menu": {
+        "x": 12,
+        "y": 564.921875,
+        "width": 366,
+        "height": 701.53125,
+        "right": 378,
+        "bottom": 1266.453125
+      },
+      "play": {
+        "x": 30,
+        "y": 1169.453125,
+        "width": 330,
+        "height": 60,
+        "right": 360,
+        "bottom": 1229.453125
+      },
+      "logo": {
+        "x": 12,
+        "y": 111,
+        "width": 366,
+        "height": 53.421875,
+        "right": 378,
+        "bottom": 164.421875
+      },
+      "hiddenContinue": "none",
+      "missingImages": 0
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "scrollWidth": 360,
+      "scrollHeight": 1765,
+      "menu": {
+        "x": 12,
+        "y": 564.8125,
+        "width": 336,
+        "height": 701.53125,
+        "right": 348,
+        "bottom": 1266.34375
+      },
+      "play": {
+        "x": 30,
+        "y": 1169.34375,
+        "width": 300,
+        "height": 60,
+        "right": 330,
+        "bottom": 1229.34375
+      },
+      "logo": {
+        "x": 12,
+        "y": 111,
+        "width": 336,
+        "height": 49.046875,
+        "right": 348,
+        "bottom": 160.046875
+      },
+      "hiddenContinue": "none",
+      "missingImages": 0
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "scrollHeight": 2059,
+      "menu": {
+        "x": 162,
+        "y": 655.0625,
+        "width": 520,
+        "height": 709.390625,
+        "right": 682,
+        "bottom": 1364.453125
+      },
+      "play": {
+        "x": 180,
+        "y": 1267.453125,
+        "width": 484,
+        "height": 60,
+        "right": 664,
+        "bottom": 1327.453125
+      },
+      "logo": {
+        "x": 147,
+        "y": 123,
+        "width": 550,
+        "height": 80.28125,
+        "right": 697,
+        "bottom": 203.28125
+      },
+      "hiddenContinue": "none",
+      "missingImages": 0
+    }
+  ],
+  "draft": {
+    "images": 4,
+    "threePicksCompleted": true,
+    "automaticBans": [
+      "ashwing",
+      "snowpuff"
+    ]
+  },
+  "mapSkins": [
+    {
+      "map": "emberFoundry",
+      "skin": "emberFoundry",
+      "cells": 48
+    },
+    {
+      "map": "verdantChasm",
+      "skin": "verdantChasm",
+      "cells": 48
+    },
+    {
+      "map": "frozenPass",
+      "skin": "frozenPass",
+      "cells": 48
+    },
+    {
+      "map": "stormCoast",
+      "skin": "stormCoast",
+      "cells": 48
+    },
+    {
+      "map": "moonlitRuins",
+      "skin": "moonlitRuins",
+      "cells": 48
+    },
+    {
+      "map": "skyBastion",
+      "skin": "skyBastion",
+      "cells": 48
+    }
+  ],
+  "boardLayouts": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "scrollHeight": 1080,
+      "arena": {
+        "x": 228,
+        "y": 78,
+        "width": 1446,
+        "height": 836,
+        "right": 1674,
+        "bottom": 914
+      },
+      "board": {
+        "x": 510,
+        "y": 135,
+        "width": 882,
+        "height": 661.5,
+        "right": 1392,
+        "bottom": 796.5
+      },
+      "battle": {
+        "x": 1482.625,
+        "y": 815.5,
+        "width": 180.375,
+        "height": 42.5,
+        "right": 1663,
+        "bottom": 858
+      },
+      "commands": [
+        {
+          "x": 239,
+          "y": 869,
+          "width": 105.59375,
+          "height": 32,
+          "right": 344.59375,
+          "bottom": 901
+        },
+        {
+          "x": 349.59375,
+          "y": 869,
+          "width": 137.8125,
+          "height": 32,
+          "right": 487.40625,
+          "bottom": 901
+        },
+        {
+          "x": 492.40625,
+          "y": 869,
+          "width": 73.015625,
+          "height": 32,
+          "right": 565.421875,
+          "bottom": 901
+        },
+        {
+          "x": 570.421875,
+          "y": 869,
+          "width": 72.453125,
+          "height": 32,
+          "right": 642.875,
+          "bottom": 901
+        }
+      ],
+      "side": [
+        {
+          "x": 1693,
+          "y": 88,
+          "width": 208,
+          "height": 482.59375,
+          "right": 1901,
+          "bottom": 570.59375
+        },
+        {
+          "x": 1693,
+          "y": 577.59375,
+          "width": 208,
+          "height": 124,
+          "right": 1901,
+          "bottom": 701.59375
+        },
+        {
+          "x": 1693,
+          "y": 708.59375,
+          "width": 208,
+          "height": 95,
+          "right": 1901,
+          "bottom": 803.59375
+        }
+      ],
+      "hiddenCancel": "none"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 900,
+      "arena": {
+        "x": 228,
+        "y": 78,
+        "width": 966,
+        "height": 656,
+        "right": 1194,
+        "bottom": 734
+      },
+      "board": {
+        "x": 390,
+        "y": 135,
+        "width": 642,
+        "height": 481.5,
+        "right": 1032,
+        "bottom": 616.5
+      },
+      "battle": {
+        "x": 1002.625,
+        "y": 635.5,
+        "width": 180.375,
+        "height": 42.5,
+        "right": 1183,
+        "bottom": 678
+      },
+      "commands": [
+        {
+          "x": 239,
+          "y": 689,
+          "width": 105.59375,
+          "height": 32,
+          "right": 344.59375,
+          "bottom": 721
+        },
+        {
+          "x": 349.59375,
+          "y": 689,
+          "width": 137.8125,
+          "height": 32,
+          "right": 487.40625,
+          "bottom": 721
+        },
+        {
+          "x": 492.40625,
+          "y": 689,
+          "width": 73.015625,
+          "height": 32,
+          "right": 565.421875,
+          "bottom": 721
+        },
+        {
+          "x": 570.421875,
+          "y": 689,
+          "width": 72.453125,
+          "height": 32,
+          "right": 642.875,
+          "bottom": 721
+        }
+      ],
+      "side": [
+        {
+          "x": 1213,
+          "y": 88,
+          "width": 208,
+          "height": 482.59375,
+          "right": 1421,
+          "bottom": 570.59375
+        },
+        {
+          "x": 1213,
+          "y": 577.59375,
+          "width": 208,
+          "height": 124,
+          "right": 1421,
+          "bottom": 701.59375
+        },
+        {
+          "x": 1213,
+          "y": 708.59375,
+          "width": 208,
+          "height": 95,
+          "right": 1421,
+          "bottom": 803.59375
+        }
+      ],
+      "hiddenCancel": "none"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "scrollHeight": 768,
+      "arena": {
+        "x": 225,
+        "y": 64,
+        "width": 898,
+        "height": 562,
+        "right": 1123,
+        "bottom": 626
+      },
+      "board": {
+        "x": 415.671875,
+        "y": 121,
+        "width": 516.65625,
+        "height": 387.484375,
+        "right": 932.328125,
+        "bottom": 508.484375
+      },
+      "battle": {
+        "x": 931.625,
+        "y": 527.5,
+        "width": 180.375,
+        "height": 42.5,
+        "right": 1112,
+        "bottom": 570
+      },
+      "commands": [
+        {
+          "x": 236,
+          "y": 581,
+          "width": 105.59375,
+          "height": 32,
+          "right": 341.59375,
+          "bottom": 613
+        },
+        {
+          "x": 346.59375,
+          "y": 581,
+          "width": 137.8125,
+          "height": 32,
+          "right": 484.40625,
+          "bottom": 613
+        },
+        {
+          "x": 489.40625,
+          "y": 581,
+          "width": 73.015625,
+          "height": 32,
+          "right": 562.421875,
+          "bottom": 613
+        },
+        {
+          "x": 567.421875,
+          "y": 581,
+          "width": 72.453125,
+          "height": 32,
+          "right": 639.875,
+          "bottom": 613
+        }
+      ],
+      "side": [
+        {
+          "x": 1142,
+          "y": 74,
+          "width": 208,
+          "height": 478.59375,
+          "right": 1350,
+          "bottom": 552.59375
+        },
+        {
+          "x": 1142,
+          "y": 559.59375,
+          "width": 208,
+          "height": 124,
+          "right": 1350,
+          "bottom": 683.59375
+        },
+        {
+          "x": 1142,
+          "y": 690.59375,
+          "width": 208,
+          "height": 91,
+          "right": 1350,
+          "bottom": 781.59375
+        }
+      ],
+      "hiddenCancel": "none"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "scrollHeight": 720,
+      "arena": {
+        "x": 225,
+        "y": 64,
+        "width": 812,
+        "height": 514,
+        "right": 1037,
+        "bottom": 578
+      },
+      "board": {
+        "x": 404.671875,
+        "y": 121,
+        "width": 452.65625,
+        "height": 339.484375,
+        "right": 857.328125,
+        "bottom": 460.484375
+      },
+      "battle": {
+        "x": 845.625,
+        "y": 479.5,
+        "width": 180.375,
+        "height": 42.5,
+        "right": 1026,
+        "bottom": 522
+      },
+      "commands": [
+        {
+          "x": 236,
+          "y": 533,
+          "width": 105.59375,
+          "height": 32,
+          "right": 341.59375,
+          "bottom": 565
+        },
+        {
+          "x": 346.59375,
+          "y": 533,
+          "width": 137.8125,
+          "height": 32,
+          "right": 484.40625,
+          "bottom": 565
+        },
+        {
+          "x": 489.40625,
+          "y": 533,
+          "width": 73.015625,
+          "height": 32,
+          "right": 562.421875,
+          "bottom": 565
+        },
+        {
+          "x": 567.421875,
+          "y": 533,
+          "width": 72.453125,
+          "height": 32,
+          "right": 639.875,
+          "bottom": 565
+        }
+      ],
+      "side": [
+        {
+          "x": 1056,
+          "y": 74,
+          "width": 208,
+          "height": 478.59375,
+          "right": 1264,
+          "bottom": 552.59375
+        },
+        {
+          "x": 1056,
+          "y": 559.59375,
+          "width": 208,
+          "height": 124,
+          "right": 1264,
+          "bottom": 683.59375
+        },
+        {
+          "x": 1056,
+          "y": 690.59375,
+          "width": 208,
+          "height": 91,
+          "right": 1264,
+          "bottom": 781.59375
+        }
+      ],
+      "hiddenCancel": "none"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "scrollHeight": 768,
+      "arena": {
+        "x": 225,
+        "y": 64,
+        "width": 556,
+        "height": 562,
+        "right": 781,
+        "bottom": 626
+      },
+      "board": {
+        "x": 274.671875,
+        "y": 150,
+        "width": 456.65625,
+        "height": 342.484375,
+        "right": 731.328125,
+        "bottom": 492.484375
+      },
+      "battle": {
+        "x": 407.828125,
+        "y": 527.5,
+        "width": 180.375,
+        "height": 42.5,
+        "right": 588.203125,
+        "bottom": 570
+      },
+      "commands": [
+        {
+          "x": 236,
+          "y": 581,
+          "width": 105.59375,
+          "height": 32,
+          "right": 341.59375,
+          "bottom": 613
+        },
+        {
+          "x": 346.59375,
+          "y": 581,
+          "width": 137.8125,
+          "height": 32,
+          "right": 484.40625,
+          "bottom": 613
+        },
+        {
+          "x": 489.40625,
+          "y": 581,
+          "width": 73.015625,
+          "height": 32,
+          "right": 562.421875,
+          "bottom": 613
+        },
+        {
+          "x": 567.421875,
+          "y": 581,
+          "width": 72.453125,
+          "height": 32,
+          "right": 639.875,
+          "bottom": 613
+        }
+      ],
+      "side": [
+        {
+          "x": 800,
+          "y": 74,
+          "width": 208,
+          "height": 478.59375,
+          "right": 1008,
+          "bottom": 552.59375
+        },
+        {
+          "x": 800,
+          "y": 559.59375,
+          "width": 208,
+          "height": 124,
+          "right": 1008,
+          "bottom": 683.59375
+        },
+        {
+          "x": 800,
+          "y": 690.59375,
+          "width": 208,
+          "height": 91,
+          "right": 1008,
+          "bottom": 781.59375
+        }
+      ],
+      "hiddenCancel": "none"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "scrollHeight": 2607,
+      "arena": {
+        "x": 8,
+        "y": 131,
+        "width": 752,
+        "height": 824.25,
+        "right": 760,
+        "bottom": 955.25
+      },
+      "board": {
+        "x": 24,
+        "y": 202,
+        "width": 720,
+        "height": 540,
+        "right": 744,
+        "bottom": 742
+      },
+      "battle": {
+        "x": 667.015625,
+        "y": 903.25,
+        "width": 82.984375,
+        "height": 42,
+        "right": 750,
+        "bottom": 945.25
+      },
+      "commands": [
+        {
+          "x": 18,
+          "y": 791,
+          "width": 363.5,
+          "height": 38,
+          "right": 381.5,
+          "bottom": 829
+        },
+        {
+          "x": 386.5,
+          "y": 791,
+          "width": 363.5,
+          "height": 38,
+          "right": 750,
+          "bottom": 829
+        },
+        {
+          "x": 18,
+          "y": 834,
+          "width": 363.5,
+          "height": 38,
+          "right": 381.5,
+          "bottom": 872
+        },
+        {
+          "x": 386.5,
+          "y": 834,
+          "width": 363.5,
+          "height": 38,
+          "right": 750,
+          "bottom": 872
+        }
+      ],
+      "side": [
+        {
+          "x": 23,
+          "y": 1372.84375,
+          "width": 722,
+          "height": 466.609375,
+          "right": 745,
+          "bottom": 1839.453125
+        },
+        {
+          "x": 23,
+          "y": 1847.453125,
+          "width": 722,
+          "height": 132,
+          "right": 745,
+          "bottom": 1979.453125
+        },
+        {
+          "x": 23,
+          "y": 1987.453125,
+          "width": 722,
+          "height": 113,
+          "right": 745,
+          "bottom": 2100.453125
+        }
+      ],
+      "hiddenCancel": "none"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 2492,
+      "arena": {
+        "x": 8,
+        "y": 120,
+        "width": 374,
+        "height": 614.75,
+        "right": 382,
+        "bottom": 734.75
+      },
+      "board": {
+        "x": 14,
+        "y": 250,
+        "width": 362,
+        "height": 271.5,
+        "right": 376,
+        "bottom": 521.5
+      },
+      "battle": {
+        "x": 256,
+        "y": 682.75,
+        "width": 116,
+        "height": 42,
+        "right": 372,
+        "bottom": 724.75
+      },
+      "commands": [
+        {
+          "x": 18,
+          "y": 570.5,
+          "width": 174.5,
+          "height": 38,
+          "right": 192.5,
+          "bottom": 608.5
+        },
+        {
+          "x": 197.5,
+          "y": 570.5,
+          "width": 174.5,
+          "height": 38,
+          "right": 372,
+          "bottom": 608.5
+        },
+        {
+          "x": 18,
+          "y": 613.5,
+          "width": 174.5,
+          "height": 38,
+          "right": 192.5,
+          "bottom": 651.5
+        },
+        {
+          "x": 197.5,
+          "y": 613.5,
+          "width": 174.5,
+          "height": 38,
+          "right": 372,
+          "bottom": 651.5
+        }
+      ],
+      "side": [
+        {
+          "x": 23,
+          "y": 1342.34375,
+          "width": 344,
+          "height": 489.9375,
+          "right": 367,
+          "bottom": 1832.28125
+        },
+        {
+          "x": 23,
+          "y": 1840.28125,
+          "width": 344,
+          "height": 132,
+          "right": 367,
+          "bottom": 1972.28125
+        },
+        {
+          "x": 23,
+          "y": 1980.28125,
+          "width": 344,
+          "height": 113,
+          "right": 367,
+          "bottom": 2093.28125
+        }
+      ],
+      "hiddenCancel": "none"
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "scrollWidth": 360,
+      "scrollHeight": 2483,
+      "arena": {
+        "x": 8,
+        "y": 120,
+        "width": 344,
+        "height": 592.25,
+        "right": 352,
+        "bottom": 712.25
+      },
+      "board": {
+        "x": 14,
+        "y": 250,
+        "width": 332,
+        "height": 249,
+        "right": 346,
+        "bottom": 499
+      },
+      "battle": {
+        "x": 236,
+        "y": 660.25,
+        "width": 106,
+        "height": 42,
+        "right": 342,
+        "bottom": 702.25
+      },
+      "commands": [
+        {
+          "x": 18,
+          "y": 548,
+          "width": 159.5,
+          "height": 38,
+          "right": 177.5,
+          "bottom": 586
+        },
+        {
+          "x": 182.5,
+          "y": 548,
+          "width": 159.5,
+          "height": 38,
+          "right": 342,
+          "bottom": 586
+        },
+        {
+          "x": 18,
+          "y": 591,
+          "width": 159.5,
+          "height": 38,
+          "right": 177.5,
+          "bottom": 629
+        },
+        {
+          "x": 182.5,
+          "y": 591,
+          "width": 159.5,
+          "height": 38,
+          "right": 342,
+          "bottom": 629
+        }
+      ],
+      "side": [
+        {
+          "x": 23,
+          "y": 1319.84375,
+          "width": 314,
+          "height": 513.265625,
+          "right": 337,
+          "bottom": 1833.109375
+        },
+        {
+          "x": 23,
+          "y": 1841.109375,
+          "width": 314,
+          "height": 132,
+          "right": 337,
+          "bottom": 1973.109375
+        },
+        {
+          "x": 23,
+          "y": 1981.109375,
+          "width": 314,
+          "height": 113,
+          "right": 337,
+          "bottom": 2094.109375
+        }
+      ],
+      "hiddenCancel": "none"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "scrollHeight": 2626,
+      "arena": {
+        "x": 8,
+        "y": 131,
+        "width": 828,
+        "height": 824.25,
+        "right": 836,
+        "bottom": 955.25
+      },
+      "board": {
+        "x": 62,
+        "y": 202,
+        "width": 720,
+        "height": 540,
+        "right": 782,
+        "bottom": 742
+      },
+      "battle": {
+        "x": 743.015625,
+        "y": 903.25,
+        "width": 82.984375,
+        "height": 42,
+        "right": 826,
+        "bottom": 945.25
+      },
+      "commands": [
+        {
+          "x": 18,
+          "y": 791,
+          "width": 401.5,
+          "height": 38,
+          "right": 419.5,
+          "bottom": 829
+        },
+        {
+          "x": 424.5,
+          "y": 791,
+          "width": 401.5,
+          "height": 38,
+          "right": 826,
+          "bottom": 829
+        },
+        {
+          "x": 18,
+          "y": 834,
+          "width": 401.5,
+          "height": 38,
+          "right": 419.5,
+          "bottom": 872
+        },
+        {
+          "x": 424.5,
+          "y": 834,
+          "width": 401.5,
+          "height": 38,
+          "right": 826,
+          "bottom": 872
+        }
+      ],
+      "side": [
+        {
+          "x": 23,
+          "y": 1372.84375,
+          "width": 798,
+          "height": 466.609375,
+          "right": 821,
+          "bottom": 1839.453125
+        },
+        {
+          "x": 23,
+          "y": 1847.453125,
+          "width": 798,
+          "height": 132,
+          "right": 821,
+          "bottom": 1979.453125
+        },
+        {
+          "x": 23,
+          "y": 1987.453125,
+          "width": 798,
+          "height": 113,
+          "right": 821,
+          "bottom": 2100.453125
+        }
+      ],
+      "hiddenCancel": "none"
+    }
+  ],
+  "equipmentClick": true,
+  "all56SpritesDecoded": true,
+  "focusViaSpriteImage": true,
+  "freezeViaSpriteImage": true,
+  "reducedMotion": true,
+  "pageErrors": []
+}

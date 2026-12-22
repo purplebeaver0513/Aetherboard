@@ -1,0 +1,26 @@
+[
+  {
+    "path": "/health",
+    "error": "TypeError: fetch failed"
+  },
+  {
+    "path": "/",
+    "error": "TypeError: fetch failed"
+  },
+  {
+    "path": "/rules.js",
+    "error": "TypeError: fetch failed"
+  },
+  {
+    "path": "/pixel-theme.css",
+    "error": "TypeError: fetch failed"
+  },
+  {
+    "path": "/pixel-art.js",
+    "error": "TypeError: fetch failed"
+  },
+  {
+    "path": "/assets/pixel/units/cinderCub.png",
+    "error": "TypeError: fetch failed"
+  }
+]

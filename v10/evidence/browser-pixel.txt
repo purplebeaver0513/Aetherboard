@@ -1,0 +1,1 @@
+PASS: title and battlefield at 9 viewport sizes, 6 map skins, 56 decoded sprites, draft/equip/focus/freeze, hidden controls, reduced motion. No page errors.

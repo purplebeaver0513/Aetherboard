@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: All 56 stable spirit IDs have unique 32x32 RGBA pixel assets
+ok 1 - All 56 stable spirit IDs have unique 32x32 RGBA pixel assets
+  ---
+  duration_ms: 5.079217
+  type: 'test'
+  ...
+# Subtest: Every element, class, item and commander ability has a bundled icon
+ok 2 - Every element, class, item and commander ability has a bundled icon
+  ---
+  duration_ms: 10.013335
+  type: 'test'
+  ...
+# Subtest: All six existing maps have floors; all existing hazards/nodes have textures
+ok 3 - All six existing maps have floors; all existing hazards/nodes have textures
+  ---
+  duration_ms: 0.591428
+  type: 'test'
+  ...
+# Subtest: Backend, shared rules, ports, launchers and deployment configuration match v9.0.1
+ok 4 - Backend, shared rules, ports, launchers and deployment configuration match v9.0.1
+  ---
+  duration_ms: 0.674502
+  type: 'test'
+  ...
+# Subtest: Release 1.0.1 / edition 10 retains save and shared-rules schema 9
+ok 5 - Release 1.0.1 / edition 10 retains save and shared-rules schema 9
+  ---
+  duration_ms: 4.797433
+  type: 'test'
+  ...
+# Subtest: Bundled sprites are used without writing custom overrides or game state
+ok 6 - Bundled sprites are used without writing custom overrides or game state
+  ---
+  duration_ms: 4.617504
+  type: 'test'
+  ...
+# Subtest: Existing user custom images take priority and are safely escaped
+ok 7 - Existing user custom images take priority and are safely escaped
+  ---
+  duration_ms: 4.394859
+  type: 'test'
+  ...
+# Subtest: The prior placeholder path remains valid when art module is unavailable
+ok 8 - The prior placeholder path remains valid when art module is unavailable
+  ---
+  duration_ms: 3.550731
+  type: 'test'
+  ...
+# Subtest: Presentation script neither accesses persistence nor installs timers/gameplay handlers
+ok 9 - Presentation script neither accesses persistence nor installs timers/gameplay handlers
+  ---
+  duration_ms: 1.107122
+  type: 'test'
+  ...
+# Subtest: Art module gracefully falls back from a failed custom sprite
+ok 10 - Art module gracefully falls back from a failed custom sprite
+  ---
+  duration_ms: 0.907553
+  type: 'test'
+  ...
+# Subtest: Static HTML and CSS contain no missing bundled art references
+ok 11 - Static HTML and CSS contain no missing bundled art references
+  ---
+  duration_ms: 4.305565
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 99.350411

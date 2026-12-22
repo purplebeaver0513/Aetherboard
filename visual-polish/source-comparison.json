@@ -1,0 +1,38 @@
+{
+  "baseline": "Animation revision A",
+  "current": "Visual polish B",
+  "unchangedCount": 536,
+  "changedFiles": [
+    "START_HERE_ANIMATED.md",
+    "AETHERBOARD_HANDOFF.md",
+    "package.json",
+    "README.md",
+    "public/index.html",
+    "public/rules.js",
+    "tests/http-contract-test.mjs",
+    "tests/pixel-art-test.mjs",
+    "tests/animation-art-test.mjs",
+    "tests/client-compat-test.mjs",
+    "tests/helpers/client-harness.mjs"
+  ],
+  "addedFiles": [
+    "CHANGELOG_POLISH_B.md",
+    "START_HERE_POLISHED.md",
+    "public/polish-theme.css",
+    "public/pixel-text.js",
+    "tests/visual-polish-test.mjs",
+    "tests/fixtures/v10-polish-approved-functions.json",
+    "tests/fixtures/v9-rules-before-biome-polish.txt",
+    "docs/visual-polish/tests-final.txt",
+    "docs/visual-polish/product-changes.diff",
+    "docs/visual-polish/syntax-and-markup.json"
+  ],
+  "removedFiles": [],
+  "unchangedExistingPngCount": 388,
+  "sharedRuleException": "arenaForRound only: biome hazards/weather",
+  "protectedFunctions": {
+    "original": 261,
+    "unchanged": 253,
+    "documentedUiSettingsExceptions": 8
+  }
+}

@@ -1,0 +1,194 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test
+> npm run test:rules && npm run test:server && npm run test:commands && npm run test:client && npm run test:http && npm run test:art && npm run test:animation && npm run test:polish && npm run test:skills && npm run test:skills-online
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:rules
+> node tests/rules-test.mjs
+
+V9 shared rules passed: 56 spirits; 8 types; 1,000 connected/mirrored three-round arenas; seeded bans; affinities; zero-safe charge limits.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:server
+> node tests/server-smoke-test.mjs
+
+Aetherboard V9 matchmaking and private-lobby server smoke test passed.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:commands
+> node tests/commander-server-test.mjs
+
+V9 commander server validation passed: 6 rounds, per-round/match caps, independent players, idempotence, locked AOE, reconnect replay.
+[{"round":1,"freezeLeft":4,"aoeLeft":2},{"round":2,"freezeLeft":3,"aoeLeft":1},{"round":3,"freezeLeft":2,"aoeLeft":0},{"round":4,"freezeLeft":1,"aoeLeft":0},{"round":5,"freezeLeft":0,"aoeLeft":0},{"round":6,"freezeLeft":0,"aoeLeft":0}]
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:client
+> node --test tests/client-compat-test.mjs
+
+✔ expedition: each unfinished draft pick survives save/reload (37.71325ms)
+✔ endless: each unfinished draft pick survives save/reload (25.521652ms)
+✔ hardcore: each unfinished draft pick survives save/reload (40.341251ms)
+✔ local Duel: both private starter drafts persist independently (53.593124ms)
+✔ local Hardcore Duel: both private starter drafts persist independently (60.315729ms)
+✔ online draft continues using its existing private snapshot envelope (9.823271ms)
+✔ expedition: a sold-out unlocked shop stays sold out on init (16.294722ms)
+✔ expedition: a sold-out locked shop stays sold out on init (14.926032ms)
+✔ hardcore: a sold-out unlocked shop stays sold out on init (23.608781ms)
+✔ hardcore: a sold-out locked shop stays sold out on init (16.811919ms)
+✔ endless: a sold-out unlocked shop stays sold out on init (14.636884ms)
+✔ endless: a sold-out locked shop stays sold out on init (15.706641ms)
+✔ new installation still initializes its opening shop (8.103747ms)
+✔ a partially purchased saved shop is unchanged (15.072231ms)
+✔ item: planning reconnect retains an unclaimed reward (10.68922ms)
+✔ item: settlement consumes exactly one pending reward and persists it (23.442236ms)
+✔ blessing: planning reconnect retains an unclaimed reward (11.997076ms)
+✔ blessing: settlement consumes exactly one pending reward and persists it (19.506778ms)
+✔ market: planning reconnect retains an unclaimed reward (11.506487ms)
+✔ market: settlement consumes exactly one pending reward and persists it (21.376705ms)
+✔ reward sequence retains Black Market, Blessing, item order across reconnects (13.451814ms)
+✔ V9 save fixture retains roster, economy and charges; frozen terrain gets the approved biome correction (24.814216ms)
+✔ save/profile/session namespace and snapshot fields retain the V9 contract (26.531919ms)
+✔ malformed storage fails safely without erasing it; old V7/V8 saves remain untouched (15.940612ms)
+✔ replacement socket reclaims its cached room seat (11.976964ms)
+✔ replacement socket does not resume when starting a new queue (9.915157ms)
+✔ new socket without saved credentials connects without fabricating a resume (11.779062ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 702.376781
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:http
+> node --test tests/http-contract-test.mjs
+
+✔ /health keeps its JSON contract and no-store response (252.087661ms)
+✔ / serves the shipped file, not stale content or a replacement entrypoint (24.154039ms)
+✔ /index.html serves the shipped file, not stale content or a replacement entrypoint (11.280104ms)
+✔ /rules.js serves the shipped file, not stale content or a replacement entrypoint (5.216998ms)
+✔ invite query keeps the same game entrypoint (11.376087ms)
+✔ /server.js is not exposed as a public file (3.688422ms)
+✔ /package.json is not exposed as a public file (3.325106ms)
+✔ /missing-file.js is not exposed as a public file (4.363298ms)
+✔ malformed encoded path is rejected without crashing the server (4.731578ms)
+✔ encoded directory traversal cannot read a repository file (4.673733ms)
+✔ /socket keeps the existing WebSocket greeting (9.005148ms)
+✔ V10 CSS and art manifest JS are served with matching bytes and MIME (38.006721ms)
+✔ Every bundled PNG is reachable through the unchanged public server (670.734446ms)
+✔ Every animation asset and the gallery are served intact by the existing server (1114.274576ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2298.301373
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:art
+> node --test tests/pixel-art-test.mjs
+
+✔ All 56 stable spirit IDs have unique 32x32 RGBA pixel assets (4.106505ms)
+✔ Every element, class, item and commander ability has a bundled icon (22.79526ms)
+✔ All six existing maps have floors; all existing hazards/nodes have textures (0.754148ms)
+✔ Hosting and legacy rules stay intact; only documented biome and skill-field extensions differ (8.585232ms)
+✔ Release 1.0.1 / edition 10 retains save and shared-rules schema 9 (12.66779ms)
+✔ Bundled sprites are used without writing custom overrides or game state (19.151034ms)
+✔ Existing user custom images take priority and are safely escaped (10.997201ms)
+✔ The prior placeholder path remains valid when art module is unavailable (7.191533ms)
+✔ Presentation script neither accesses persistence nor installs timers/gameplay handlers (1.253878ms)
+✔ Art module gracefully falls back from a failed custom sprite (1.448373ms)
+✔ Static HTML and CSS contain no missing bundled art references (5.802157ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 240.501209
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:animation
+> node --test tests/animation-art-test.mjs
+
+✔ Every roster ID has a 6-state, 6-frame RGBA animation sheet (6.094401ms)
+✔ All inventory, elements, roles, commands and maps retain matching art (28.454401ms)
+✔ Clock-driven actions do not restart at frame zero each board paint (8.166545ms)
+✔ Movement interpolation is visual; snapshots and battle data stay unchanged (4.522258ms)
+✔ Defeat frames expire without keeping a dead unit interactive (5.134079ms)
+✔ Reduced motion freezes frames, removes interpolation and omits effects (1.464321ms)
+✔ Loaded sheets activate animation; failed sheets leave the original still (3.139265ms)
+✔ Actual client helper keeps custom-image priority and no save writes (11.128941ms)
+✔ Actual combat markup retains team identity, health, mana and the clickable unit (9.336043ms)
+✔ Protected client functions match the baseline or documented polish and skill changes (58.67917ms)
+✔ Animation code installs no network, storage or simulation timers (0.345076ms)
+✔ New stylesheet, catalog, gallery and local asset references are complete (4.26855ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 255.839058
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:polish
+> node --test tests/visual-polish-test.mjs
+
+✔ Bitmap damage retains exact values and uses sharp integer-sized cells (3.150364ms)
+✔ Popup renderer uses pixel text and keeps its age through successive board paints (21.915426ms)
+✔ Opening Play reveals the existing mode selector without starting or saving a run (19.199366ms)
+✔ Ordinary startup shows the splash; saved online sessions and invite links keep their existing flow (41.964254ms)
+✔ Settings use real audio toggles and changelog has a working Back action (14.263053ms)
+✔ Keyboard Enter moves from splash to menu once and keeps focused button activation native (19.457843ms)
+✔ Every spirit exposes its element on planning/combat sprites, benches and scouting (38.071644ms)
+✔ Biome-appropriate terrain/weather retain seed rotation, occupied cells, obstacles and buff nodes (214.252508ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 517.707709
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:skills
+> node --test tests/skills-awakening-test.mjs
+
+✔ All 56 spirits have exactly two named mana skills and one elemental ultimate (5.542515ms)
+✔ New normalization accepts only supported choices and rejects one-star new awakenings (30.007887ms)
+✔ An equipped skill persists through V9 save, online snapshot and Local Duel snapshot normalization (35.698208ms)
+✔ Unlocked online planning restores new loadouts from the existing private save when server snapshot is absent (38.51467ms)
+✔ Four awakening choices remain permanent, ownership-checked and reload-safe (93.884844ms)
+✔ Merging keeps the surviving spirit’s skill and does not replace a permanent awakening at three stars (9.637666ms)
+✔ Every original mana skill has exactly the same combat outcome through the new dispatcher (637.905381ms)
+✔ All 56 alternate skills resolve on real combat units, consume mana and emit their correct animation (588.544916ms)
+✔ Renewal heals exactly the two most injured living allies after a successful cast (10.029382ms)
+✔ Failed, stunned or undercharged casts neither heal nor spend an ultimate (106.522701ms)
+✔ All eight elemental ultimates fire once; later casts use the selected skill (91.355308ms)
+✔ Revival cannot recharge an ultimate; building the next battle does recharge it (10.175395ms)
+✔ Two deterministic combat replays agree with mixed skills and all four awakenings (72.273118ms)
+✔ All skill animations render different frames, support reduced motion and never consume gameplay randomness (65.335763ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1987.614837
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aetherboard-auto-chess-v9-arena@1.0.1 test:skills-online
+> node tests/skills-online-test.mjs
+
+Skill socket validation passed: both formations, invalid fields, live replacement socket, battle replay and locked planning retain the skill/awakening contract.
