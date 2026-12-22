@@ -1,0 +1,3148 @@
+{
+  "revision": "skills-c",
+  "roster": {
+    "cinderCub": {
+      "primary": {
+        "id": "primary",
+        "name": "Flare Pounce",
+        "text": "Pounces on its target, damaging nearby enemies and leaving them burning.",
+        "mana": 70,
+        "pattern": "eruption"
+      },
+      "alternate": {
+        "pattern": "crescent",
+        "text": "Strike the target and enemies within 1 tile for 100 × power + 0.7 × attack damage. Gain 18% attack for 3 seconds.",
+        "ops": [
+          {
+            "target": "cluster",
+            "radius": 1,
+            "damage": [
+              100,
+              0.7
+            ]
+          },
+          {
+            "target": "self",
+            "buff": {
+              "attackPct": 0.18
+            },
+            "duration": 3000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "cleave",
+        "name": "Cinder Cleave",
+        "mana": 70
+      },
+      "ultimate": {
+        "name": "Worldfire",
+        "pattern": "ultimate-inferno",
+        "text": "Blast the densest enemy cluster within 2 tiles for 300 × power + 0.8 × attack damage. Burn victims for 30 × power damage/second for 4 seconds.",
+        "ops": [
+          {
+            "target": "denseCluster",
+            "radius": 2,
+            "damage": [
+              300,
+              0.8
+            ],
+            "burn": [
+              30,
+              4000
+            ]
+          }
+        ],
+        "mana": 70
+      }
+    },
+    "thornling": {
+      "primary": {
+        "id": "primary",
+        "name": "Bark Barrier",
+        "text": "Wraps itself in living bark, gaining a large shield and restoring health.",
+        "mana": 65,
+        "pattern": "bastion"
+      },
+      "alternate": {
+        "pattern": "vines",
+        "text": "Entangle the three nearest enemies: 95 × power + 0.25 × attack damage, a 0.7-second stun and a 2.5-second slow.",
+        "ops": [
+          {
+            "target": "nearestEnemies",
+            "count": 3,
+            "damage": [
+              95,
+              0.25
+            ],
+            "stun": 700,
+            "slow": 2500
+          }
+        ],
+        "id": "alternate",
+        "recipe": "rootSnare",
+        "name": "Rootbound Snare",
+        "mana": 65
+      },
+      "ultimate": {
+        "name": "Worldtree Awakening",
+        "pattern": "ultimate-worldtree",
+        "text": "Entangle all enemies for 170 × power + 0.4 × attack damage and a 1.2-second stun. Heal all allies for 100 × power and grant 16 × power regeneration/second for 5 seconds.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              170,
+              0.4
+            ],
+            "stun": 1200
+          },
+          {
+            "target": "allAllies",
+            "heal": [
+              100,
+              0
+            ],
+            "regen": 16,
+            "duration": 5000
+          }
+        ],
+        "mana": 65
+      }
+    },
+    "ripplefin": {
+      "primary": {
+        "id": "primary",
+        "name": "Tidal Mend",
+        "text": "Sends a healing current to the ally with the lowest health.",
+        "mana": 60,
+        "pattern": "life-link"
+      },
+      "alternate": {
+        "pattern": "rain",
+        "text": "Heal all living allies for 55 × power + 4% maximum HP, then grant 9 × power regeneration per second for 4 seconds.",
+        "ops": [
+          {
+            "target": "allAllies",
+            "heal": [
+              55,
+              0
+            ],
+            "healPct": 0.04,
+            "regen": 9,
+            "duration": 4000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "healingRain",
+        "name": "Healing Rain",
+        "mana": 60
+      },
+      "ultimate": {
+        "name": "Sovereign Tide",
+        "pattern": "ultimate-deluge",
+        "text": "Strike all enemies for 190 × power + 0.45 × attack damage and slow them for 3 seconds. Heal all allies for 90 × power + 8% maximum HP.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              190,
+              0.45
+            ],
+            "slow": 3000
+          },
+          {
+            "target": "allAllies",
+            "heal": [
+              90,
+              0
+            ],
+            "healPct": 0.08
+          }
+        ],
+        "mana": 60
+      }
+    },
+    "sparkit": {
+      "primary": {
+        "id": "primary",
+        "name": "Chain Flash",
+        "text": "Fires lightning that jumps between up to three enemies.",
+        "mana": 75,
+        "pattern": "chain"
+      },
+      "alternate": {
+        "pattern": "lance",
+        "text": "Pierce enemies in a straight line toward the current target for 145 × power + 0.55 × attack damage each.",
+        "ops": [
+          {
+            "target": "line",
+            "damage": [
+              145,
+              0.55
+            ]
+          }
+        ],
+        "id": "alternate",
+        "recipe": "piercing",
+        "name": "Ion Lance",
+        "mana": 75
+      },
+      "ultimate": {
+        "name": "Heavenstorm",
+        "pattern": "ultimate-tempest",
+        "text": "Chain through up to eight enemies for 280 × power + 0.65 × attack damage, losing 7% damage per jump. Stun each for 0.9 seconds.",
+        "ops": [
+          {
+            "target": "chain",
+            "count": 8,
+            "damage": [
+              280,
+              0.65
+            ],
+            "falloff": 0.07,
+            "stun": 900
+          }
+        ],
+        "mana": 75
+      }
+    },
+    "snowpuff": {
+      "primary": {
+        "id": "primary",
+        "name": "Winter Wish",
+        "text": "Heals injured allies and freezes the closest enemy for a moment.",
+        "mana": 62,
+        "pattern": "rain"
+      },
+      "alternate": {
+        "pattern": "sanctuary",
+        "text": "Heal the most injured ally for 140 × power + 8% of its maximum HP. Give it 15% damage reduction for 4 seconds.",
+        "ops": [
+          {
+            "target": "hurtAllies",
+            "count": 1,
+            "heal": [
+              140,
+              0
+            ],
+            "healPct": 0.08,
+            "buff": {
+              "damageReduction": 0.15
+            },
+            "duration": 4000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "sanctuary",
+        "name": "Rime Sanctuary",
+        "mana": 62
+      },
+      "ultimate": {
+        "name": "Absolute Winter",
+        "pattern": "ultimate-glacier",
+        "text": "Strike all enemies for 170 × power + 0.45 × attack damage, stun for 1.5 seconds and slow for 3 seconds. Shield all allies for 100 × power.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              170,
+              0.45
+            ],
+            "stun": 1500,
+            "slow": 3000
+          },
+          {
+            "target": "allAllies",
+            "shield": [
+              100,
+              0
+            ]
+          }
+        ],
+        "mana": 62
+      }
+    },
+    "gloomimp": {
+      "primary": {
+        "id": "primary",
+        "name": "Dread Bolt",
+        "text": "Blasts the weakest enemy, dealing extra damage when it is below half health.",
+        "mana": 68,
+        "pattern": "reaper"
+      },
+      "alternate": {
+        "pattern": "drain",
+        "text": "Drain the two weakest enemies for 120 × power + 0.4 × attack damage each. Heal the most injured ally for 40% of total damage dealt.",
+        "ops": [
+          {
+            "target": "weakEnemies",
+            "count": 2,
+            "damage": [
+              120,
+              0.4
+            ]
+          }
+        ],
+        "drainHeal": 0.4,
+        "id": "alternate",
+        "recipe": "siphon",
+        "name": "Dusk Siphon",
+        "mana": 68
+      },
+      "ultimate": {
+        "name": "Total Eclipse",
+        "pattern": "ultimate-eclipse",
+        "text": "Drain all enemies for 200 × power + 0.6 × attack damage, increased by 40% against targets below 40% HP. Heal yourself for 20% of total damage dealt.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              200,
+              0.6
+            ],
+            "execute": 1.4,
+            "leech": 0.2
+          }
+        ],
+        "mana": 68
+      }
+    },
+    "glimmerbug": {
+      "primary": {
+        "id": "primary",
+        "name": "Guiding Glow",
+        "text": "Shields the most injured ally and gives it a burst of mana.",
+        "mana": 58,
+        "pattern": "conduit"
+      },
+      "alternate": {
+        "pattern": "sanctuary",
+        "text": "Heal the most injured ally for 140 × power + 8% of its maximum HP. Give it 15% damage reduction for 4 seconds.",
+        "ops": [
+          {
+            "target": "hurtAllies",
+            "count": 1,
+            "heal": [
+              140,
+              0
+            ],
+            "healPct": 0.08,
+            "buff": {
+              "damageReduction": 0.15
+            },
+            "duration": 4000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "sanctuary",
+        "name": "Dawn Sanctuary",
+        "mana": 58
+      },
+      "ultimate": {
+        "name": "Dawn of Aether",
+        "pattern": "ultimate-dawn",
+        "text": "Cleanse burn, slow and stun from all living allies, heal each for 150 × power + 8% maximum HP and shield for 100 × power. Hit all enemies for 130 × power + 0.3 × attack damage.",
+        "ops": [
+          {
+            "target": "allAllies",
+            "cleanse": true,
+            "heal": [
+              150,
+              0
+            ],
+            "healPct": 0.08,
+            "shield": [
+              100,
+              0
+            ]
+          },
+          {
+            "target": "allEnemies",
+            "damage": [
+              130,
+              0.3
+            ]
+          }
+        ],
+        "mana": 58
+      }
+    },
+    "runelet": {
+      "primary": {
+        "id": "primary",
+        "name": "Rune Nova",
+        "text": "Detonates a rune around its target, damaging nearby enemies.",
+        "mana": 60,
+        "pattern": "nova"
+      },
+      "alternate": {
+        "pattern": "orbit",
+        "text": "Send three homing orbs into the current enemy for 65 × power + 0.3 × attack damage each. Refund 12 mana after casting.",
+        "ops": [
+          {
+            "target": "current",
+            "hits": 3,
+            "damage": [
+              65,
+              0.3
+            ]
+          }
+        ],
+        "refund": 12,
+        "id": "alternate",
+        "recipe": "orb",
+        "name": "Orbiting Runes",
+        "mana": 60
+      },
+      "ultimate": {
+        "name": "Celestial Collapse",
+        "pattern": "ultimate-cosmos",
+        "text": "Drop a star on each of the four strongest enemies for 260 × power + 0.6 × attack damage. Shield yourself for 180 × power and refund 20 mana.",
+        "ops": [
+          {
+            "target": "strongEnemies",
+            "count": 4,
+            "damage": [
+              260,
+              0.6
+            ]
+          },
+          {
+            "target": "self",
+            "shield": [
+              180,
+              0
+            ]
+          }
+        ],
+        "refund": 20,
+        "mana": 60
+      }
+    },
+    "frosthorn": {
+      "primary": {
+        "id": "primary",
+        "name": "Glacial Ram",
+        "text": "Crashes into its target, dealing damage and stunning it.",
+        "mana": 80,
+        "pattern": "shockwave"
+      },
+      "alternate": {
+        "pattern": "shockwave",
+        "text": "Shield yourself for 180 × power + 10% maximum HP. Strike the nearest enemy for 120 × power + 0.4 × attack and stun it for 0.8 seconds.",
+        "ops": [
+          {
+            "target": "self",
+            "shield": [
+              180,
+              0
+            ],
+            "shieldPct": 0.1
+          },
+          {
+            "target": "nearestEnemies",
+            "count": 1,
+            "damage": [
+              120,
+              0.4
+            ],
+            "stun": 800
+          }
+        ],
+        "id": "alternate",
+        "recipe": "retaliate",
+        "name": "Glacier Reprisal",
+        "mana": 80
+      },
+      "ultimate": {
+        "name": "Absolute Winter",
+        "pattern": "ultimate-glacier",
+        "text": "Strike all enemies for 170 × power + 0.45 × attack damage, stun for 1.5 seconds and slow for 3 seconds. Shield all allies for 100 × power.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              170,
+              0.45
+            ],
+            "stun": 1500,
+            "slow": 3000
+          },
+          {
+            "target": "allAllies",
+            "shield": [
+              100,
+              0
+            ]
+          }
+        ],
+        "mana": 80
+      }
+    },
+    "duskmoth": {
+      "primary": {
+        "id": "primary",
+        "name": "Shadow Dive",
+        "text": "Warps beside the weakest enemy and strikes with increased critical power.",
+        "mana": 65,
+        "pattern": "double-slash"
+      },
+      "alternate": {
+        "pattern": "double-slash",
+        "text": "Blink beside the weakest enemy and strike twice for 75 × power + 0.55 × attack per hit. Heal yourself for 20% of damage dealt.",
+        "ops": [
+          {
+            "target": "weakEnemies",
+            "count": 1,
+            "blink": true,
+            "hits": 2,
+            "damage": [
+              75,
+              0.55
+            ],
+            "leech": 0.2
+          }
+        ],
+        "id": "alternate",
+        "recipe": "twinFang",
+        "name": "Twin Moon Cuts",
+        "mana": 65
+      },
+      "ultimate": {
+        "name": "Total Eclipse",
+        "pattern": "ultimate-eclipse",
+        "text": "Drain all enemies for 200 × power + 0.6 × attack damage, increased by 40% against targets below 40% HP. Heal yourself for 20% of total damage dealt.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              200,
+              0.6
+            ],
+            "execute": 1.4,
+            "leech": 0.2
+          }
+        ],
+        "mana": 65
+      }
+    },
+    "magmole": {
+      "primary": {
+        "id": "primary",
+        "name": "Magma Pulse",
+        "text": "Erupts, scorching every enemy standing close by.",
+        "mana": 85,
+        "pattern": "shockwave"
+      },
+      "alternate": {
+        "pattern": "shockwave",
+        "text": "Shield yourself for 180 × power + 10% maximum HP. Strike the nearest enemy for 120 × power + 0.4 × attack and stun it for 0.8 seconds.",
+        "ops": [
+          {
+            "target": "self",
+            "shield": [
+              180,
+              0
+            ],
+            "shieldPct": 0.1
+          },
+          {
+            "target": "nearestEnemies",
+            "count": 1,
+            "damage": [
+              120,
+              0.4
+            ],
+            "stun": 800
+          }
+        ],
+        "id": "alternate",
+        "recipe": "retaliate",
+        "name": "Furnace Reprisal",
+        "mana": 85
+      },
+      "ultimate": {
+        "name": "Worldfire",
+        "pattern": "ultimate-inferno",
+        "text": "Blast the densest enemy cluster within 2 tiles for 300 × power + 0.8 × attack damage. Burn victims for 30 × power damage/second for 4 seconds.",
+        "ops": [
+          {
+            "target": "denseCluster",
+            "radius": 2,
+            "damage": [
+              300,
+              0.8
+            ],
+            "burn": [
+              30,
+              4000
+            ]
+          }
+        ],
+        "mana": 85
+      }
+    },
+    "shellsprout": {
+      "primary": {
+        "id": "primary",
+        "name": "Tide Shell",
+        "text": "Protects the two weakest allies with watery shields and a small heal.",
+        "mana": 78,
+        "pattern": "aegis"
+      },
+      "alternate": {
+        "pattern": "shockwave",
+        "text": "Shield yourself for 180 × power + 10% maximum HP. Strike the nearest enemy for 120 × power + 0.4 × attack and stun it for 0.8 seconds.",
+        "ops": [
+          {
+            "target": "self",
+            "shield": [
+              180,
+              0
+            ],
+            "shieldPct": 0.1
+          },
+          {
+            "target": "nearestEnemies",
+            "count": 1,
+            "damage": [
+              120,
+              0.4
+            ],
+            "stun": 800
+          }
+        ],
+        "id": "alternate",
+        "recipe": "retaliate",
+        "name": "Shell Reprisal",
+        "mana": 78
+      },
+      "ultimate": {
+        "name": "Sovereign Tide",
+        "pattern": "ultimate-deluge",
+        "text": "Strike all enemies for 190 × power + 0.45 × attack damage and slow them for 3 seconds. Heal all allies for 90 × power + 8% maximum HP.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              190,
+              0.45
+            ],
+            "slow": 3000
+          },
+          {
+            "target": "allAllies",
+            "heal": [
+              90,
+              0
+            ],
+            "healPct": 0.08
+          }
+        ],
+        "mana": 78
+      }
+    },
+    "mosskit": {
+      "primary": {
+        "id": "primary",
+        "name": "Vine Ambush",
+        "text": "Leaps to the weakest enemy, strikes it, and heals from the damage dealt.",
+        "mana": 70,
+        "pattern": "vines"
+      },
+      "alternate": {
+        "pattern": "reaper",
+        "text": "Strike the weakest enemy for 155 × power + 0.65 × attack damage, increased by 40% if it is below 40% health.",
+        "ops": [
+          {
+            "target": "weakEnemies",
+            "count": 1,
+            "damage": [
+              155,
+              0.65
+            ],
+            "execute": 1.4
+          }
+        ],
+        "id": "alternate",
+        "recipe": "execution",
+        "name": "Bramble Execution",
+        "mana": 70
+      },
+      "ultimate": {
+        "name": "Worldtree Awakening",
+        "pattern": "ultimate-worldtree",
+        "text": "Entangle all enemies for 170 × power + 0.4 × attack damage and a 1.2-second stun. Heal all allies for 100 × power and grant 16 × power regeneration/second for 5 seconds.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              170,
+              0.4
+            ],
+            "stun": 1200
+          },
+          {
+            "target": "allAllies",
+            "heal": [
+              100,
+              0
+            ],
+            "regen": 16,
+            "duration": 5000
+          }
+        ],
+        "mana": 70
+      }
+    },
+    "zapfin": {
+      "primary": {
+        "id": "primary",
+        "name": "Static Dash",
+        "text": "Dashes to a weak enemy and arcs lightning to a second target.",
+        "mana": 72,
+        "pattern": "comet"
+      },
+      "alternate": {
+        "pattern": "comet",
+        "text": "Blink beside the weakest enemy, hit it for 140 × power + 0.8 × attack damage, then shield yourself for 110 × power.",
+        "ops": [
+          {
+            "target": "weakEnemies",
+            "count": 1,
+            "blink": true,
+            "damage": [
+              140,
+              0.8
+            ]
+          },
+          {
+            "target": "self",
+            "shield": [
+              110,
+              0
+            ]
+          }
+        ],
+        "id": "alternate",
+        "recipe": "rush",
+        "name": "Comet Pounce",
+        "mana": 72
+      },
+      "ultimate": {
+        "name": "Heavenstorm",
+        "pattern": "ultimate-tempest",
+        "text": "Chain through up to eight enemies for 280 × power + 0.65 × attack damage, losing 7% damage per jump. Stun each for 0.9 seconds.",
+        "ops": [
+          {
+            "target": "chain",
+            "count": 8,
+            "damage": [
+              280,
+              0.65
+            ],
+            "falloff": 0.07,
+            "stun": 900
+          }
+        ],
+        "mana": 72
+      }
+    },
+    "prismtail": {
+      "primary": {
+        "id": "primary",
+        "name": "Prism Volley",
+        "text": "Fires radiant feathers at three enemies and shields itself.",
+        "mana": 78,
+        "pattern": "crossfire"
+      },
+      "alternate": {
+        "pattern": "lance",
+        "text": "Pierce enemies in a straight line toward the current target for 145 × power + 0.55 × attack damage each.",
+        "ops": [
+          {
+            "target": "line",
+            "damage": [
+              145,
+              0.55
+            ]
+          }
+        ],
+        "id": "alternate",
+        "recipe": "piercing",
+        "name": "Prismatic Lance",
+        "mana": 78
+      },
+      "ultimate": {
+        "name": "Dawn of Aether",
+        "pattern": "ultimate-dawn",
+        "text": "Cleanse burn, slow and stun from all living allies, heal each for 150 × power + 8% maximum HP and shield for 100 × power. Hit all enemies for 130 × power + 0.3 × attack damage.",
+        "ops": [
+          {
+            "target": "allAllies",
+            "cleanse": true,
+            "heal": [
+              150,
+              0
+            ],
+            "healPct": 0.08,
+            "shield": [
+              100,
+              0
+            ]
+          },
+          {
+            "target": "allEnemies",
+            "damage": [
+              130,
+              0.3
+            ]
+          }
+        ],
+        "mana": 78
+      }
+    },
+    "runebear": {
+      "primary": {
+        "id": "primary",
+        "name": "Arcane Bulwark",
+        "text": "Shields the whole team and grants a little mana to nearby allies.",
+        "mana": 84,
+        "pattern": "ward-ring"
+      },
+      "alternate": {
+        "pattern": "bastion",
+        "text": "Shield the two most injured allies for 155 × power + 6% of their maximum HP. Give both 10 armour for 4 seconds.",
+        "ops": [
+          {
+            "target": "hurtAllies",
+            "count": 2,
+            "shield": [
+              155,
+              0
+            ],
+            "shieldPct": 0.06,
+            "buff": {
+              "armor": 10
+            },
+            "duration": 4000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "bulwark",
+        "name": "Runic Bastion",
+        "mana": 84
+      },
+      "ultimate": {
+        "name": "Celestial Collapse",
+        "pattern": "ultimate-cosmos",
+        "text": "Drop a star on each of the four strongest enemies for 260 × power + 0.6 × attack damage. Shield yourself for 180 × power and refund 20 mana.",
+        "ops": [
+          {
+            "target": "strongEnemies",
+            "count": 4,
+            "damage": [
+              260,
+              0.6
+            ]
+          },
+          {
+            "target": "self",
+            "shield": [
+              180,
+              0
+            ]
+          }
+        ],
+        "refund": 20,
+        "mana": 84
+      }
+    },
+    "ashwing": {
+      "primary": {
+        "id": "primary",
+        "name": "Cinder Volley",
+        "text": "Rains burning feathers onto up to three enemies.",
+        "mana": 78,
+        "pattern": "barrage"
+      },
+      "alternate": {
+        "pattern": "lance",
+        "text": "Pierce enemies in a straight line toward the current target for 145 × power + 0.55 × attack damage each.",
+        "ops": [
+          {
+            "target": "line",
+            "damage": [
+              145,
+              0.55
+            ]
+          }
+        ],
+        "id": "alternate",
+        "recipe": "piercing",
+        "name": "Searing Pinion",
+        "mana": 78
+      },
+      "ultimate": {
+        "name": "Worldfire",
+        "pattern": "ultimate-inferno",
+        "text": "Blast the densest enemy cluster within 2 tiles for 300 × power + 0.8 × attack damage. Burn victims for 30 × power damage/second for 4 seconds.",
+        "ops": [
+          {
+            "target": "denseCluster",
+            "radius": 2,
+            "damage": [
+              300,
+              0.8
+            ],
+            "burn": [
+              30,
+              4000
+            ]
+          }
+        ],
+        "mana": 78
+      }
+    },
+    "bloombeak": {
+      "primary": {
+        "id": "primary",
+        "name": "Verdant Song",
+        "text": "Heals the whole team and grants a brief regeneration effect.",
+        "mana": 80,
+        "pattern": "bloom"
+      },
+      "alternate": {
+        "pattern": "life-link",
+        "text": "Heal the three most injured allies for 90 × power + 3% maximum HP, then grant each 12 mana. The caster receives a refund if included.",
+        "ops": [
+          {
+            "target": "hurtAllies",
+            "count": 3,
+            "heal": [
+              90,
+              0
+            ],
+            "healPct": 0.03,
+            "mana": 12
+          }
+        ],
+        "id": "alternate",
+        "recipe": "lifeLink",
+        "name": "Petal Lifeline",
+        "mana": 80
+      },
+      "ultimate": {
+        "name": "Worldtree Awakening",
+        "pattern": "ultimate-worldtree",
+        "text": "Entangle all enemies for 170 × power + 0.4 × attack damage and a 1.2-second stun. Heal all allies for 100 × power and grant 16 × power regeneration/second for 5 seconds.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              170,
+              0.4
+            ],
+            "stun": 1200
+          },
+          {
+            "target": "allAllies",
+            "heal": [
+              100,
+              0
+            ],
+            "regen": 16,
+            "duration": 5000
+          }
+        ],
+        "mana": 80
+      }
+    },
+    "tideclaw": {
+      "primary": {
+        "id": "primary",
+        "name": "Riptide Crash",
+        "text": "Smashes a cluster of enemies and heals itself for part of the damage.",
+        "mana": 88,
+        "pattern": "wave"
+      },
+      "alternate": {
+        "pattern": "comet",
+        "text": "Blink beside the weakest enemy, hit it for 140 × power + 0.8 × attack damage, then shield yourself for 110 × power.",
+        "ops": [
+          {
+            "target": "weakEnemies",
+            "count": 1,
+            "blink": true,
+            "damage": [
+              140,
+              0.8
+            ]
+          },
+          {
+            "target": "self",
+            "shield": [
+              110,
+              0
+            ]
+          }
+        ],
+        "id": "alternate",
+        "recipe": "rush",
+        "name": "Riptide Rush",
+        "mana": 88
+      },
+      "ultimate": {
+        "name": "Sovereign Tide",
+        "pattern": "ultimate-deluge",
+        "text": "Strike all enemies for 190 × power + 0.45 × attack damage and slow them for 3 seconds. Heal all allies for 90 × power + 8% maximum HP.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              190,
+              0.45
+            ],
+            "slow": 3000
+          },
+          {
+            "target": "allAllies",
+            "heal": [
+              90,
+              0
+            ],
+            "healPct": 0.08
+          }
+        ],
+        "mana": 88
+      }
+    },
+    "rootfox": {
+      "primary": {
+        "id": "primary",
+        "name": "Thorn Volley",
+        "text": "Fires thorns into three enemies, slowing each one.",
+        "mana": 84,
+        "pattern": "lance"
+      },
+      "alternate": {
+        "pattern": "crossfire",
+        "text": "Strike the weakest and strongest enemy for 145 × power + 0.45 × attack damage each. If there is one enemy, strike it once.",
+        "ops": [
+          {
+            "target": "enemyExtremes",
+            "damage": [
+              145,
+              0.45
+            ]
+          }
+        ],
+        "id": "alternate",
+        "recipe": "crossfire",
+        "name": "Briar Crossfire",
+        "mana": 84
+      },
+      "ultimate": {
+        "name": "Worldtree Awakening",
+        "pattern": "ultimate-worldtree",
+        "text": "Entangle all enemies for 170 × power + 0.4 × attack damage and a 1.2-second stun. Heal all allies for 100 × power and grant 16 × power regeneration/second for 5 seconds.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              170,
+              0.4
+            ],
+            "stun": 1200
+          },
+          {
+            "target": "allAllies",
+            "heal": [
+              100,
+              0
+            ],
+            "regen": 16,
+            "duration": 5000
+          }
+        ],
+        "mana": 84
+      }
+    },
+    "arcwhale": {
+      "primary": {
+        "id": "primary",
+        "name": "Arc Surge",
+        "text": "Sends a powerful surge through up to four enemies.",
+        "mana": 86,
+        "pattern": "chain"
+      },
+      "alternate": {
+        "pattern": "thunder",
+        "text": "Call lightning on the three highest-threat enemies for 125 × power + 0.3 × attack damage each; stun them for 0.6 seconds.",
+        "ops": [
+          {
+            "target": "strongEnemies",
+            "count": 3,
+            "damage": [
+              125,
+              0.3
+            ],
+            "stun": 600
+          }
+        ],
+        "id": "alternate",
+        "recipe": "thunderhead",
+        "name": "Stormfront",
+        "mana": 86
+      },
+      "ultimate": {
+        "name": "Heavenstorm",
+        "pattern": "ultimate-tempest",
+        "text": "Chain through up to eight enemies for 280 × power + 0.65 × attack damage, losing 7% damage per jump. Stun each for 0.9 seconds.",
+        "ops": [
+          {
+            "target": "chain",
+            "count": 8,
+            "damage": [
+              280,
+              0.65
+            ],
+            "falloff": 0.07,
+            "stun": 900
+          }
+        ],
+        "mana": 86
+      }
+    },
+    "coralSage": {
+      "primary": {
+        "id": "primary",
+        "name": "Coral Ward",
+        "text": "Protects the two most injured allies with shimmering shields.",
+        "mana": 80,
+        "pattern": "ward-ring"
+      },
+      "alternate": {
+        "pattern": "conduit",
+        "text": "Grant the three allies with the least mana 20 mana and 20% ability power for 4 seconds. If included, the caster receives a refund.",
+        "ops": [
+          {
+            "target": "lowManaAllies",
+            "count": 3,
+            "mana": 20,
+            "buff": {
+              "abilityPct": 0.2
+            },
+            "duration": 4000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "manaConduit",
+        "name": "Pearl Conduit",
+        "mana": 80
+      },
+      "ultimate": {
+        "name": "Sovereign Tide",
+        "pattern": "ultimate-deluge",
+        "text": "Strike all enemies for 190 × power + 0.45 × attack damage and slow them for 3 seconds. Heal all allies for 90 × power + 8% maximum HP.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              190,
+              0.45
+            ],
+            "slow": 3000
+          },
+          {
+            "target": "allAllies",
+            "heal": [
+              90,
+              0
+            ],
+            "healPct": 0.08
+          }
+        ],
+        "mana": 80
+      }
+    },
+    "glacielle": {
+      "primary": {
+        "id": "primary",
+        "name": "Ice Lance",
+        "text": "Launches a piercing lance through the three nearest enemies.",
+        "mana": 90,
+        "pattern": "lance"
+      },
+      "alternate": {
+        "pattern": "crossfire",
+        "text": "Strike the weakest and strongest enemy for 145 × power + 0.45 × attack damage each. If there is one enemy, strike it once.",
+        "ops": [
+          {
+            "target": "enemyExtremes",
+            "damage": [
+              145,
+              0.45
+            ]
+          }
+        ],
+        "id": "alternate",
+        "recipe": "crossfire",
+        "name": "Crystal Crossfire",
+        "mana": 90
+      },
+      "ultimate": {
+        "name": "Absolute Winter",
+        "pattern": "ultimate-glacier",
+        "text": "Strike all enemies for 170 × power + 0.45 × attack damage, stun for 1.5 seconds and slow for 3 seconds. Shield all allies for 100 × power.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              170,
+              0.45
+            ],
+            "stun": 1500,
+            "slow": 3000
+          },
+          {
+            "target": "allAllies",
+            "shield": [
+              100,
+              0
+            ]
+          }
+        ],
+        "mana": 90
+      }
+    },
+    "shadeclaw": {
+      "primary": {
+        "id": "primary",
+        "name": "Eclipse Cut",
+        "text": "Executes the weakest enemy; the strike becomes stronger below 35% health.",
+        "mana": 85,
+        "pattern": "crescent"
+      },
+      "alternate": {
+        "pattern": "reaper",
+        "text": "Strike the weakest enemy for 155 × power + 0.65 × attack damage, increased by 40% if it is below 40% health.",
+        "ops": [
+          {
+            "target": "weakEnemies",
+            "count": 1,
+            "damage": [
+              155,
+              0.65
+            ],
+            "execute": 1.4
+          }
+        ],
+        "id": "alternate",
+        "recipe": "execution",
+        "name": "Last Eclipse",
+        "mana": 85
+      },
+      "ultimate": {
+        "name": "Total Eclipse",
+        "pattern": "ultimate-eclipse",
+        "text": "Drain all enemies for 200 × power + 0.6 × attack damage, increased by 40% against targets below 40% HP. Heal yourself for 20% of total damage dealt.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              200,
+              0.6
+            ],
+            "execute": 1.4,
+            "leech": 0.2
+          }
+        ],
+        "mana": 85
+      }
+    },
+    "solara": {
+      "primary": {
+        "id": "primary",
+        "name": "Sunrise Chorus",
+        "text": "Heals and shields every ally with a wave of warm light.",
+        "mana": 100,
+        "pattern": "sunburst"
+      },
+      "alternate": {
+        "pattern": "bloom",
+        "text": "Cleanse burn, slow and stun from the two most injured allies, then heal each for 120 × power + 5% maximum HP.",
+        "ops": [
+          {
+            "target": "hurtAllies",
+            "count": 2,
+            "cleanse": true,
+            "heal": [
+              120,
+              0
+            ],
+            "healPct": 0.05
+          }
+        ],
+        "id": "alternate",
+        "recipe": "cleanse",
+        "name": "Cleansing Radiance",
+        "mana": 100
+      },
+      "ultimate": {
+        "name": "Dawn of Aether",
+        "pattern": "ultimate-dawn",
+        "text": "Cleanse burn, slow and stun from all living allies, heal each for 150 × power + 8% maximum HP and shield for 100 × power. Hit all enemies for 130 × power + 0.3 × attack damage.",
+        "ops": [
+          {
+            "target": "allAllies",
+            "cleanse": true,
+            "heal": [
+              150,
+              0
+            ],
+            "healPct": 0.08,
+            "shield": [
+              100,
+              0
+            ]
+          },
+          {
+            "target": "allEnemies",
+            "damage": [
+              130,
+              0.3
+            ]
+          }
+        ],
+        "mana": 100
+      }
+    },
+    "voidseer": {
+      "primary": {
+        "id": "primary",
+        "name": "Void Pulse",
+        "text": "Drains life from every enemy near its target and heals itself.",
+        "mana": 92,
+        "pattern": "soul-stream"
+      },
+      "alternate": {
+        "pattern": "orbit",
+        "text": "Send three homing orbs into the current enemy for 65 × power + 0.3 × attack damage each. Refund 12 mana after casting.",
+        "ops": [
+          {
+            "target": "current",
+            "hits": 3,
+            "damage": [
+              65,
+              0.3
+            ]
+          }
+        ],
+        "refund": 12,
+        "id": "alternate",
+        "recipe": "orb",
+        "name": "Orbit of Ruin",
+        "mana": 92
+      },
+      "ultimate": {
+        "name": "Total Eclipse",
+        "pattern": "ultimate-eclipse",
+        "text": "Drain all enemies for 200 × power + 0.6 × attack damage, increased by 40% against targets below 40% HP. Heal yourself for 20% of total damage dealt.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              200,
+              0.6
+            ],
+            "execute": 1.4,
+            "leech": 0.2
+          }
+        ],
+        "mana": 92
+      }
+    },
+    "starmage": {
+      "primary": {
+        "id": "primary",
+        "name": "Starfall",
+        "text": "Calls down four stars on the most dangerous enemies.",
+        "mana": 95,
+        "pattern": "starfall"
+      },
+      "alternate": {
+        "pattern": "barrage",
+        "text": "Strike the three nearest enemies for 105 × power + 0.4 × attack damage each. The caster gains 20% attack speed for 3 seconds.",
+        "ops": [
+          {
+            "target": "nearestEnemies",
+            "count": 3,
+            "damage": [
+              105,
+              0.4
+            ]
+          },
+          {
+            "target": "self",
+            "buff": {
+              "speedPct": 0.2
+            },
+            "duration": 3000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "barrage",
+        "name": "Astral Barrage",
+        "mana": 95
+      },
+      "ultimate": {
+        "name": "Celestial Collapse",
+        "pattern": "ultimate-cosmos",
+        "text": "Drop a star on each of the four strongest enemies for 260 × power + 0.6 × attack damage. Shield yourself for 180 × power and refund 20 mana.",
+        "ops": [
+          {
+            "target": "strongEnemies",
+            "count": 4,
+            "damage": [
+              260,
+              0.6
+            ]
+          },
+          {
+            "target": "self",
+            "shield": [
+              180,
+              0
+            ]
+          }
+        ],
+        "refund": 20,
+        "mana": 95
+      }
+    },
+    "voltDrake": {
+      "primary": {
+        "id": "primary",
+        "name": "Thunder Arc",
+        "text": "Calls down repeated lightning on the most crowded enemy area.",
+        "mana": 95,
+        "pattern": "thunder"
+      },
+      "alternate": {
+        "pattern": "barrage",
+        "text": "Strike the three nearest enemies for 105 × power + 0.4 × attack damage each. The caster gains 20% attack speed for 3 seconds.",
+        "ops": [
+          {
+            "target": "nearestEnemies",
+            "count": 3,
+            "damage": [
+              105,
+              0.4
+            ]
+          },
+          {
+            "target": "self",
+            "buff": {
+              "speedPct": 0.2
+            },
+            "duration": 3000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "barrage",
+        "name": "Voltaic Barrage",
+        "mana": 95
+      },
+      "ultimate": {
+        "name": "Heavenstorm",
+        "pattern": "ultimate-tempest",
+        "text": "Chain through up to eight enemies for 280 × power + 0.65 × attack damage, losing 7% damage per jump. Stun each for 0.9 seconds.",
+        "ops": [
+          {
+            "target": "chain",
+            "count": 8,
+            "damage": [
+              280,
+              0.65
+            ],
+            "falloff": 0.07,
+            "stun": 900
+          }
+        ],
+        "mana": 95
+      }
+    },
+    "emberWyrm": {
+      "primary": {
+        "id": "primary",
+        "name": "Meteor Breath",
+        "text": "Breathes fire over a wide area, dealing heavy damage and burning enemies.",
+        "mana": 100,
+        "pattern": "meteor"
+      },
+      "alternate": {
+        "pattern": "eruption",
+        "text": "Hit the densest enemy cluster within 1 tile for 130 × power + 0.35 × attack damage; burn for 16 × power damage/second for 3 seconds.",
+        "ops": [
+          {
+            "target": "denseCluster",
+            "radius": 1,
+            "damage": [
+              130,
+              0.35
+            ],
+            "burn": [
+              16,
+              3000
+            ]
+          }
+        ],
+        "id": "alternate",
+        "recipe": "eruption",
+        "name": "Volcanic Crown",
+        "mana": 100
+      },
+      "ultimate": {
+        "name": "Worldfire",
+        "pattern": "ultimate-inferno",
+        "text": "Blast the densest enemy cluster within 2 tiles for 300 × power + 0.8 × attack damage. Burn victims for 30 × power damage/second for 4 seconds.",
+        "ops": [
+          {
+            "target": "denseCluster",
+            "radius": 2,
+            "damage": [
+              300,
+              0.8
+            ],
+            "burn": [
+              30,
+              4000
+            ]
+          }
+        ],
+        "mana": 100
+      }
+    },
+    "blizzardOwl": {
+      "primary": {
+        "id": "primary",
+        "name": "Whiteout",
+        "text": "Blankets the whole enemy team in damaging ice and deep slowing.",
+        "mana": 105,
+        "pattern": "snow"
+      },
+      "alternate": {
+        "pattern": "cage",
+        "text": "Trap the current target and enemies within 1 tile: 95 × power + 0.3 × attack damage and a 1-second stun.",
+        "ops": [
+          {
+            "target": "cluster",
+            "radius": 1,
+            "damage": [
+              95,
+              0.3
+            ],
+            "stun": 1000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "frostCage",
+        "name": "Frozen Prison",
+        "mana": 105
+      },
+      "ultimate": {
+        "name": "Absolute Winter",
+        "pattern": "ultimate-glacier",
+        "text": "Strike all enemies for 170 × power + 0.45 × attack damage, stun for 1.5 seconds and slow for 3 seconds. Shield all allies for 100 × power.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              170,
+              0.45
+            ],
+            "stun": 1500,
+            "slow": 3000
+          },
+          {
+            "target": "allAllies",
+            "shield": [
+              100,
+              0
+            ]
+          }
+        ],
+        "mana": 105
+      }
+    },
+    "sunlion": {
+      "primary": {
+        "id": "primary",
+        "name": "Solar Roar",
+        "text": "Damages every enemy and wraps all allies in radiant shields.",
+        "mana": 102,
+        "pattern": "sunburst"
+      },
+      "alternate": {
+        "pattern": "crescent",
+        "text": "Strike the target and enemies within 1 tile for 100 × power + 0.7 × attack damage. Gain 18% attack for 3 seconds.",
+        "ops": [
+          {
+            "target": "cluster",
+            "radius": 1,
+            "damage": [
+              100,
+              0.7
+            ]
+          },
+          {
+            "target": "self",
+            "buff": {
+              "attackPct": 0.18
+            },
+            "duration": 3000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "cleave",
+        "name": "Solar Crescent",
+        "mana": 102
+      },
+      "ultimate": {
+        "name": "Dawn of Aether",
+        "pattern": "ultimate-dawn",
+        "text": "Cleanse burn, slow and stun from all living allies, heal each for 150 × power + 8% maximum HP and shield for 100 × power. Hit all enemies for 130 × power + 0.3 × attack damage.",
+        "ops": [
+          {
+            "target": "allAllies",
+            "cleanse": true,
+            "heal": [
+              150,
+              0
+            ],
+            "healPct": 0.08,
+            "shield": [
+              100,
+              0
+            ]
+          },
+          {
+            "target": "allEnemies",
+            "damage": [
+              130,
+              0.3
+            ]
+          }
+        ],
+        "mana": 102
+      }
+    },
+    "aetherion": {
+      "primary": {
+        "id": "primary",
+        "name": "Aether Beam",
+        "text": "Fires a devastating beam through the strongest cluster of enemies.",
+        "mana": 108,
+        "pattern": "beam"
+      },
+      "alternate": {
+        "pattern": "nova",
+        "text": "Hit the densest cluster within 2 tiles for 105 × power + 0.3 × attack damage each. Slow victims for 2 seconds.",
+        "ops": [
+          {
+            "target": "denseCluster",
+            "radius": 2,
+            "damage": [
+              105,
+              0.3
+            ],
+            "slow": 2000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "nova",
+        "name": "Astral Singularity",
+        "mana": 108
+      },
+      "ultimate": {
+        "name": "Celestial Collapse",
+        "pattern": "ultimate-cosmos",
+        "text": "Drop a star on each of the four strongest enemies for 260 × power + 0.6 × attack damage. Shield yourself for 180 × power and refund 20 mana.",
+        "ops": [
+          {
+            "target": "strongEnemies",
+            "count": 4,
+            "damage": [
+              260,
+              0.6
+            ]
+          },
+          {
+            "target": "self",
+            "shield": [
+              180,
+              0
+            ]
+          }
+        ],
+        "refund": 20,
+        "mana": 108
+      }
+    },
+    "emberMedic": {
+      "primary": {
+        "id": "primary",
+        "name": "Cauterizing Spark",
+        "text": "Heals the two most injured allies and leaves them with a small protective ember shield.",
+        "mana": 66,
+        "pattern": "sanctuary"
+      },
+      "alternate": {
+        "pattern": "sanctuary",
+        "text": "Heal the most injured ally for 140 × power + 8% of its maximum HP. Give it 15% damage reduction for 4 seconds.",
+        "ops": [
+          {
+            "target": "hurtAllies",
+            "count": 1,
+            "heal": [
+              140,
+              0
+            ],
+            "healPct": 0.08,
+            "buff": {
+              "damageReduction": 0.15
+            },
+            "duration": 4000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "sanctuary",
+        "name": "Ember Sanctuary",
+        "mana": 66
+      },
+      "ultimate": {
+        "name": "Worldfire",
+        "pattern": "ultimate-inferno",
+        "text": "Blast the densest enemy cluster within 2 tiles for 300 × power + 0.8 × attack damage. Burn victims for 30 × power damage/second for 4 seconds.",
+        "ops": [
+          {
+            "target": "denseCluster",
+            "radius": 2,
+            "damage": [
+              300,
+              0.8
+            ],
+            "burn": [
+              30,
+              4000
+            ]
+          }
+        ],
+        "mana": 66
+      }
+    },
+    "warflare": {
+      "primary": {
+        "id": "primary",
+        "name": "Kindle Courage",
+        "text": "Raises the attack of two high-damage allies for a short time.",
+        "mana": 62,
+        "pattern": "war-banner"
+      },
+      "alternate": {
+        "pattern": "war-banner",
+        "text": "Give the three highest-threat allies 20% attack and 15% attack speed for 4 seconds.",
+        "ops": [
+          {
+            "target": "strongAllies",
+            "count": 3,
+            "buff": {
+              "attackPct": 0.2,
+              "speedPct": 0.15
+            },
+            "duration": 4000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "battleHymn",
+        "name": "March of Cinders",
+        "mana": 62
+      },
+      "ultimate": {
+        "name": "Worldfire",
+        "pattern": "ultimate-inferno",
+        "text": "Blast the densest enemy cluster within 2 tiles for 300 × power + 0.8 × attack damage. Burn victims for 30 × power damage/second for 4 seconds.",
+        "ops": [
+          {
+            "target": "denseCluster",
+            "radius": 2,
+            "damage": [
+              300,
+              0.8
+            ],
+            "burn": [
+              30,
+              4000
+            ]
+          }
+        ],
+        "mana": 62
+      }
+    },
+    "tideNurse": {
+      "primary": {
+        "id": "primary",
+        "name": "Restoring Bubble",
+        "text": "Rapidly restores the most injured ally and grants a little mana.",
+        "mana": 56,
+        "pattern": "rain"
+      },
+      "alternate": {
+        "pattern": "bloom",
+        "text": "Cleanse burn, slow and stun from the two most injured allies, then heal each for 120 × power + 5% maximum HP.",
+        "ops": [
+          {
+            "target": "hurtAllies",
+            "count": 2,
+            "cleanse": true,
+            "heal": [
+              120,
+              0
+            ],
+            "healPct": 0.05
+          }
+        ],
+        "id": "alternate",
+        "recipe": "cleanse",
+        "name": "Purifying Tide",
+        "mana": 56
+      },
+      "ultimate": {
+        "name": "Sovereign Tide",
+        "pattern": "ultimate-deluge",
+        "text": "Strike all enemies for 190 × power + 0.45 × attack damage and slow them for 3 seconds. Heal all allies for 90 × power + 8% maximum HP.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              190,
+              0.45
+            ],
+            "slow": 3000
+          },
+          {
+            "target": "allAllies",
+            "heal": [
+              90,
+              0
+            ],
+            "healPct": 0.08
+          }
+        ],
+        "mana": 56
+      }
+    },
+    "currentCaller": {
+      "primary": {
+        "id": "primary",
+        "name": "Flow State",
+        "text": "Accelerates three allies and gives them an immediate burst of mana.",
+        "mana": 82,
+        "pattern": "wave"
+      },
+      "alternate": {
+        "pattern": "spiral",
+        "text": "Give all allies 18% attack speed for 4 seconds. Slow the two nearest enemies for 2 seconds.",
+        "ops": [
+          {
+            "target": "allAllies",
+            "buff": {
+              "speedPct": 0.18
+            },
+            "duration": 4000
+          },
+          {
+            "target": "nearestEnemies",
+            "count": 2,
+            "slow": 2000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "hasteField",
+        "name": "Undertide Tempo",
+        "mana": 82
+      },
+      "ultimate": {
+        "name": "Sovereign Tide",
+        "pattern": "ultimate-deluge",
+        "text": "Strike all enemies for 190 × power + 0.45 × attack damage and slow them for 3 seconds. Heal all allies for 90 × power + 8% maximum HP.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              190,
+              0.45
+            ],
+            "slow": 3000
+          },
+          {
+            "target": "allAllies",
+            "heal": [
+              90,
+              0
+            ],
+            "healPct": 0.08
+          }
+        ],
+        "mana": 82
+      }
+    },
+    "bloomDoe": {
+      "primary": {
+        "id": "primary",
+        "name": "Spring Renewal",
+        "text": "Heals three injured allies and gives them strong temporary regeneration.",
+        "mana": 78,
+        "pattern": "bloom"
+      },
+      "alternate": {
+        "pattern": "bloom",
+        "text": "Cleanse burn, slow and stun from the two most injured allies, then heal each for 120 × power + 5% maximum HP.",
+        "ops": [
+          {
+            "target": "hurtAllies",
+            "count": 2,
+            "cleanse": true,
+            "heal": [
+              120,
+              0
+            ],
+            "healPct": 0.05
+          }
+        ],
+        "id": "alternate",
+        "recipe": "cleanse",
+        "name": "Cleansing Bloom",
+        "mana": 78
+      },
+      "ultimate": {
+        "name": "Worldtree Awakening",
+        "pattern": "ultimate-worldtree",
+        "text": "Entangle all enemies for 170 × power + 0.4 × attack damage and a 1.2-second stun. Heal all allies for 100 × power and grant 16 × power regeneration/second for 5 seconds.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              170,
+              0.4
+            ],
+            "stun": 1200
+          },
+          {
+            "target": "allAllies",
+            "heal": [
+              100,
+              0
+            ],
+            "regen": 16,
+            "duration": 5000
+          }
+        ],
+        "mana": 78
+      }
+    },
+    "groveHerald": {
+      "primary": {
+        "id": "primary",
+        "name": "Old-Growth Hymn",
+        "text": "Strengthens three allies with armour and regeneration.",
+        "mana": 68,
+        "pattern": "vines"
+      },
+      "alternate": {
+        "pattern": "ward-ring",
+        "text": "Shield all allies for 70 × power and give 12% damage reduction for 4 seconds.",
+        "ops": [
+          {
+            "target": "allAllies",
+            "shield": [
+              70,
+              0
+            ],
+            "buff": {
+              "damageReduction": 0.12
+            },
+            "duration": 4000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "wardChorus",
+        "name": "Grove Sanctuary",
+        "mana": 68
+      },
+      "ultimate": {
+        "name": "Worldtree Awakening",
+        "pattern": "ultimate-worldtree",
+        "text": "Entangle all enemies for 170 × power + 0.4 × attack damage and a 1.2-second stun. Heal all allies for 100 × power and grant 16 × power regeneration/second for 5 seconds.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              170,
+              0.4
+            ],
+            "stun": 1200
+          },
+          {
+            "target": "allAllies",
+            "heal": [
+              100,
+              0
+            ],
+            "regen": 16,
+            "duration": 5000
+          }
+        ],
+        "mana": 68
+      }
+    },
+    "pulseHare": {
+      "primary": {
+        "id": "primary",
+        "name": "Defibrillating Arc",
+        "text": "Heals two allies and jump-starts their mana.",
+        "mana": 64,
+        "pattern": "pulse"
+      },
+      "alternate": {
+        "pattern": "pulse",
+        "text": "Heal the two most injured allies for 150 × power. Give each 20% attack speed for 3 seconds.",
+        "ops": [
+          {
+            "target": "hurtAllies",
+            "count": 2,
+            "heal": [
+              150,
+              0
+            ],
+            "buff": {
+              "speedPct": 0.2
+            },
+            "duration": 3000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "pulseHeal",
+        "name": "Resonant Hearts",
+        "mana": 64
+      },
+      "ultimate": {
+        "name": "Heavenstorm",
+        "pattern": "ultimate-tempest",
+        "text": "Chain through up to eight enemies for 280 × power + 0.65 × attack damage, losing 7% damage per jump. Stun each for 0.9 seconds.",
+        "ops": [
+          {
+            "target": "chain",
+            "count": 8,
+            "damage": [
+              280,
+              0.65
+            ],
+            "falloff": 0.07,
+            "stun": 900
+          }
+        ],
+        "mana": 64
+      }
+    },
+    "voltConductor": {
+      "primary": {
+        "id": "primary",
+        "name": "Overclock Chorus",
+        "text": "Greatly boosts four allies' attack speed and grants mana.",
+        "mana": 92,
+        "pattern": "conduit"
+      },
+      "alternate": {
+        "pattern": "conduit",
+        "text": "Grant the three allies with the least mana 20 mana and 20% ability power for 4 seconds. If included, the caster receives a refund.",
+        "ops": [
+          {
+            "target": "lowManaAllies",
+            "count": 3,
+            "mana": 20,
+            "buff": {
+              "abilityPct": 0.2
+            },
+            "duration": 4000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "manaConduit",
+        "name": "Overcharge Relay",
+        "mana": 92
+      },
+      "ultimate": {
+        "name": "Heavenstorm",
+        "pattern": "ultimate-tempest",
+        "text": "Chain through up to eight enemies for 280 × power + 0.65 × attack damage, losing 7% damage per jump. Stun each for 0.9 seconds.",
+        "ops": [
+          {
+            "target": "chain",
+            "count": 8,
+            "damage": [
+              280,
+              0.65
+            ],
+            "falloff": 0.07,
+            "stun": 900
+          }
+        ],
+        "mana": 92
+      }
+    },
+    "frostFawn": {
+      "primary": {
+        "id": "primary",
+        "name": "Cooling Grace",
+        "text": "Heals two allies and coats them in a light ice shield.",
+        "mana": 58,
+        "pattern": "life-link"
+      },
+      "alternate": {
+        "pattern": "rain",
+        "text": "Heal all living allies for 55 × power + 4% maximum HP, then grant 9 × power regeneration per second for 4 seconds.",
+        "ops": [
+          {
+            "target": "allAllies",
+            "heal": [
+              55,
+              0
+            ],
+            "healPct": 0.04,
+            "regen": 9,
+            "duration": 4000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "healingRain",
+        "name": "Snowmelt Rain",
+        "mana": 58
+      },
+      "ultimate": {
+        "name": "Absolute Winter",
+        "pattern": "ultimate-glacier",
+        "text": "Strike all enemies for 170 × power + 0.45 × attack damage, stun for 1.5 seconds and slow for 3 seconds. Shield all allies for 100 × power.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              170,
+              0.45
+            ],
+            "stun": 1500,
+            "slow": 3000
+          },
+          {
+            "target": "allAllies",
+            "shield": [
+              100,
+              0
+            ]
+          }
+        ],
+        "mana": 58
+      }
+    },
+    "rimeBell": {
+      "primary": {
+        "id": "primary",
+        "name": "Winter Formation",
+        "text": "Grants three allies armour and damage reduction.",
+        "mana": 84,
+        "pattern": "ward-ring"
+      },
+      "alternate": {
+        "pattern": "aegis",
+        "text": "Cleanse burn, slow and stun from the two most injured allies and shield each for 150 × power + 5% maximum HP.",
+        "ops": [
+          {
+            "target": "hurtAllies",
+            "count": 2,
+            "cleanse": true,
+            "shield": [
+              150,
+              0
+            ],
+            "shieldPct": 0.05
+          }
+        ],
+        "id": "alternate",
+        "recipe": "aegis",
+        "name": "Winter Aegis",
+        "mana": 84
+      },
+      "ultimate": {
+        "name": "Absolute Winter",
+        "pattern": "ultimate-glacier",
+        "text": "Strike all enemies for 170 × power + 0.45 × attack damage, stun for 1.5 seconds and slow for 3 seconds. Shield all allies for 100 × power.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              170,
+              0.45
+            ],
+            "stun": 1500,
+            "slow": 3000
+          },
+          {
+            "target": "allAllies",
+            "shield": [
+              100,
+              0
+            ]
+          }
+        ],
+        "mana": 84
+      }
+    },
+    "duskLeech": {
+      "primary": {
+        "id": "primary",
+        "name": "Siphon Mercy",
+        "text": "Drains the weakest enemy and distributes the stolen life to two allies.",
+        "mana": 90,
+        "pattern": "soul-stream"
+      },
+      "alternate": {
+        "pattern": "soul-stream",
+        "text": "Hit the weakest enemy for 145 × power + 0.3 × attack damage. Heal the most injured ally for 100 × power plus 45% of damage dealt.",
+        "ops": [
+          {
+            "target": "weakEnemies",
+            "count": 1,
+            "damage": [
+              145,
+              0.3
+            ]
+          },
+          {
+            "target": "hurtAllies",
+            "count": 1,
+            "heal": [
+              100,
+              0
+            ]
+          }
+        ],
+        "drainHeal": 0.45,
+        "id": "alternate",
+        "recipe": "leechHeal",
+        "name": "Soul Transfusion",
+        "mana": 90
+      },
+      "ultimate": {
+        "name": "Total Eclipse",
+        "pattern": "ultimate-eclipse",
+        "text": "Drain all enemies for 200 × power + 0.6 × attack damage, increased by 40% against targets below 40% HP. Heal yourself for 20% of total damage dealt.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              200,
+              0.6
+            ],
+            "execute": 1.4,
+            "leech": 0.2
+          }
+        ],
+        "mana": 90
+      }
+    },
+    "nightDrummer": {
+      "primary": {
+        "id": "primary",
+        "name": "Dread Rhythm",
+        "text": "Gives two carries extra attack and critical chance.",
+        "mana": 70,
+        "pattern": "hex"
+      },
+      "alternate": {
+        "pattern": "hex",
+        "text": "Damage the three strongest enemies for 85 × power + 0.2 × attack, slow them for 2.5 seconds, then give the two strongest allies 12% critical chance for 4 seconds.",
+        "ops": [
+          {
+            "target": "strongEnemies",
+            "count": 3,
+            "damage": [
+              85,
+              0.2
+            ],
+            "slow": 2500
+          },
+          {
+            "target": "strongAllies",
+            "count": 2,
+            "buff": {
+              "crit": 0.12
+            },
+            "duration": 4000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "dread",
+        "name": "Midnight Hex",
+        "mana": 70
+      },
+      "ultimate": {
+        "name": "Total Eclipse",
+        "pattern": "ultimate-eclipse",
+        "text": "Drain all enemies for 200 × power + 0.6 × attack damage, increased by 40% against targets below 40% HP. Heal yourself for 20% of total damage dealt.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              200,
+              0.6
+            ],
+            "execute": 1.4,
+            "leech": 0.2
+          }
+        ],
+        "mana": 70
+      }
+    },
+    "haloDove": {
+      "primary": {
+        "id": "primary",
+        "name": "Sanctuary Dawn",
+        "text": "Powerfully heals and shields the entire allied team.",
+        "mana": 104,
+        "pattern": "sunburst"
+      },
+      "alternate": {
+        "pattern": "life-link",
+        "text": "Heal the three most injured allies for 90 × power + 3% maximum HP, then grant each 12 mana. The caster receives a refund if included.",
+        "ops": [
+          {
+            "target": "hurtAllies",
+            "count": 3,
+            "heal": [
+              90,
+              0
+            ],
+            "healPct": 0.03,
+            "mana": 12
+          }
+        ],
+        "id": "alternate",
+        "recipe": "lifeLink",
+        "name": "Halo Lifeline",
+        "mana": 104
+      },
+      "ultimate": {
+        "name": "Dawn of Aether",
+        "pattern": "ultimate-dawn",
+        "text": "Cleanse burn, slow and stun from all living allies, heal each for 150 × power + 8% maximum HP and shield for 100 × power. Hit all enemies for 130 × power + 0.3 × attack damage.",
+        "ops": [
+          {
+            "target": "allAllies",
+            "cleanse": true,
+            "heal": [
+              150,
+              0
+            ],
+            "healPct": 0.08,
+            "shield": [
+              100,
+              0
+            ]
+          },
+          {
+            "target": "allEnemies",
+            "damage": [
+              130,
+              0.3
+            ]
+          }
+        ],
+        "mana": 104
+      }
+    },
+    "dawnStandard": {
+      "primary": {
+        "id": "primary",
+        "name": "Radiant Doctrine",
+        "text": "Boosts four allies' ability power and grants a small shield.",
+        "mana": 94,
+        "pattern": "aegis"
+      },
+      "alternate": {
+        "pattern": "war-banner",
+        "text": "Give the three highest-threat allies 20% attack and 15% attack speed for 4 seconds.",
+        "ops": [
+          {
+            "target": "strongAllies",
+            "count": 3,
+            "buff": {
+              "attackPct": 0.2,
+              "speedPct": 0.15
+            },
+            "duration": 4000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "battleHymn",
+        "name": "Banner of Daybreak",
+        "mana": 94
+      },
+      "ultimate": {
+        "name": "Dawn of Aether",
+        "pattern": "ultimate-dawn",
+        "text": "Cleanse burn, slow and stun from all living allies, heal each for 150 × power + 8% maximum HP and shield for 100 × power. Hit all enemies for 130 × power + 0.3 × attack damage.",
+        "ops": [
+          {
+            "target": "allAllies",
+            "cleanse": true,
+            "heal": [
+              150,
+              0
+            ],
+            "healPct": 0.08,
+            "shield": [
+              100,
+              0
+            ]
+          },
+          {
+            "target": "allEnemies",
+            "damage": [
+              130,
+              0.3
+            ]
+          }
+        ],
+        "mana": 94
+      }
+    },
+    "runeOracle": {
+      "primary": {
+        "id": "primary",
+        "name": "Rewrite Fate",
+        "text": "Heals three allies and floods them with mana.",
+        "mana": 88,
+        "pattern": "orbit"
+      },
+      "alternate": {
+        "pattern": "pulse",
+        "text": "Heal the two most injured allies for 150 × power. Give each 20% attack speed for 3 seconds.",
+        "ops": [
+          {
+            "target": "hurtAllies",
+            "count": 2,
+            "heal": [
+              150,
+              0
+            ],
+            "buff": {
+              "speedPct": 0.2
+            },
+            "duration": 3000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "pulseHeal",
+        "name": "Oracle Pulse",
+        "mana": 88
+      },
+      "ultimate": {
+        "name": "Celestial Collapse",
+        "pattern": "ultimate-cosmos",
+        "text": "Drop a star on each of the four strongest enemies for 260 × power + 0.6 × attack damage. Shield yourself for 180 × power and refund 20 mana.",
+        "ops": [
+          {
+            "target": "strongEnemies",
+            "count": 4,
+            "damage": [
+              260,
+              0.6
+            ]
+          },
+          {
+            "target": "self",
+            "shield": [
+              180,
+              0
+            ]
+          }
+        ],
+        "refund": 20,
+        "mana": 88
+      }
+    },
+    "aetherMaestro": {
+      "primary": {
+        "id": "primary",
+        "name": "Grand Convergence",
+        "text": "Empowers the whole team with attack, ability power, and starting mana.",
+        "mana": 108,
+        "pattern": "spiral"
+      },
+      "alternate": {
+        "pattern": "spiral",
+        "text": "Give all allies 18% attack speed for 4 seconds. Slow the two nearest enemies for 2 seconds.",
+        "ops": [
+          {
+            "target": "allAllies",
+            "buff": {
+              "speedPct": 0.18
+            },
+            "duration": 4000
+          },
+          {
+            "target": "nearestEnemies",
+            "count": 2,
+            "slow": 2000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "hasteField",
+        "name": "Aether Tempo",
+        "mana": 108
+      },
+      "ultimate": {
+        "name": "Celestial Collapse",
+        "pattern": "ultimate-cosmos",
+        "text": "Drop a star on each of the four strongest enemies for 260 × power + 0.6 × attack damage. Shield yourself for 180 × power and refund 20 mana.",
+        "ops": [
+          {
+            "target": "strongEnemies",
+            "count": 4,
+            "damage": [
+              260,
+              0.6
+            ]
+          },
+          {
+            "target": "self",
+            "shield": [
+              180,
+              0
+            ]
+          }
+        ],
+        "refund": 20,
+        "mana": 108
+      }
+    },
+    "coalback": {
+      "primary": {
+        "id": "primary",
+        "name": "Furnace Guard",
+        "text": "Raises a shield, then scorches enemies within one tile.",
+        "mana": 85,
+        "pattern": "bastion"
+      },
+      "alternate": {
+        "pattern": "bastion",
+        "text": "Shield the two most injured allies for 155 × power + 6% of their maximum HP. Give both 10 armour for 4 seconds.",
+        "ops": [
+          {
+            "target": "hurtAllies",
+            "count": 2,
+            "shield": [
+              155,
+              0
+            ],
+            "shieldPct": 0.06,
+            "buff": {
+              "armor": 10
+            },
+            "duration": 4000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "bulwark",
+        "name": "Coalheart Aegis",
+        "mana": 85
+      },
+      "ultimate": {
+        "name": "Worldfire",
+        "pattern": "ultimate-inferno",
+        "text": "Blast the densest enemy cluster within 2 tiles for 300 × power + 0.8 × attack damage. Burn victims for 30 × power damage/second for 4 seconds.",
+        "ops": [
+          {
+            "target": "denseCluster",
+            "radius": 2,
+            "damage": [
+              300,
+              0.8
+            ],
+            "burn": [
+              30,
+              4000
+            ]
+          }
+        ],
+        "mana": 85
+      }
+    },
+    "mistotter": {
+      "primary": {
+        "id": "primary",
+        "name": "Undertow",
+        "text": "Dashes to the weakest enemy and steals a little of the damage as health.",
+        "mana": 70,
+        "pattern": "drain"
+      },
+      "alternate": {
+        "pattern": "double-slash",
+        "text": "Blink beside the weakest enemy and strike twice for 75 × power + 0.55 × attack per hit. Heal yourself for 20% of damage dealt.",
+        "ops": [
+          {
+            "target": "weakEnemies",
+            "count": 1,
+            "blink": true,
+            "hits": 2,
+            "damage": [
+              75,
+              0.55
+            ],
+            "leech": 0.2
+          }
+        ],
+        "id": "alternate",
+        "recipe": "twinFang",
+        "name": "Mistfang Waltz",
+        "mana": 70
+      },
+      "ultimate": {
+        "name": "Sovereign Tide",
+        "pattern": "ultimate-deluge",
+        "text": "Strike all enemies for 190 × power + 0.45 × attack damage and slow them for 3 seconds. Heal all allies for 90 × power + 8% maximum HP.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              190,
+              0.45
+            ],
+            "slow": 3000
+          },
+          {
+            "target": "allAllies",
+            "heal": [
+              90,
+              0
+            ],
+            "healPct": 0.08
+          }
+        ],
+        "mana": 70
+      }
+    },
+    "brambletoad": {
+      "primary": {
+        "id": "primary",
+        "name": "Bramble Shelter",
+        "text": "Shields itself and heals the most injured nearby ally.",
+        "mana": 72,
+        "pattern": "sanctuary"
+      },
+      "alternate": {
+        "pattern": "bastion",
+        "text": "Shield the two most injured allies for 155 × power + 6% of their maximum HP. Give both 10 armour for 4 seconds.",
+        "ops": [
+          {
+            "target": "hurtAllies",
+            "count": 2,
+            "shield": [
+              155,
+              0
+            ],
+            "shieldPct": 0.06,
+            "buff": {
+              "armor": 10
+            },
+            "duration": 4000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "bulwark",
+        "name": "Living Bastion",
+        "mana": 72
+      },
+      "ultimate": {
+        "name": "Worldtree Awakening",
+        "pattern": "ultimate-worldtree",
+        "text": "Entangle all enemies for 170 × power + 0.4 × attack damage and a 1.2-second stun. Heal all allies for 100 × power and grant 16 × power regeneration/second for 5 seconds.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              170,
+              0.4
+            ],
+            "stun": 1200
+          },
+          {
+            "target": "allAllies",
+            "heal": [
+              100,
+              0
+            ],
+            "regen": 16,
+            "duration": 5000
+          }
+        ],
+        "mana": 72
+      }
+    },
+    "teslalynx": {
+      "primary": {
+        "id": "primary",
+        "name": "Capacitor Burst",
+        "text": "Discharges through the closest three enemies, briefly slowing them.",
+        "mana": 82,
+        "pattern": "nova"
+      },
+      "alternate": {
+        "pattern": "chain",
+        "text": "Chain through up to four enemies for 125 × power + 0.35 × attack damage, losing 15% damage per jump. Slow them for 1.5 seconds.",
+        "ops": [
+          {
+            "target": "chain",
+            "count": 4,
+            "damage": [
+              125,
+              0.35
+            ],
+            "falloff": 0.15,
+            "slow": 1500
+          }
+        ],
+        "id": "alternate",
+        "recipe": "chain",
+        "name": "Tesla Chain",
+        "mana": 82
+      },
+      "ultimate": {
+        "name": "Heavenstorm",
+        "pattern": "ultimate-tempest",
+        "text": "Chain through up to eight enemies for 280 × power + 0.65 × attack damage, losing 7% damage per jump. Stun each for 0.9 seconds.",
+        "ops": [
+          {
+            "target": "chain",
+            "count": 8,
+            "damage": [
+              280,
+              0.65
+            ],
+            "falloff": 0.07,
+            "stun": 900
+          }
+        ],
+        "mana": 82
+      }
+    },
+    "icecarapace": {
+      "primary": {
+        "id": "primary",
+        "name": "Cold Snap",
+        "text": "Shatters ice around its target, dealing damage and slowing enemies.",
+        "mana": 80,
+        "pattern": "cage"
+      },
+      "alternate": {
+        "pattern": "crescent",
+        "text": "Strike the target and enemies within 1 tile for 100 × power + 0.7 × attack damage. Gain 18% attack for 3 seconds.",
+        "ops": [
+          {
+            "target": "cluster",
+            "radius": 1,
+            "damage": [
+              100,
+              0.7
+            ]
+          },
+          {
+            "target": "self",
+            "buff": {
+              "attackPct": 0.18
+            },
+            "duration": 3000
+          }
+        ],
+        "id": "alternate",
+        "recipe": "cleave",
+        "name": "Crystal Crescent",
+        "mana": 80
+      },
+      "ultimate": {
+        "name": "Absolute Winter",
+        "pattern": "ultimate-glacier",
+        "text": "Strike all enemies for 170 × power + 0.45 × attack damage, stun for 1.5 seconds and slow for 3 seconds. Shield all allies for 100 × power.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              170,
+              0.45
+            ],
+            "stun": 1500,
+            "slow": 3000
+          },
+          {
+            "target": "allAllies",
+            "shield": [
+              100,
+              0
+            ]
+          }
+        ],
+        "mana": 80
+      }
+    },
+    "veilhound": {
+      "primary": {
+        "id": "primary",
+        "name": "Veil Bolt",
+        "text": "Strikes the lowest-health enemy harder when it is already wounded.",
+        "mana": 74,
+        "pattern": "hex"
+      },
+      "alternate": {
+        "pattern": "crossfire",
+        "text": "Strike the weakest and strongest enemy for 145 × power + 0.45 × attack damage each. If there is one enemy, strike it once.",
+        "ops": [
+          {
+            "target": "enemyExtremes",
+            "damage": [
+              145,
+              0.45
+            ]
+          }
+        ],
+        "id": "alternate",
+        "recipe": "crossfire",
+        "name": "Veil Crossfire",
+        "mana": 74
+      },
+      "ultimate": {
+        "name": "Total Eclipse",
+        "pattern": "ultimate-eclipse",
+        "text": "Drain all enemies for 200 × power + 0.6 × attack damage, increased by 40% against targets below 40% HP. Heal yourself for 20% of total damage dealt.",
+        "ops": [
+          {
+            "target": "allEnemies",
+            "damage": [
+              200,
+              0.6
+            ],
+            "execute": 1.4,
+            "leech": 0.2
+          }
+        ],
+        "mana": 74
+      }
+    },
+    "lumenkit": {
+      "primary": {
+        "id": "primary",
+        "name": "Dawn Pounce",
+        "text": "A radiant strike damages its target and gives the caster a small shield.",
+        "mana": 64,
+        "pattern": "comet"
+      },
+      "alternate": {
+        "pattern": "sunburst",
+        "text": "Strike the two nearest enemies for 120 × power + 0.5 × attack damage. Shield the most injured ally for 100 × power.",
+        "ops": [
+          {
+            "target": "nearestEnemies",
+            "count": 2,
+            "damage": [
+              120,
+              0.5
+            ]
+          },
+          {
+            "target": "hurtAllies",
+            "count": 1,
+            "shield": [
+              100,
+              0
+            ]
+          }
+        ],
+        "id": "alternate",
+        "recipe": "radiantStrike",
+        "name": "Sunburst Pounce",
+        "mana": 64
+      },
+      "ultimate": {
+        "name": "Dawn of Aether",
+        "pattern": "ultimate-dawn",
+        "text": "Cleanse burn, slow and stun from all living allies, heal each for 150 × power + 8% maximum HP and shield for 100 × power. Hit all enemies for 130 × power + 0.3 × attack damage.",
+        "ops": [
+          {
+            "target": "allAllies",
+            "cleanse": true,
+            "heal": [
+              150,
+              0
+            ],
+            "healPct": 0.08,
+            "shield": [
+              100,
+              0
+            ]
+          },
+          {
+            "target": "allEnemies",
+            "damage": [
+              130,
+              0.3
+            ]
+          }
+        ],
+        "mana": 64
+      }
+    },
+    "glyphmantis": {
+      "primary": {
+        "id": "primary",
+        "name": "Rift Cut",
+        "text": "Blinks beside the weakest enemy, cuts with arcane energy and gains mana.",
+        "mana": 86,
+        "pattern": "double-slash"
+      },
+      "alternate": {
+        "pattern": "comet",
+        "text": "Blink beside the weakest enemy, hit it for 140 × power + 0.8 × attack damage, then shield yourself for 110 × power.",
+        "ops": [
+          {
+            "target": "weakEnemies",
+            "count": 1,
+            "blink": true,
+            "damage": [
+              140,
+              0.8
+            ]
+          },
+          {
+            "target": "self",
+            "shield": [
+              110,
+              0
+            ]
+          }
+        ],
+        "id": "alternate",
+        "recipe": "rush",
+        "name": "Glyph Comet",
+        "mana": 86
+      },
+      "ultimate": {
+        "name": "Celestial Collapse",
+        "pattern": "ultimate-cosmos",
+        "text": "Drop a star on each of the four strongest enemies for 260 × power + 0.6 × attack damage. Shield yourself for 180 × power and refund 20 mana.",
+        "ops": [
+          {
+            "target": "strongEnemies",
+            "count": 4,
+            "damage": [
+              260,
+              0.6
+            ]
+          },
+          {
+            "target": "self",
+            "shield": [
+              180,
+              0
+            ]
+          }
+        ],
+        "refund": 20,
+        "mana": 86
+      }
+    }
+  },
+  "ultimates": {
+    "Fire": {
+      "name": "Worldfire",
+      "pattern": "ultimate-inferno",
+      "text": "Blast the densest enemy cluster within 2 tiles for 300 × power + 0.8 × attack damage. Burn victims for 30 × power damage/second for 4 seconds.",
+      "ops": [
+        {
+          "target": "denseCluster",
+          "radius": 2,
+          "damage": [
+            300,
+            0.8
+          ],
+          "burn": [
+            30,
+            4000
+          ]
+        }
+      ]
+    },
+    "Water": {
+      "name": "Sovereign Tide",
+      "pattern": "ultimate-deluge",
+      "text": "Strike all enemies for 190 × power + 0.45 × attack damage and slow them for 3 seconds. Heal all allies for 90 × power + 8% maximum HP.",
+      "ops": [
+        {
+          "target": "allEnemies",
+          "damage": [
+            190,
+            0.45
+          ],
+          "slow": 3000
+        },
+        {
+          "target": "allAllies",
+          "heal": [
+            90,
+            0
+          ],
+          "healPct": 0.08
+        }
+      ]
+    },
+    "Nature": {
+      "name": "Worldtree Awakening",
+      "pattern": "ultimate-worldtree",
+      "text": "Entangle all enemies for 170 × power + 0.4 × attack damage and a 1.2-second stun. Heal all allies for 100 × power and grant 16 × power regeneration/second for 5 seconds.",
+      "ops": [
+        {
+          "target": "allEnemies",
+          "damage": [
+            170,
+            0.4
+          ],
+          "stun": 1200
+        },
+        {
+          "target": "allAllies",
+          "heal": [
+            100,
+            0
+          ],
+          "regen": 16,
+          "duration": 5000
+        }
+      ]
+    },
+    "Electric": {
+      "name": "Heavenstorm",
+      "pattern": "ultimate-tempest",
+      "text": "Chain through up to eight enemies for 280 × power + 0.65 × attack damage, losing 7% damage per jump. Stun each for 0.9 seconds.",
+      "ops": [
+        {
+          "target": "chain",
+          "count": 8,
+          "damage": [
+            280,
+            0.65
+          ],
+          "falloff": 0.07,
+          "stun": 900
+        }
+      ]
+    },
+    "Ice": {
+      "name": "Absolute Winter",
+      "pattern": "ultimate-glacier",
+      "text": "Strike all enemies for 170 × power + 0.45 × attack damage, stun for 1.5 seconds and slow for 3 seconds. Shield all allies for 100 × power.",
+      "ops": [
+        {
+          "target": "allEnemies",
+          "damage": [
+            170,
+            0.45
+          ],
+          "stun": 1500,
+          "slow": 3000
+        },
+        {
+          "target": "allAllies",
+          "shield": [
+            100,
+            0
+          ]
+        }
+      ]
+    },
+    "Shadow": {
+      "name": "Total Eclipse",
+      "pattern": "ultimate-eclipse",
+      "text": "Drain all enemies for 200 × power + 0.6 × attack damage, increased by 40% against targets below 40% HP. Heal yourself for 20% of total damage dealt.",
+      "ops": [
+        {
+          "target": "allEnemies",
+          "damage": [
+            200,
+            0.6
+          ],
+          "execute": 1.4,
+          "leech": 0.2
+        }
+      ]
+    },
+    "Light": {
+      "name": "Dawn of Aether",
+      "pattern": "ultimate-dawn",
+      "text": "Cleanse burn, slow and stun from all living allies, heal each for 150 × power + 8% maximum HP and shield for 100 × power. Hit all enemies for 130 × power + 0.3 × attack damage.",
+      "ops": [
+        {
+          "target": "allAllies",
+          "cleanse": true,
+          "heal": [
+            150,
+            0
+          ],
+          "healPct": 0.08,
+          "shield": [
+            100,
+            0
+          ]
+        },
+        {
+          "target": "allEnemies",
+          "damage": [
+            130,
+            0.3
+          ]
+        }
+      ]
+    },
+    "Arcane": {
+      "name": "Celestial Collapse",
+      "pattern": "ultimate-cosmos",
+      "text": "Drop a star on each of the four strongest enemies for 260 × power + 0.6 × attack damage. Shield yourself for 180 × power and refund 20 mana.",
+      "ops": [
+        {
+          "target": "strongEnemies",
+          "count": 4,
+          "damage": [
+            260,
+            0.6
+          ]
+        },
+        {
+          "target": "self",
+          "shield": [
+            180,
+            0
+          ]
+        }
+      ],
+      "refund": 20
+    }
+  }
+}

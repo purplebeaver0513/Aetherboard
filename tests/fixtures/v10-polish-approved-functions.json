@@ -1,0 +1,42 @@
+{
+  "titleScreenOpen": {
+    "before": "0d7043bc4c494c1ed83528053d03bcab147e859a402452833f6352f8c203745e",
+    "after": "4bb5daa25e4ac296655366a93f145253469bfe0d2519a47eaa6d87dbfa93408d",
+    "reason": "Recognize the new opening splash before gameplay hotkeys or save controls."
+  },
+  "showCommanderChoice": {
+    "before": "dabb7eee9d0e0cae0d7d439ba7996c1e3ccbdd44104de2d2a5dd91afaee9c17a",
+    "after": "4dbc94c309632fc30ecd9136bca9403c5266ea45e325a8dadfdec2d38bdbea30",
+    "reason": "Replace squashed text glyphs with explicit square art icons."
+  },
+  "createPlanningUnitElement": {
+    "before": "dc658f5b61e48864f21e8472352db5c2ab515095e30e1d09131aa8ad65bf9e4e",
+    "after": "40c09bbbe39bdb0dd81ac4e7dbdfc0f2e5acb8241f688a3a4d66b574c2a23ff6",
+    "reason": "Display element badge and element/role tooltip."
+  },
+  "renderFloatingTexts": {
+    "before": "d97a8cbaadd033f39211b1053317444504d1f251788b76a58217de20e5c31269",
+    "after": "4ce19338931631a8713a73ea9de0e686ab0af479028b2367f6c4ba178cf7fc28",
+    "reason": "Draw bitmap text with popup age preserved on redraw."
+  },
+  "renderBench": {
+    "before": "8634467290dd1672f68119b74261c74f9b7d2acb3fc9e73e91a90df5a628f905",
+    "after": "27652577aa1d2f10a2a6f0a73a3a88a7727f9802b030990c203a052374fe7e02",
+    "reason": "Expose element labels next to bench sprites."
+  },
+  "renderEnemyList": {
+    "before": "bc73713a1cf4dd98e53d9e2bac68f4587deae7d900e34dbd51ea56f6dcd5be33",
+    "after": "c12247f41445a2f135d26bbf914915e4ff881cd66e91287ac9c3afe8af9b62e5",
+    "reason": "Expose element labels in scouting."
+  },
+  "init": {
+    "before": "cc9801923fe3937fcca02d97e4eec80372c6b22a4f0ca7a391edbb6d228a5f47",
+    "after": "2e46eabf4d969886cbd394f792b73e7491e3daa8bba4291312020fcfbbc2cf9b",
+    "reason": "Show opening splash on ordinary startup while preserving online resume/invite paths."
+  },
+  "createFreshState": {
+    "before": "08d8e723af4f0cb0851a41d35200f13ad3e7b106c4156a3a2a1b19ba3f36cd1b",
+    "after": "368da21c619d7373ac6746825fae1d022e733e26d7fb79bc96e8841dfa9b314b",
+    "reason": "Carry the title audio settings into new solo/local/online runs; all game defaults and schema stay unchanged."
+  }
+}

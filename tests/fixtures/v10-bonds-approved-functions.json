@@ -1,0 +1,42 @@
+{
+  "renderTraits": {
+    "before": "241769f0f419bf2f621072f45cff4d24bf20af67301f4b452067cc5d26c0d579",
+    "after": "45814adddcb51299282e822422a3b17b195af7e975459a848222b178bd3e4ef1",
+    "reason": "User requested custom synergies for every element, including timed Shadow returns; scoped combat hook or synergy description."
+  },
+  "typeBondDetailHtml": {
+    "before": "c41dd4262f870048a02f9d4c24eec1e331bf2fa022c0dc7a649e9dd9cce1b215",
+    "after": "ca0c9e1335b5f90c5000c916789b3f3e783cc495ef995d43db470362f5b62a00",
+    "reason": "User requested custom synergies for every element, including timed Shadow returns; scoped combat hook or synergy description."
+  },
+  "applyBattleStartEffects": {
+    "before": "593ed9e8e20dcec7382e9dcf8f87515a604eeb5920438b7f680352f126a97791",
+    "after": "e9737764c9d6eba38940cbd8b2182e91eac5e769194c9665dd8586898280801f",
+    "reason": "User requested custom synergies for every element, including timed Shadow returns; scoped combat hook or synergy description."
+  },
+  "updateBattle": {
+    "before": "5ba416bd2448ac80a2528460d09260b26bff8ffd5e7ff615a1555a8d9875367d",
+    "after": "6e454425310433a736d9cb70406b91bd906ea540a6c1b02c58679d0cb247359f",
+    "reason": "User requested custom synergies for every element, including timed Shadow returns; scoped combat hook or synergy description."
+  },
+  "performBasicAttack": {
+    "before": "75f426a5729cbfe3143c7edbba0a6824fa19bb053a24006b3ded701bbaf5b8fe",
+    "after": "473ba5f46cbef1a7b9150b022f4ac00c5e3e26a62747195be63885262a2217e1",
+    "reason": "User requested custom synergies for every element, including timed Shadow returns; scoped combat hook or synergy description."
+  },
+  "applyDamageAmount": {
+    "before": "c2faaf855f748d3667e7c8b2764761e6c6cf40e1a4cb02aa50e06c187f98c010",
+    "after": "21e0a83264bea6528f491330db311f5db2444c80b1b7a19e60f0281a5e5bae76",
+    "reason": "User requested custom synergies for every element, including timed Shadow returns; scoped combat hook or synergy description."
+  },
+  "killUnit": {
+    "before": "9514b588003c4567f5109f8f71c01e3cc1eda6ade74d158ed7705834396f5777",
+    "after": "5f96ec345c26b7725fd4ea18aa24b9a1d2ae2cfcd849ed90eeaf8cf67dc10883",
+    "reason": "User requested custom synergies for every element, including timed Shadow returns; scoped combat hook or synergy description."
+  },
+  "finishBattle": {
+    "before": "9162b579673438b51d59e00989870e066f64ecc68666858403197afa323dc243",
+    "after": "6f3c21093ae4a2b68c045c36b3b3a12657292a2dcf2dc87a7a97f52aa35b18c7",
+    "reason": "User requested custom synergies for every element, including timed Shadow returns; scoped combat hook or synergy description."
+  }
+}

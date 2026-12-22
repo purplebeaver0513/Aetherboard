@@ -1,0 +1,234 @@
+{
+  "saveKey": "aetherboard-auto-chess-v9-arena",
+  "profileKey": "aetherboard-arena-profile-v1",
+  "state": {
+    "version": 9,
+    "hp": 23,
+    "gold": 27,
+    "level": 6,
+    "xp": 9,
+    "round": 8,
+    "mode": "hardcore",
+    "commanderName": "Fixture Hero",
+    "phase": "planning",
+    "runSeed": 93715,
+    "commander": {
+      "aoeChoice": "void",
+      "freezeLeft": 0,
+      "aoeLeft": 0
+    },
+    "arenaIntroSeen": "93715:2",
+    "mapState": null,
+    "board": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      "hero-front",
+      "hero-heal",
+      null,
+      "hero-buff",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "bench": [
+      "reserve-one",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "units": {
+      "hero-front": {
+        "id": "hero-front",
+        "defKey": "magmole",
+        "star": 2,
+        "awakening": "guard",
+        "items": [
+          "ironPlate"
+        ]
+      },
+      "hero-heal": {
+        "id": "hero-heal",
+        "defKey": "tideNurse",
+        "star": 2,
+        "awakening": "guard",
+        "items": [
+          "ironPlate"
+        ]
+      },
+      "hero-buff": {
+        "id": "hero-buff",
+        "defKey": "warflare",
+        "star": 2,
+        "awakening": "guard",
+        "items": [
+          "ironPlate"
+        ]
+      },
+      "reserve-one": {
+        "id": "reserve-one",
+        "defKey": "ripplefin",
+        "star": 1,
+        "awakening": null,
+        "items": []
+      }
+    },
+    "shop": [
+      "cinderCub",
+      null,
+      "ripplefin",
+      "sparkit",
+      null
+    ],
+    "shopLocked": true,
+    "inventory": [
+      "ironPlate",
+      "phoenixAsh"
+    ],
+    "blessings": [
+      "warChest",
+      "battleTraining"
+    ],
+    "pendingItemRewards": 0,
+    "pendingBlessingRewards": 0,
+    "pendingBlackMarketRewards": 0,
+    "selected": null,
+    "inspectedEnemy": null,
+    "streak": 0,
+    "speed": 2,
+    "sound": false,
+    "music": false,
+    "battleLog": [
+      {
+        "text": "Hardcore rule: a spirit knocked out in battle is permanently lost unless protected by a Grave Idol.",
+        "type": "bad"
+      },
+      {
+        "text": "Two random spirit bans apply automatically. Choose an area attack, then draft.",
+        "type": "gold"
+      }
+    ],
+    "enemyPreview": [],
+    "tutorialSeen": false,
+    "draftComplete": true,
+    "draftPicksRemaining": 0,
+    "draftHistory": [
+      "cinderCub",
+      "ripplefin",
+      "thornling"
+    ],
+    "hardcore": {
+      "setupComplete": true,
+      "randomBans": true,
+      "banSeed": 93715,
+      "bannedUnits": [
+        "icecarapace",
+        "coralSage"
+      ],
+      "graveyard": [
+        {
+          "id": "fallen-one",
+          "defKey": "thornling",
+          "star": 1,
+          "round": 5
+        }
+      ],
+      "blackMarketVisits": 0,
+      "blackMarketPasses": 1,
+      "totalDeaths": 1,
+      "lastAppliedHardcoreRound": 0
+    },
+    "duel": null,
+    "online": null
+  },
+  "profile": {
+    "name": "Fixture Hero",
+    "name2": "Fixture Rival",
+    "bestExpedition": 12,
+    "bestHardcore": 7,
+    "bestEndless": 30
+  },
+  "arena": {
+    "segment": 2,
+    "segmentKey": "93715:2",
+    "startRound": 7,
+    "endRound": 9,
+    "mapKey": "frozenPass",
+    "weatherKey": "blizzard",
+    "blocked": [
+      8,
+      18,
+      26,
+      32
+    ],
+    "lava": [
+      33,
+      9
+    ],
+    "brush": [],
+    "ice": [
+      35,
+      11,
+      25,
+      17,
+      42,
+      2
+    ],
+    "current": [],
+    "nodes": {
+      "0": "mana",
+      "15": "ward",
+      "22": "speed",
+      "30": "speed",
+      "39": "ward",
+      "40": "mana"
+    },
+    "round": 8
+  }
+}

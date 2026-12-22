@@ -1,0 +1,62 @@
+{
+  "makeUnit": {
+    "before": "f5b8293c053c4fa741a5b4b04960cc1325d8e718c3e60a8d4a6b36b3b222565b",
+    "after": "12f69699dce57247abfa0b445e86fd06db92ace5b7e4871b51050a21c825f235",
+    "reason": "Accept alternate skills and new Awakening IDs on newly owned units."
+  },
+  "normalizeUnitCollection": {
+    "before": "4b8005a5513a0fb2d7b877bd8a4d76cd18f7c3b03cfcc3e61a36997253989615",
+    "after": "0535b9cf8562beb755da55bde95f82b969ec6aafcf7001f4bb343a5dd4a7cfb4",
+    "reason": "Normalize supported loadouts and remove battle-only ultimate usage from saves."
+  },
+  "generateEnemy": {
+    "before": "22dcd6d1cc012b681ccc7ae9b084ec36446be325918c3662b54d6195d1e5a747",
+    "after": "99d59a60cdd43ac2a2712ec6ebe88076925317a003c6f2ef856501271cbca407",
+    "reason": "Allow four awakenings and deterministic alternative skills on AI formations."
+  },
+  "createPlanningUnitElement": {
+    "before": "40c09bbbe39bdb0dd81ac4e7dbdfc0f2e5acb8241f688a3a4d66b574c2a23ff6",
+    "after": "33b1b953e935e0164c1811059dd73ec5381a6b992461ce89b46c7bd01e0d5901",
+    "reason": "Show four distinct Awakening marks."
+  },
+  "renderSelected": {
+    "before": "f6f9d99f40884369f9a95ace4606ebd7c655dbc80ee780a37f0dcfef72fdd97c",
+    "after": "70976facd88eba6129c1ae1c88667cd1162981bf4ae78a93e78cf98925dda94a",
+    "reason": "Connect both skill-selection cards to the owned spirit."
+  },
+  "unitDetailHtml": {
+    "before": "96584eeab32c7d943cae02680e25821797918b751d9c75858128797e8ac1b86d",
+    "after": "2b1c55a639a34a24fa8cd693631494e3e18bb8ec6d97890847da62e0d1dc57d5",
+    "reason": "Show both skills and the selected Awakening/ultimate."
+  },
+  "inspectCombatUnit": {
+    "before": "6840bf1ae0b1bf2ec5ffbfcca25a6e87164ad84a8e2d38e7d0d251039ca8fd08",
+    "after": "0d2c1ace5320db5b65bf0c67957c7e38b9ad1eeac84a84d7d69a0baae1752176",
+    "reason": "Preserve equipped skill and live ultimate status in inspection."
+  },
+  "applyHardcoreCasualtiesToSnapshot": {
+    "before": "c2b13e347d8c4d991695dc96d0ce1ff969f568a6d675aa6bd4cda55e07c32383",
+    "after": "63ac18f4ec9fc20d08c46a10d4ca006be454adde2f8cd0cb2160bd123623f11a",
+    "reason": "Retain the optional skill field in graveyard history."
+  },
+  "showAwakening": {
+    "before": "cb6b360c22016e350bc72d0c25751d0ae25b03256af5359733d39dcf1d89e0ba",
+    "after": "70b4bc5e9d3531d1849eab6e67f4ea461752ee15bb5df4e275c7f9e4564dc79c",
+    "reason": "Display all four permanent choices and route guarded selection."
+  },
+  "buildCombatUnit": {
+    "before": "c88c3ceb476a0a514f1e8082bc5647f35d68c363cddefe6e21b1568a81e90dfe",
+    "after": "6404cb89be43fdd7da6b157ded5166de41483d904d7ac755b30fa149590764dc",
+    "reason": "Carry the selected skill and reset ultimate usage for the new battle."
+  },
+  "beginCombatFromEntries": {
+    "before": "2fd4d0ce1f4c782bcf3da9cf7542fdac15eb5e2ee97f4c5054b58e9db6a2f50a",
+    "after": "7c7e24aba3951ae71636ec7b27d1c9da8f47c4986bd58654e00fdecf0c00202d",
+    "reason": "Initialize bounded visual effect state for each battle."
+  },
+  "updateBattle": {
+    "before": "66a1d191c367da1cff3d42060f30a94e3f4a8f3b0fba5fc503c0b051f426b1ca",
+    "after": "83873b1b614f25c6d351b02db67c9f198c9b7df2a83b5c897c077e5a3742963b",
+    "reason": "Dispatch the equipped mana skill or first-cast ultimate."
+  }
+}

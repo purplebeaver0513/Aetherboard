@@ -1,0 +1,22 @@
+{
+  "applyBattleStartEffects": {
+    "after": "593ed9e8e20dcec7382e9dcf8f87515a604eeb5920438b7f680352f126a97791",
+    "reason": "User requested a once-per-battle opening wave scaling with deployed Water spirits.",
+    "before": "6f04c2834e94127c76a04307886e5143b0bc01c3a3ded370d1010f4f6813ad71"
+  },
+  "updateBattle": {
+    "after": "5ba416bd2448ac80a2528460d09260b26bff8ffd5e7ff615a1555a8d9875367d",
+    "reason": "User requested a once-per-battle opening wave scaling with deployed Water spirits.",
+    "before": "83873b1b614f25c6d351b02db67c9f198c9b7df2a83b5c897c077e5a3742963b"
+  },
+  "performBasicAttack": {
+    "after": "75f426a5729cbfe3143c7edbba0a6824fa19bb053a24006b3ded701bbaf5b8fe",
+    "reason": "User requested distinct elemental attack animation; visual event only.",
+    "before": "80e4755db981c67a36c922b60e6e98de751d637510669d3fe96b1fb9f007bef5"
+  },
+  "typeBondDetailHtml": {
+    "after": "c41dd4262f870048a02f9d4c24eec1e331bf2fa022c0dc7a649e9dd9cce1b215",
+    "reason": "User requested Water opening synergy: show its thresholds, timing and damage in the Water bond detail.",
+    "before": "3d136c93075cb425b9b65fb2c3b8254b082a5987a587706d047c4ca4d07f6c16"
+  }
+}

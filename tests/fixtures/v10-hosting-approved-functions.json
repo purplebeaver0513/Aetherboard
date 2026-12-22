@@ -1,0 +1,12 @@
+{
+  "onlineServerUrl": {
+    "before": "e54b05ed8243cc597b16fe06a7ef7c79912ff146c2a2d71020dd65284ed57724",
+    "after": "3971f219777abac7621e9bed78f3c73a1b3bfb8bdf09769e875cdb508d0e54ea",
+    "reason": "User requested GitHub hosting: resolve configured WebSocket backend, avoid static-host socket attempts and report hosting errors; transport/protocol/reconnect mechanics preserved."
+  },
+  "connectOnline": {
+    "before": "5b91a91b1a0eebcb6f28e3fc4778436bebae93437c0e291fc53c24b02bf99a2c",
+    "after": "97989dc09df23cf2f2a5e4224e3dbcfe182475cee2ed4cdc37b091868d7ca6d5",
+    "reason": "User requested GitHub hosting: resolve configured WebSocket backend, avoid static-host socket attempts and report hosting errors; transport/protocol/reconnect mechanics preserved."
+  }
+}
