@@ -1,0 +1,31 @@
+{
+  "name": "aetherboard-auto-chess-v9-arena",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Aetherboard Arena: 56 spirits, eight elements, randomized three-round arenas, automatic Hardcore bans, limited-use area spells, public matchmaking and private multiplayer.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "npm run test:rules && npm run test:server && npm run test:commands && npm run test:client && npm run test:http && npm run test:art && npm run test:animation && npm run test:polish && npm run test:skills && npm run test:skills-online && npm run test:balance && npm run test:elemental && npm run test:bonds && npm run test:hosting",
+    "test:server": "node tests/server-smoke-test.mjs",
+    "test:rules": "node tests/rules-test.mjs",
+    "test:commands": "node tests/commander-server-test.mjs",
+    "test:client": "node --test tests/client-compat-test.mjs",
+    "test:http": "node --test tests/http-contract-test.mjs",
+    "test:art": "node --test tests/pixel-art-test.mjs",
+    "test:animation": "node --test tests/animation-art-test.mjs",
+    "test:polish": "node --test tests/visual-polish-test.mjs",
+    "test:skills": "node --test tests/skills-awakening-test.mjs",
+    "test:skills-online": "node tests/skills-online-test.mjs",
+    "test:balance": "node --test tests/balance-test.mjs",
+    "test:elemental": "node --test tests/elemental-test.mjs",
+    "test:bonds": "node --test tests/type-bonds-test.mjs",
+    "build:pages": "node tools/build-pages.mjs",
+    "test:hosting": "node --test tests/hosting-test.mjs",
+    "check:host": "node tools/check-host.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
