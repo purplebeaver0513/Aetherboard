@@ -1,0 +1,28 @@
+✔ Opening tide counts deployed Water, scales from 3 through 8 and launches only once (153.358994ms)
+✔ Real combat applies tide after 900ms, respects armor/shields, and never repeats (18.373827ms)
+✔ Both teams launch; source deaths cannot cancel a committed tide; new battle resets it (15.957416ms)
+✔ Seeded online rebuild/catchup produces the same Water combat state (46.750392ms)
+✔ All eight elements have distinct attack geometry and waves scale/direction correctly (11.97231ms)
+✔ Basic effects use no simulation RNG and preserve skill/ultimate budgets (17.199877ms)
+✔ All 56 spirits have exactly two named mana skills and one elemental ultimate (3.718411ms)
+✔ New normalization accepts only supported choices and rejects one-star new awakenings (26.224532ms)
+✔ An equipped skill persists through V9 save, online snapshot and Local Duel snapshot normalization (24.339644ms)
+✔ Unlocked online planning restores new loadouts from the existing private save when server snapshot is absent (21.987561ms)
+✔ Four awakening choices remain permanent, ownership-checked and reload-safe (88.563092ms)
+✔ Merging keeps the surviving spirit’s skill and does not replace a permanent awakening at three stars (13.035721ms)
+✔ Every original mana skill has exactly the same combat outcome through the new dispatcher (761.216134ms)
+✔ All 56 alternate skills resolve on real combat units, consume mana and emit their correct animation (706.230951ms)
+✔ Renewal heals exactly the two most injured living allies after a successful cast (11.164091ms)
+✔ Failed, stunned or undercharged casts neither heal nor spend an ultimate (125.313863ms)
+✔ All eight elemental ultimates fire once; later casts use the selected skill (114.952501ms)
+✔ Revival cannot recharge an ultimate; building the next battle does recharge it (12.605556ms)
+✔ Two deterministic combat replays agree with mixed skills and all four awakenings (60.450918ms)
+✔ All skill animations render different frames, support reduced motion and never consume gameplay randomness (86.2823ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2229.66048

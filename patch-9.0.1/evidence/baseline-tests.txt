@@ -1,0 +1,20 @@
+
+> aetherboard-auto-chess-v9-arena@9.0.0 test
+> npm run test:rules && npm run test:server && npm run test:commands
+
+
+> aetherboard-auto-chess-v9-arena@9.0.0 test:rules
+> node tests/rules-test.mjs
+
+V9 shared rules passed: 56 spirits; 8 types; 1,000 connected/mirrored three-round arenas; seeded bans; affinities; zero-safe charge limits.
+
+> aetherboard-auto-chess-v9-arena@9.0.0 test:server
+> node tests/server-smoke-test.mjs
+
+Aetherboard V9 matchmaking and private-lobby server smoke test passed.
+
+> aetherboard-auto-chess-v9-arena@9.0.0 test:commands
+> node tests/commander-server-test.mjs
+
+V9 commander server validation passed: 6 rounds, per-round/match caps, independent players, idempotence, locked AOE, reconnect replay.
+[{"round":1,"freezeLeft":4,"aoeLeft":2},{"round":2,"freezeLeft":3,"aoeLeft":1},{"round":3,"freezeLeft":2,"aoeLeft":0},{"round":4,"freezeLeft":1,"aoeLeft":0},{"round":5,"freezeLeft":0,"aoeLeft":0},{"round":6,"freezeLeft":0,"aoeLeft":0}]

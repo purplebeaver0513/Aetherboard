@@ -1,0 +1,27 @@
+{
+  "before": {
+    "code": "G79MUS",
+    "id": "d253a951-f92d-4cb4-b558-82674359b4f1",
+    "modal": "Round 3 reward",
+    "pending": 1
+  },
+  "after": {
+    "connected": true,
+    "code": "G79MUS",
+    "id": "d253a951-f92d-4cb4-b558-82674359b4f1",
+    "modal": "Round 3 reward",
+    "pending": 1,
+    "phase": "planning"
+  },
+  "peerSeats": [
+    {
+      "id": "d253a951-f92d-4cb4-b558-82674359b4f1",
+      "connected": true
+    },
+    {
+      "id": "f223ac65-a4bf-46cc-91f3-b5b078044e55",
+      "connected": true
+    }
+  ],
+  "pageErrors": []
+}

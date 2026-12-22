@@ -1,0 +1,450 @@
+{
+  "cinderCub": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "thornling": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "ripplefin": {
+    "idle": 2,
+    "walk": 4,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "sparkit": {
+    "idle": 3,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "snowpuff": {
+    "idle": 2,
+    "walk": 2,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "gloomimp": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "glimmerbug": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "runelet": {
+    "idle": 2,
+    "walk": 2,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "frosthorn": {
+    "idle": 3,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "duskmoth": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "magmole": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "shellsprout": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "mosskit": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "zapfin": {
+    "idle": 2,
+    "walk": 4,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "prismtail": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "runebear": {
+    "idle": 3,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "ashwing": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "bloombeak": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "tideclaw": {
+    "idle": 3,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "rootfox": {
+    "idle": 3,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "arcwhale": {
+    "idle": 2,
+    "walk": 4,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "coralSage": {
+    "idle": 2,
+    "walk": 3,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "glacielle": {
+    "idle": 2,
+    "walk": 2,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "shadeclaw": {
+    "idle": 3,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "solara": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "voidseer": {
+    "idle": 2,
+    "walk": 3,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "starmage": {
+    "idle": 2,
+    "walk": 3,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "voltDrake": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "emberWyrm": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "blizzardOwl": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "sunlion": {
+    "idle": 3,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "aetherion": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "emberMedic": {
+    "idle": 2,
+    "walk": 3,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "warflare": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "tideNurse": {
+    "idle": 2,
+    "walk": 3,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "currentCaller": {
+    "idle": 2,
+    "walk": 3,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "bloomDoe": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "groveHerald": {
+    "idle": 4,
+    "walk": 3,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "pulseHare": {
+    "idle": 3,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "voltConductor": {
+    "idle": 2,
+    "walk": 3,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "frostFawn": {
+    "idle": 3,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "rimeBell": {
+    "idle": 3,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "duskLeech": {
+    "idle": 2,
+    "walk": 3,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "nightDrummer": {
+    "idle": 2,
+    "walk": 3,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "haloDove": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "dawnStandard": {
+    "idle": 2,
+    "walk": 3,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "runeOracle": {
+    "idle": 2,
+    "walk": 3,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "aetherMaestro": {
+    "idle": 2,
+    "walk": 3,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "coalback": {
+    "idle": 3,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "mistotter": {
+    "idle": 3,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "brambletoad": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "teslalynx": {
+    "idle": 3,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "icecarapace": {
+    "idle": 3,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "veilhound": {
+    "idle": 3,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "lumenkit": {
+    "idle": 3,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  },
+  "glyphmantis": {
+    "idle": 6,
+    "walk": 5,
+    "attack": 6,
+    "cast": 6,
+    "hit": 5,
+    "defeat": 6
+  }
+}

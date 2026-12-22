@@ -1,0 +1,17 @@
+{
+  "baseline_sha256": "34636be407fb68fbaa4bb4fba332ce146d30ba21caafdda198079771bb1a5f71",
+  "unchanged_original_files": 600,
+  "unchanged_public_png": 388,
+  "changed": [
+    "AETHERBOARD_HANDOFF.md",
+    "README.md",
+    "package.json",
+    "public/index.html",
+    "public/skill-effects.js",
+    "public/skills-gallery.html",
+    "public/skills-gallery.js",
+    "public/skills-theme.css",
+    "tests/animation-art-test.mjs",
+    "tests/helpers/client-harness.mjs"
+  ]
+}

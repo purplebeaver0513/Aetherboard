@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: replacement socket reclaims its cached room seat
+not ok 1 - replacement socket reclaims its cached room seat
+  ---
+  duration_ms: 14.188974
+  type: 'test'
+  location: '/mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:150:36'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   {
+    -     code: 'ABCD23',
+    -     playerId: 'test-player',
+    -     token: 'fixture-token',
+    -     type: 'resume-room'
+    -   }
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0:
+      type: 'resume-room'
+      code: 'ABCD23'
+      playerId: 'test-player'
+      token: 'fixture-token'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:155:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: replacement socket does not resume when starting a new queue
+ok 2 - replacement socket does not resume when starting a new queue
+  ---
+  duration_ms: 5.249017
+  type: 'test'
+  ...
+# Subtest: new socket without saved credentials connects without fabricating a resume
+ok 3 - new socket without saved credentials connects without fabricating a resume
+  ---
+  duration_ms: 3.859253
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 2
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 77.750773

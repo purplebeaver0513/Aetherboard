@@ -1,0 +1,20 @@
+✔ All eight bonds snapshot deployed counts at 3 and 5, ignoring bench and later casualties (460.486923ms)
+✔ Fire burns on each third actual hit; zero damage does not advance it (25.232443ms)
+✔ Electric fourth attack chains to distinct other foes with a tier target cap (20.509691ms)
+✔ Nature pulses once per team every five seconds, chooses injured ally and needs a living source (23.486396ms)
+✔ Ice triggers from successful casts only, with six-second cooldown and stronger slow/shield at five (26.513581ms)
+✔ Light wards once after nonlethal injury, cleanses, and never rescues a lethal hit (34.450273ms)
+✔ Arcane counts successful casts, feeds two other allies and clamps mana without recursive casts (31.313161ms)
+✔ Shadow spends item revival first, returns once for 3/5 seconds, and preserves ultimate use (21.514935ms)
+✔ Echo can be killed early, never loops; at two Shadow no return occurs (18.81384ms)
+✔ Battle cleanup finalizes active echoes before hardcore casualties; fresh combat resets transient state (12.670096ms)
+✔ Seeded replays match with each active bond, including death returns and effects (268.470859ms)
+✔ Every bond has unique deterministic animation and reduced-motion suppression (6.274915ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1078.390234

@@ -1,0 +1,158 @@
+{
+  "harness": "Actual client DOM with isolated in-memory localStorage carried into a new document; local HTTP browser navigation is blocked by runner policy. Reconnect uses actual client planning handler.",
+  "tests": [
+    {
+      "case": "draft-first-pick-expedition",
+      "expected": {
+        "owned": 1,
+        "picks": 2
+      },
+      "actual": {
+        "owned": 1,
+        "picks": 2
+      },
+      "pass": true
+    },
+    {
+      "case": "draft-first-pick-endless",
+      "expected": {
+        "owned": 1,
+        "picks": 2
+      },
+      "actual": {
+        "owned": 1,
+        "picks": 2
+      },
+      "pass": true
+    },
+    {
+      "case": "draft-first-pick-hardcore",
+      "expected": {
+        "owned": 1,
+        "picks": 2
+      },
+      "actual": {
+        "owned": 1,
+        "picks": 2
+      },
+      "pass": true
+    },
+    {
+      "case": "draft-first-pick-duel",
+      "expected": {
+        "owned": 1,
+        "picks": 2
+      },
+      "actual": {
+        "owned": 1,
+        "picks": 2
+      },
+      "pass": true
+    },
+    {
+      "case": "sold-out-shop-reload",
+      "expected": {
+        "shop": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "locked": true
+      },
+      "actual": {
+        "shop": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "locked": true
+      },
+      "pass": true
+    },
+    {
+      "case": "online-reconnect-pendingItemRewards",
+      "before": "Round 5 reward",
+      "expected": {
+        "pending": 1,
+        "modalOpen": true,
+        "saved": 1
+      },
+      "actual": {
+        "pending": 1,
+        "modalOpen": true,
+        "saved": 1
+      },
+      "pass": true
+    },
+    {
+      "case": "actual-choice-settles-pendingItemRewards",
+      "actual": {
+        "pending": 0,
+        "saved": 0,
+        "hp": 40,
+        "items": 1,
+        "blessings": 0,
+        "passes": 0
+      },
+      "pass": true
+    },
+    {
+      "case": "online-reconnect-pendingBlessingRewards",
+      "before": "Round 5 Team Blessing",
+      "expected": {
+        "pending": 1,
+        "modalOpen": true,
+        "saved": 1
+      },
+      "actual": {
+        "pending": 1,
+        "modalOpen": true,
+        "saved": 1
+      },
+      "pass": true
+    },
+    {
+      "case": "actual-choice-settles-pendingBlessingRewards",
+      "actual": {
+        "pending": 0,
+        "saved": 0,
+        "hp": 40,
+        "items": 0,
+        "blessings": 1,
+        "passes": 0
+      },
+      "pass": true
+    },
+    {
+      "case": "online-reconnect-pendingBlackMarketRewards",
+      "before": "Round 5 Black Market",
+      "expected": {
+        "pending": 1,
+        "modalOpen": true,
+        "saved": 1
+      },
+      "actual": {
+        "pending": 1,
+        "modalOpen": true,
+        "saved": 1
+      },
+      "pass": true
+    },
+    {
+      "case": "actual-choice-settles-pendingBlackMarketRewards",
+      "actual": {
+        "pending": 0,
+        "saved": 0,
+        "hp": 40,
+        "items": 0,
+        "blessings": 0,
+        "passes": 1
+      },
+      "pass": true
+    }
+  ]
+}

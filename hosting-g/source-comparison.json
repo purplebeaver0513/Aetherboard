@@ -1,0 +1,17 @@
+{
+  "baseline_sha256": "5f7460fa697cbdade2a20bf0e700e256ad2ba630d6625980a56ca20b21bff01d",
+  "unchanged_original_files": 612,
+  "unchanged_public_png": 388,
+  "changed_existing_files": [
+    ".gitignore",
+    "AETHERBOARD_HANDOFF.md",
+    "GITHUB_UPLOAD_CHECKLIST.md",
+    "README.md",
+    "package.json",
+    "public/index.html",
+    "render.yaml",
+    "tests/animation-art-test.mjs",
+    "tests/helpers/client-harness.mjs",
+    "tests/pixel-art-test.mjs"
+  ]
+}

@@ -1,0 +1,5 @@
+local browser tests passed {'randomBans': ['nightDrummer', 'runeOracle'], 'chargesByRound': [[4, 2], [3, 1], [2, 0], [1, 0], [0, 0], [0, 0]], 'newAbilities': 8, 'weaknessDamage': 125, 'storageRestored': True}
+online pages loaded
+online battle started
+A sent Freeze {'side': 'a', 'elapsed': 40, 'pending': 'command_mtrycu4p_20u3zp', 'commands': {'player': {'used': {}, 'gcdUntil': 0}, 'enemy': {'used': {}, 'gcdUntil': 0}}, 'log': [{'text': 'Cinder Cub was selected in the starter draft.', 'type': 'gold'}, {'text': 'Ember Medic was selected in the starter draft.', 'type': 'gold'}, {'text': 'Online round 1: Caster A versus Caster B.', 'type': 'gold'}], 'targeting': None}
+online browser tests passed {'sameArenaAndBans': True, 'freezeRelay': True, 'bothAoeRelay': True, 'a': {'aoeChoice': 'meteor', 'freezeLeft': 4, 'aoeLeft': 2}, 'b': {'aoeChoice': 'tempest', 'freezeLeft': 5, 'aoeLeft': 2}}

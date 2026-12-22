@@ -1,0 +1,35 @@
+local browser tests passed {'randomBans': ['cinderCub', 'rootfox'], 'chargesByRound': [[4, 2], [3, 1], [2, 0], [1, 0], [0, 0], [0, 0]], 'newAbilities': 8, 'weaknessDamage': 125, 'storageRestored': True}
+online pages loaded
+online battle started
+A sent Freeze {'side': 'a', 'elapsed': 0, 'pending': None, 'commands': {'player': {'used': {}, 'gcdUntil': 0}, 'enemy': {'used': {}, 'gcdUntil': 0}}, 'log': [{'text': 'Ripplefin was selected in the starter draft.', 'type': 'gold'}, {'text': 'Mist Otter was selected in the starter draft.', 'type': 'gold'}, {'text': 'Online round 1: Caster A versus Caster B.', 'type': 'gold'}], 'targeting': 'freeze'}
+Traceback (most recent call last):
+  File "/mnt/data/aetherboard_work/legacy-browser-run/tests/browser-validation.py", line 104, in <module>
+    print('A sent Freeze',a.evaluate('({side:combat.online.localSide,elapsed:combat.elapsed,pending:combat.pendingCommand,commands:combat.commands,log:state.battleLog.slice(-3),targeting:commandTargeting})'));a.wait_for_function('localCommandState().used.freeze && !combat.pendingCommand',timeout=20000)
+                                                                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 11595, in wait_for_function
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.wait_for_function(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 1110, in wait_for_function
+    return await self._main_frame.wait_for_function(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 878, in wait_for_function
+    await self._channel.send("waitForFunction", self._timeout, params)
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 20000ms exceeded.

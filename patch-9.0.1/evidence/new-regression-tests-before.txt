@@ -1,0 +1,646 @@
+TAP version 13
+# Subtest: expedition: each unfinished draft pick survives save/reload
+not ok 1 - expedition: each unfinished draft pick survives save/reload
+  ---
+  duration_ms: 17.971789
+  type: 'test'
+  location: '/mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:23:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:30:11)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: endless: each unfinished draft pick survives save/reload
+not ok 2 - endless: each unfinished draft pick survives save/reload
+  ---
+  duration_ms: 8.721882
+  type: 'test'
+  location: '/mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:23:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:30:11)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: hardcore: each unfinished draft pick survives save/reload
+not ok 3 - hardcore: each unfinished draft pick survives save/reload
+  ---
+  duration_ms: 8.93306
+  type: 'test'
+  location: '/mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:23:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:30:11)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: local Duel: both private starter drafts persist independently
+not ok 4 - local Duel: both private starter drafts persist independently
+  ---
+  duration_ms: 10.356082
+  type: 'test'
+  location: '/mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:39:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:48:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: local Hardcore Duel: both private starter drafts persist independently
+not ok 5 - local Hardcore Duel: both private starter drafts persist independently
+  ---
+  duration_ms: 10.589905
+  type: 'test'
+  location: '/mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:39:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:48:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: online draft continues using its existing private snapshot envelope
+ok 6 - online draft continues using its existing private snapshot envelope
+  ---
+  duration_ms: 4.473957
+  type: 'test'
+  ...
+# Subtest: expedition: a sold-out unlocked shop stays sold out on init
+not ok 7 - expedition: a sold-out unlocked shop stays sold out on init
+  ---
+  duration_ms: 9.237829
+  type: 'test'
+  location: '/mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:64:37'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'emberMedic',
+    +   'tideNurse',
+    +   'icecarapace',
+    +   'teslalynx',
+    +   'cinderCub'
+    -   null,
+    -   null,
+    -   null,
+    -   null,
+    -   null
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: ~
+    1: ~
+    2: ~
+    3: ~
+    4: ~
+  actual:
+    0: 'emberMedic'
+    1: 'tideNurse'
+    2: 'icecarapace'
+    3: 'teslalynx'
+    4: 'cinderCub'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:68:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: expedition: a sold-out locked shop stays sold out on init
+not ok 8 - expedition: a sold-out locked shop stays sold out on init
+  ---
+  duration_ms: 8.287698
+  type: 'test'
+  location: '/mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:64:37'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'thornling',
+    +   'gloomimp',
+    +   'ripplefin',
+    +   'glimmerbug',
+    +   'gloomimp'
+    -   null,
+    -   null,
+    -   null,
+    -   null,
+    -   null
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: ~
+    1: ~
+    2: ~
+    3: ~
+    4: ~
+  actual:
+    0: 'thornling'
+    1: 'gloomimp'
+    2: 'ripplefin'
+    3: 'glimmerbug'
+    4: 'gloomimp'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:68:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: hardcore: a sold-out unlocked shop stays sold out on init
+not ok 9 - hardcore: a sold-out unlocked shop stays sold out on init
+  ---
+  duration_ms: 7.638251
+  type: 'test'
+  location: '/mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:64:37'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'sparkit',
+    +   'frostFawn',
+    +   'glimmerbug',
+    +   'runelet',
+    +   'veilhound'
+    -   null,
+    -   null,
+    -   null,
+    -   null,
+    -   null
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: ~
+    1: ~
+    2: ~
+    3: ~
+    4: ~
+  actual:
+    0: 'sparkit'
+    1: 'frostFawn'
+    2: 'glimmerbug'
+    3: 'runelet'
+    4: 'veilhound'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:68:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: hardcore: a sold-out locked shop stays sold out on init
+not ok 10 - hardcore: a sold-out locked shop stays sold out on init
+  ---
+  duration_ms: 9.248195
+  type: 'test'
+  location: '/mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:64:37'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'glimmerbug',
+    +   'frosthorn',
+    +   'cinderCub',
+    +   'gloomimp',
+    +   'pulseHare'
+    -   null,
+    -   null,
+    -   null,
+    -   null,
+    -   null
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: ~
+    1: ~
+    2: ~
+    3: ~
+    4: ~
+  actual:
+    0: 'glimmerbug'
+    1: 'frosthorn'
+    2: 'cinderCub'
+    3: 'gloomimp'
+    4: 'pulseHare'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:68:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: endless: a sold-out unlocked shop stays sold out on init
+not ok 11 - endless: a sold-out unlocked shop stays sold out on init
+  ---
+  duration_ms: 9.596419
+  type: 'test'
+  location: '/mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:64:37'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'thornling',
+    +   'nightDrummer',
+    +   'duskmoth',
+    +   'runelet',
+    +   'lumenkit'
+    -   null,
+    -   null,
+    -   null,
+    -   null,
+    -   null
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: ~
+    1: ~
+    2: ~
+    3: ~
+    4: ~
+  actual:
+    0: 'thornling'
+    1: 'nightDrummer'
+    2: 'duskmoth'
+    3: 'runelet'
+    4: 'lumenkit'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:68:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: endless: a sold-out locked shop stays sold out on init
+not ok 12 - endless: a sold-out locked shop stays sold out on init
+  ---
+  duration_ms: 7.267071
+  type: 'test'
+  location: '/mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:64:37'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+    +   'runelet',
+    +   'runelet',
+    +   'bloomDoe',
+    +   'groveHerald',
+    +   'thornling'
+    -   null,
+    -   null,
+    -   null,
+    -   null,
+    -   null
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: ~
+    1: ~
+    2: ~
+    3: ~
+    4: ~
+  actual:
+    0: 'runelet'
+    1: 'runelet'
+    2: 'bloomDoe'
+    3: 'groveHerald'
+    4: 'thornling'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:68:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: new installation still initializes its opening shop
+ok 13 - new installation still initializes its opening shop
+  ---
+  duration_ms: 3.676105
+  type: 'test'
+  ...
+# Subtest: a partially purchased saved shop is unchanged
+ok 14 - a partially purchased saved shop is unchanged
+  ---
+  duration_ms: 8.029118
+  type: 'test'
+  ...
+# Subtest: item: planning reconnect retains an unclaimed reward
+not ok 15 - item: planning reconnect retains an unclaimed reward
+  ---
+  duration_ms: 6.779688
+  type: 'test'
+  location: '/mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:81:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:85:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: item: settlement consumes exactly one pending reward and persists it
+not ok 16 - item: settlement consumes exactly one pending reward and persists it
+  ---
+  duration_ms: 3.67946
+  type: 'test'
+  location: '/mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:90:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    displaying a reward must not consume it
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:93:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: blessing: planning reconnect retains an unclaimed reward
+not ok 17 - blessing: planning reconnect retains an unclaimed reward
+  ---
+  duration_ms: 4.221116
+  type: 'test'
+  location: '/mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:81:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:85:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: blessing: settlement consumes exactly one pending reward and persists it
+not ok 18 - blessing: settlement consumes exactly one pending reward and persists it
+  ---
+  duration_ms: 3.569315
+  type: 'test'
+  location: '/mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:90:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    displaying a reward must not consume it
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:93:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: market: planning reconnect retains an unclaimed reward
+not ok 19 - market: planning reconnect retains an unclaimed reward
+  ---
+  duration_ms: 4.082266
+  type: 'test'
+  location: '/mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:81:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:85:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: market: settlement consumes exactly one pending reward and persists it
+not ok 20 - market: settlement consumes exactly one pending reward and persists it
+  ---
+  duration_ms: 4.163069
+  type: 'test'
+  location: '/mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:90:2'
+  failureType: 'testCodeFailure'
+  error: |-
+    displaying a reward must not consume it
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:93:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: reward sequence retains Black Market, Blessing, item order across reconnects
+not ok 21 - reward sequence retains Black Market, Blessing, item order across reconnects
+  ---
+  duration_ms: 5.314471
+  type: 'test'
+  location: '/mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:101:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'blessing'
+    - 'market'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'market'
+  actual: 'blessing'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/aetherboard_v9_0_1_compatibility/tests/client-compat-test.mjs:107:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: V9 save fixture round-trips without changing roster, economy, maps or exhausted charges
+ok 22 - V9 save fixture round-trips without changing roster, economy, maps or exhausted charges
+  ---
+  duration_ms: 10.113057
+  type: 'test'
+  ...
+# Subtest: save/profile/session namespace and snapshot fields retain the V9 contract
+ok 23 - save/profile/session namespace and snapshot fields retain the V9 contract
+  ---
+  duration_ms: 5.091045
+  type: 'test'
+  ...
+# Subtest: malformed storage fails safely without erasing it; old V7/V8 saves remain untouched
+ok 24 - malformed storage fails safely without erasing it; old V7/V8 saves remain untouched
+  ---
+  duration_ms: 4.506536
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 6
+# fail 18
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 251.218397

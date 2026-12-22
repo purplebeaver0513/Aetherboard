@@ -1,0 +1,17 @@
+[
+  {
+    "file": "server.js",
+    "pass": true,
+    "output": ""
+  },
+  {
+    "file": "public/rules.js",
+    "pass": true,
+    "output": ""
+  },
+  {
+    "file": "inline client script",
+    "pass": true,
+    "output": ""
+  }
+]

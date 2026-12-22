@@ -1,0 +1,20 @@
+✔ Every roster ID has a 6-state, 6-frame RGBA animation sheet (6.422491ms)
+✔ All inventory, elements, roles, commands and maps retain matching art (13.712646ms)
+✔ Clock-driven actions do not restart at frame zero each board paint (2.286806ms)
+✔ Movement interpolation is visual; snapshots and battle data stay unchanged (1.473855ms)
+✔ Defeat frames expire without keeping a dead unit interactive (4.422215ms)
+✔ Reduced motion freezes frames, removes interpolation and omits effects (1.502174ms)
+✔ Loaded sheets activate animation; failed sheets leave the original still (2.49304ms)
+✔ Actual client helper keeps custom-image priority and no save writes (6.600649ms)
+✔ Actual combat markup retains team identity, health, mana and the clickable unit (6.79919ms)
+✔ All gameplay/simulation functions are exactly preserved from the recovered baseline (36.202562ms)
+✔ Animation code installs no network, storage or simulation timers (0.715622ms)
+✔ New stylesheet, catalog, gallery and local asset references are complete (2.613892ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 194.214507

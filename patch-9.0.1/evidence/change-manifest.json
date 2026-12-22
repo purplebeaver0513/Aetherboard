@@ -1,0 +1,211 @@
+{
+  "baseline_archive": "aetherboard_auto_chess_v9_arena.zip",
+  "baseline_sha256": "4e008b2fca046638c2ea1e7b3cf2d44750a9789f842f902efafb21eda78962ac",
+  "package_version": "9.0.1",
+  "save_version": 9,
+  "checks": {
+    "server_byte_identical": true,
+    "rules_byte_identical": true,
+    "css_identical": true,
+    "html_markup_identical": true,
+    "custom_assets_identical": true,
+    "online_config_identical": true
+  },
+  "unchanged": [
+    {
+      "path": ".dockerignore",
+      "baseline": "98ff01f9b230fcc4aff79f0e139336c831f431ac55dd7582a5cb900e5465e005",
+      "patch": "98ff01f9b230fcc4aff79f0e139336c831f431ac55dd7582a5cb900e5465e005"
+    },
+    {
+      "path": ".gitignore",
+      "baseline": "c676d2cdfa259352909182df8f6d1756893682227e9bd2f9a0254e87596ed14e",
+      "patch": "c676d2cdfa259352909182df8f6d1756893682227e9bd2f9a0254e87596ed14e"
+    },
+    {
+      "path": "CHANGELOG_V7.md",
+      "baseline": "5a62fa6a8492a4432626b6c7c075f06f4458f484897031f0ec90a7ef767f84c9",
+      "patch": "5a62fa6a8492a4432626b6c7c075f06f4458f484897031f0ec90a7ef767f84c9"
+    },
+    {
+      "path": "CHANGELOG_V8.md",
+      "baseline": "c8c51ccc0f1a259ae7dd51fb1e08268819add003b4de7e7ac41c023e44c694d0",
+      "patch": "c8c51ccc0f1a259ae7dd51fb1e08268819add003b4de7e7ac41c023e44c694d0"
+    },
+    {
+      "path": "CHANGELOG_V9.md",
+      "baseline": "124508517b37484343bc8a6cced570e90b3c82666fc253276750b5e7bc34c00c",
+      "patch": "124508517b37484343bc8a6cced570e90b3c82666fc253276750b5e7bc34c00c"
+    },
+    {
+      "path": "Dockerfile",
+      "baseline": "fd6c20c65ff5f03b1f6f29cc0a3694a85e44e8645add2499eaecbfd8b1566f05",
+      "patch": "fd6c20c65ff5f03b1f6f29cc0a3694a85e44e8645add2499eaecbfd8b1566f05"
+    },
+    {
+      "path": "GITHUB_UPLOAD_CHECKLIST.md",
+      "baseline": "98d11985f24ebf8b3df16b8dba140944f960560fad63a142f7d02ea932d5cca9",
+      "patch": "98d11985f24ebf8b3df16b8dba140944f960560fad63a142f7d02ea932d5cca9"
+    },
+    {
+      "path": "START_AETHERBOARD.bat",
+      "baseline": "76975cb4fb1088fcd8c19c2c0dd1c70e26ab67c5bb1157b06028e738316278ee",
+      "patch": "76975cb4fb1088fcd8c19c2c0dd1c70e26ab67c5bb1157b06028e738316278ee"
+    },
+    {
+      "path": "TESTING_V9.md",
+      "baseline": "bd0d364372cb832c08dc49a5d2321f7f03e7c2867e7f397653e289130e9193eb",
+      "patch": "bd0d364372cb832c08dc49a5d2321f7f03e7c2867e7f397653e289130e9193eb"
+    },
+    {
+      "path": "docs/automated-tests.txt",
+      "baseline": "86f962cdecbaa1606b749cb32c307b00d4d68b06d7207e213106b5777fa9a45c",
+      "patch": "86f962cdecbaa1606b749cb32c307b00d4d68b06d7207e213106b5777fa9a45c"
+    },
+    {
+      "path": "docs/browser-validation.json",
+      "baseline": "5270647451c9b32dd204943fba001544015f64fd94910b574da569aa0383d365",
+      "patch": "5270647451c9b32dd204943fba001544015f64fd94910b574da569aa0383d365"
+    },
+    {
+      "path": "docs/screenshots/v9-arena-arrival.png",
+      "baseline": "6f055b994a67b6b41bb17c379a9f56e83178e06e6b813134374da349ec90df3c",
+      "patch": "6f055b994a67b6b41bb17c379a9f56e83178e06e6b813134374da349ec90df3c"
+    },
+    {
+      "path": "docs/screenshots/v9-board-desktop.png",
+      "baseline": "112ed7d70a4371af5387f1348f18dd532913a877fd684a5fd5569417b8d5788b",
+      "patch": "112ed7d70a4371af5387f1348f18dd532913a877fd684a5fd5569417b8d5788b"
+    },
+    {
+      "path": "docs/screenshots/v9-board-mobile.png",
+      "baseline": "c080a223b584152e02948b5530c1353ab9c455c9e6343c3d857cce3e61b338c8",
+      "patch": "c080a223b584152e02948b5530c1353ab9c455c9e6343c3d857cce3e61b338c8"
+    },
+    {
+      "path": "docs/screenshots/v9-loadout.png",
+      "baseline": "b2e1aa200dc09957cce2817476383a848c107d51c8741298f689e822c92b0abe",
+      "patch": "b2e1aa200dc09957cce2817476383a848c107d51c8741298f689e822c92b0abe"
+    },
+    {
+      "path": "docs/screenshots/v9-online-battle.png",
+      "baseline": "d3e0eb565e79970e66bc84db64e82f435cb13159e4a65c1b53dbf73376565d3e",
+      "patch": "d3e0eb565e79970e66bc84db64e82f435cb13159e4a65c1b53dbf73376565d3e"
+    },
+    {
+      "path": "public/assets/.gitkeep",
+      "baseline": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "public/rules.js",
+      "baseline": "8540e8f84b04c5d5f4eb3b4ffad9dd769656c70a6d0b0078e363975cfc961ed3",
+      "patch": "8540e8f84b04c5d5f4eb3b4ffad9dd769656c70a6d0b0078e363975cfc961ed3"
+    },
+    {
+      "path": "render.yaml",
+      "baseline": "b484d1eeb5974e6877dffad693a30a60ae29dc83db4d507e7c069aea8f0c6c19",
+      "patch": "b484d1eeb5974e6877dffad693a30a60ae29dc83db4d507e7c069aea8f0c6c19"
+    },
+    {
+      "path": "server.js",
+      "baseline": "88311f1e0ce538ef7c43627da8254d0ff3c108f26e965c53893e65446cb62326",
+      "patch": "88311f1e0ce538ef7c43627da8254d0ff3c108f26e965c53893e65446cb62326"
+    },
+    {
+      "path": "start-aetherboard.sh",
+      "baseline": "7e2f428e3d51a3ec9721b8796416265237fd4e5a6ed288186f10600ac4b9b735",
+      "patch": "7e2f428e3d51a3ec9721b8796416265237fd4e5a6ed288186f10600ac4b9b735"
+    },
+    {
+      "path": "tests/commander-server-test.mjs",
+      "baseline": "a2cb893da37055cc46a1639d1e1b5ff9057fb504451c41d24070a44f1b07d8d5",
+      "patch": "a2cb893da37055cc46a1639d1e1b5ff9057fb504451c41d24070a44f1b07d8d5"
+    },
+    {
+      "path": "tests/rules-test.mjs",
+      "baseline": "cb5e53185dbe5e55d88104b42f86d3781faac6eb9d1dfaae2b921f09d42ca449",
+      "patch": "cb5e53185dbe5e55d88104b42f86d3781faac6eb9d1dfaae2b921f09d42ca449"
+    },
+    {
+      "path": "tests/server-smoke-test.mjs",
+      "baseline": "264bcb296359fc370cb6e3cccbe380548d4aa23aa761aa3fe762aeed2e28f838",
+      "patch": "264bcb296359fc370cb6e3cccbe380548d4aa23aa761aa3fe762aeed2e28f838"
+    }
+  ],
+  "changed": [
+    {
+      "path": "README.md",
+      "baseline": "62e14dac9874e44ff2db771e22624f39ca4dfbd4eb11194d69d5166bbb3d83c3",
+      "patch": "63578ff08add79aa73161dd985ffa5558283f6cb604974bc070c63eb7b4e5612"
+    },
+    {
+      "path": "package-lock.json",
+      "baseline": "bceac52b0a969476838fcd8da72cfe3f9b73da6a786284df5bb0f6ab8b544660",
+      "patch": "6979bc10b10cafbb33e3d08ffa56fb561e3491b2a74116886079b7f61bbf748e"
+    },
+    {
+      "path": "package.json",
+      "baseline": "159ab7cc364d607d20ceb1ff97defe49d8cef1c55e794a8f761f068d7d3cf3c4",
+      "patch": "7e66d5c688bb2debc2c43976905baa2985e45d4a6a079a0cf4428b9ea17914bf"
+    },
+    {
+      "path": "public/index.html",
+      "baseline": "9bfe5e458878418ea7fc9db64c45413dab42723658183a83fb88feb93cf00c80",
+      "patch": "f0501b01e13c3203cf330b6c9a14a1ec0f8c616672f772f08038cb7dc31e54e5"
+    },
+    {
+      "path": "tests/browser-validation.py",
+      "baseline": "f51c467fbfe9d2a74547c0fef1247beb79f096c5e293a941b47cae732344c72a",
+      "patch": "710d9f65d217bee9cfcd4230f54b924213d4d8cd636b4170524de97986383973"
+    }
+  ],
+  "missing": [],
+  "added": [
+    "AUDIT_V9_0_1.md",
+    "CHANGELOG_V9_0_1.md",
+    "CLIENT_FIXES_V9_0_1.patch",
+    "TESTING_V9_0_1.md",
+    "UPGRADE_V9_0_1.md",
+    "docs/patch-9.0.1/evidence/baseline-tests.txt",
+    "docs/patch-9.0.1/evidence/browser-full-log.txt",
+    "docs/patch-9.0.1/evidence/browser-full-validation.json",
+    "docs/patch-9.0.1/evidence/browser-online-recovery-final.json",
+    "docs/patch-9.0.1/evidence/browser-recovery-final.json",
+    "docs/patch-9.0.1/evidence/change-manifest.json",
+    "docs/patch-9.0.1/evidence/clean-startup-health.json",
+    "docs/patch-9.0.1/evidence/clean-startup.txt",
+    "docs/patch-9.0.1/evidence/clean-zip-tests.txt",
+    "docs/patch-9.0.1/evidence/client-patch-check.json",
+    "docs/patch-9.0.1/evidence/diagnose-browser.txt",
+    "docs/patch-9.0.1/evidence/existing-browser-suite-repeat.txt",
+    "docs/patch-9.0.1/evidence/existing-browser-suite.txt",
+    "docs/patch-9.0.1/evidence/final-npm-tests.txt",
+    "docs/patch-9.0.1/evidence/http-contract-tests.txt",
+    "docs/patch-9.0.1/evidence/mobile-known-issue.json",
+    "docs/patch-9.0.1/evidence/new-regression-tests-before.txt",
+    "docs/patch-9.0.1/evidence/regression-before-complete.txt",
+    "docs/patch-9.0.1/evidence/reproduced-after.json",
+    "docs/patch-9.0.1/evidence/reproduced-before.json",
+    "docs/patch-9.0.1/evidence/socket-contract-before.txt",
+    "docs/patch-9.0.1/evidence/socket-reconnect-after.json",
+    "docs/patch-9.0.1/evidence/socket-reconnect-before.json",
+    "docs/patch-9.0.1/evidence/stage1-draft.txt",
+    "docs/patch-9.0.1/evidence/stage2-shop.txt",
+    "docs/patch-9.0.1/evidence/stage3-client-all.txt",
+    "docs/patch-9.0.1/evidence/stage4-client-all.txt",
+    "docs/patch-9.0.1/evidence/syntax.json",
+    "docs/patch-9.0.1/screenshots/mobile-baseline.png",
+    "docs/patch-9.0.1/screenshots/mobile-patched.png",
+    "docs/patch-9.0.1/screenshots/v9-board-desktop.png",
+    "docs/patch-9.0.1/screenshots/v9-online-battle.png",
+    "tests/browser-online-recovery.py",
+    "tests/browser-recovery-test.py",
+    "tests/client-compat-test.mjs",
+    "tests/fixtures/v9-save.json",
+    "tests/helpers/client-harness.mjs",
+    "tests/http-contract-test.mjs"
+  ],
+  "baseline_unmodified_after_all_tests": true,
+  "clean_archive_test_passed": true
+}

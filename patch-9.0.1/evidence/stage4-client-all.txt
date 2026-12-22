@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: expedition: each unfinished draft pick survives save/reload
+ok 1 - expedition: each unfinished draft pick survives save/reload
+  ---
+  duration_ms: 22.32447
+  type: 'test'
+  ...
+# Subtest: endless: each unfinished draft pick survives save/reload
+ok 2 - endless: each unfinished draft pick survives save/reload
+  ---
+  duration_ms: 15.109151
+  type: 'test'
+  ...
+# Subtest: hardcore: each unfinished draft pick survives save/reload
+ok 3 - hardcore: each unfinished draft pick survives save/reload
+  ---
+  duration_ms: 14.974849
+  type: 'test'
+  ...
+# Subtest: local Duel: both private starter drafts persist independently
+ok 4 - local Duel: both private starter drafts persist independently
+  ---
+  duration_ms: 26.720843
+  type: 'test'
+  ...
+# Subtest: local Hardcore Duel: both private starter drafts persist independently
+ok 5 - local Hardcore Duel: both private starter drafts persist independently
+  ---
+  duration_ms: 28.046049
+  type: 'test'
+  ...
+# Subtest: online draft continues using its existing private snapshot envelope
+ok 6 - online draft continues using its existing private snapshot envelope
+  ---
+  duration_ms: 5.937304
+  type: 'test'
+  ...
+# Subtest: expedition: a sold-out unlocked shop stays sold out on init
+ok 7 - expedition: a sold-out unlocked shop stays sold out on init
+  ---
+  duration_ms: 8.186172
+  type: 'test'
+  ...
+# Subtest: expedition: a sold-out locked shop stays sold out on init
+ok 8 - expedition: a sold-out locked shop stays sold out on init
+  ---
+  duration_ms: 7.76675
+  type: 'test'
+  ...
+# Subtest: hardcore: a sold-out unlocked shop stays sold out on init
+ok 9 - hardcore: a sold-out unlocked shop stays sold out on init
+  ---
+  duration_ms: 9.448453
+  type: 'test'
+  ...
+# Subtest: hardcore: a sold-out locked shop stays sold out on init
+ok 10 - hardcore: a sold-out locked shop stays sold out on init
+  ---
+  duration_ms: 10.869024
+  type: 'test'
+  ...
+# Subtest: endless: a sold-out unlocked shop stays sold out on init
+ok 11 - endless: a sold-out unlocked shop stays sold out on init
+  ---
+  duration_ms: 7.564446
+  type: 'test'
+  ...
+# Subtest: endless: a sold-out locked shop stays sold out on init
+ok 12 - endless: a sold-out locked shop stays sold out on init
+  ---
+  duration_ms: 7.208279
+  type: 'test'
+  ...
+# Subtest: new installation still initializes its opening shop
+ok 13 - new installation still initializes its opening shop
+  ---
+  duration_ms: 5.07206
+  type: 'test'
+  ...
+# Subtest: a partially purchased saved shop is unchanged
+ok 14 - a partially purchased saved shop is unchanged
+  ---
+  duration_ms: 7.236691
+  type: 'test'
+  ...
+# Subtest: item: planning reconnect retains an unclaimed reward
+ok 15 - item: planning reconnect retains an unclaimed reward
+  ---
+  duration_ms: 5.004248
+  type: 'test'
+  ...
+# Subtest: item: settlement consumes exactly one pending reward and persists it
+ok 16 - item: settlement consumes exactly one pending reward and persists it
+  ---
+  duration_ms: 8.175165
+  type: 'test'
+  ...
+# Subtest: blessing: planning reconnect retains an unclaimed reward
+ok 17 - blessing: planning reconnect retains an unclaimed reward
+  ---
+  duration_ms: 6.101401
+  type: 'test'
+  ...
+# Subtest: blessing: settlement consumes exactly one pending reward and persists it
+ok 18 - blessing: settlement consumes exactly one pending reward and persists it
+  ---
+  duration_ms: 8.540065
+  type: 'test'
+  ...
+# Subtest: market: planning reconnect retains an unclaimed reward
+ok 19 - market: planning reconnect retains an unclaimed reward
+  ---
+  duration_ms: 4.907382
+  type: 'test'
+  ...
+# Subtest: market: settlement consumes exactly one pending reward and persists it
+ok 20 - market: settlement consumes exactly one pending reward and persists it
+  ---
+  duration_ms: 7.987102
+  type: 'test'
+  ...
+# Subtest: reward sequence retains Black Market, Blessing, item order across reconnects
+ok 21 - reward sequence retains Black Market, Blessing, item order across reconnects
+  ---
+  duration_ms: 6.023104
+  type: 'test'
+  ...
+# Subtest: V9 save fixture round-trips without changing roster, economy, maps or exhausted charges
+ok 22 - V9 save fixture round-trips without changing roster, economy, maps or exhausted charges
+  ---
+  duration_ms: 10.07686
+  type: 'test'
+  ...
+# Subtest: save/profile/session namespace and snapshot fields retain the V9 contract
+ok 23 - save/profile/session namespace and snapshot fields retain the V9 contract
+  ---
+  duration_ms: 5.904605
+  type: 'test'
+  ...
+# Subtest: malformed storage fails safely without erasing it; old V7/V8 saves remain untouched
+ok 24 - malformed storage fails safely without erasing it; old V7/V8 saves remain untouched
+  ---
+  duration_ms: 4.194779
+  type: 'test'
+  ...
+# Subtest: replacement socket reclaims its cached room seat
+ok 25 - replacement socket reclaims its cached room seat
+  ---
+  duration_ms: 4.689585
+  type: 'test'
+  ...
+# Subtest: replacement socket does not resume when starting a new queue
+ok 26 - replacement socket does not resume when starting a new queue
+  ---
+  duration_ms: 5.817793
+  type: 'test'
+  ...
+# Subtest: new socket without saved credentials connects without fabricating a resume
+ok 27 - new socket without saved credentials connects without fabricating a resume
+  ---
+  duration_ms: 3.850852
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 319.036508

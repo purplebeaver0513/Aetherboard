@@ -1,0 +1,52 @@
+{
+  "baseline": "Skills & awakenings C",
+  "current": "Balance D",
+  "castScenarios": [
+    "duel",
+    "rescue",
+    "skirmish",
+    "spread8",
+    "cluster8",
+    "execute"
+  ],
+  "stars": [
+    1,
+    2,
+    3
+  ],
+  "castsPerRevision": 2016,
+  "ultimateCastsPerRevision": 672,
+  "pairs": 56,
+  "beforeAggregateRatioRange": [
+    0.21855525901511924,
+    3.2129944788851974
+  ],
+  "afterAggregateRatioRange": [
+    0.8087330478627623,
+    1.1458296725893267
+  ],
+  "beforeOutsideReviewBand": 34,
+  "afterOutsideReviewBand": 0,
+  "reviewBand": [
+    0.75,
+    1.25
+  ],
+  "limitation": "Diagnostic cast-value estimate, not measured win rate or a guarantee that every scenario is equal.",
+  "paired-battles-before.json": {
+    "battles": 896,
+    "completed": 896,
+    "finiteResults": 896,
+    "timeLimitResolutions": 105,
+    "observedCasts": 1226,
+    "observedSpiritNeverCast": 94
+  },
+  "paired-battles.json": {
+    "battles": 896,
+    "completed": 896,
+    "finiteResults": 896,
+    "timeLimitResolutions": 110,
+    "observedCasts": 1239,
+    "observedSpiritNeverCast": 94
+  },
+  "unchangedPrimaryBattleComparisons": 448
+}

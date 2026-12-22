@@ -1,0 +1,5 @@
+
+> aetherboard-auto-chess-v9-arena@9.0.1 start
+> node server.js
+
+Aetherboard Online listening on http://127.0.0.1:18191

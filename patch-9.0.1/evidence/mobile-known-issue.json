@@ -1,0 +1,70 @@
+{
+  "baseline": {
+    "viewport": 390,
+    "documentWidth": 390,
+    "arena": {
+      "x": 8,
+      "width": 374,
+      "right": 382
+    },
+    "board": {
+      "x": 17,
+      "width": 468.265625,
+      "right": 485.265625
+    },
+    "brand": {
+      "x": 23,
+      "width": 0,
+      "right": 23
+    },
+    "title": {
+      "x": 54.109375,
+      "width": 0,
+      "right": 54.109375
+    },
+    "actions": {
+      "x": 36,
+      "width": 331,
+      "right": 367
+    },
+    "battleButton": {
+      "x": 278.390625,
+      "width": 132.703125,
+      "right": 411.09375
+    }
+  },
+  "patched": {
+    "viewport": 390,
+    "documentWidth": 390,
+    "arena": {
+      "x": 8,
+      "width": 374,
+      "right": 382
+    },
+    "board": {
+      "x": 17,
+      "width": 468.265625,
+      "right": 485.265625
+    },
+    "brand": {
+      "x": 23,
+      "width": 0,
+      "right": 23
+    },
+    "title": {
+      "x": 54.109375,
+      "width": 0,
+      "right": 54.109375
+    },
+    "actions": {
+      "x": 36,
+      "width": 331,
+      "right": 367
+    },
+    "battleButton": {
+      "x": 278.390625,
+      "width": 132.703125,
+      "right": 411.09375
+    }
+  }
+}

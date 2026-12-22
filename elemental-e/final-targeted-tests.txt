@@ -1,0 +1,26 @@
+✔ Every roster ID has a 6-state, 6-frame RGBA animation sheet (15.26068ms)
+✔ All inventory, elements, roles, commands and maps retain matching art (50.285342ms)
+✔ Clock-driven actions do not restart at frame zero each board paint (7.613799ms)
+✔ Movement interpolation is visual; snapshots and battle data stay unchanged (1.532619ms)
+✔ Defeat frames expire without keeping a dead unit interactive (13.519555ms)
+✔ Reduced motion freezes frames, removes interpolation and omits effects (6.837408ms)
+✔ Loaded sheets activate animation; failed sheets leave the original still (12.890976ms)
+✔ Actual client helper keeps custom-image priority and no save writes (65.772749ms)
+✔ Actual combat markup retains team identity, health, mana and the clickable unit (56.432223ms)
+✔ Protected client functions match the baseline or documented polish and skill changes (169.850939ms)
+✔ Animation code installs no network, storage or simulation timers (0.65692ms)
+✔ New stylesheet, catalog, gallery and local asset references are complete (3.508419ms)
+✔ Opening tide counts deployed Water, scales from 3 through 8 and launches only once (191.102858ms)
+✔ Real combat applies tide after 900ms, respects armor/shields, and never repeats (19.354297ms)
+✔ Both teams launch; source deaths cannot cancel a committed tide; new battle resets it (19.31758ms)
+✔ Seeded online rebuild/catchup produces the same Water combat state (91.299846ms)
+✔ All eight elements have distinct attack geometry and waves scale/direction correctly (17.668904ms)
+✔ Basic effects use no simulation RNG and preserve skill/ultimate budgets (21.010779ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 603.71457

@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: /health keeps its JSON contract and no-store response
+ok 1 - /health keeps its JSON contract and no-store response
+  ---
+  duration_ms: 95.035468
+  type: 'test'
+  ...
+# Subtest: / serves the shipped file, not stale content or a replacement entrypoint
+ok 2 - / serves the shipped file, not stale content or a replacement entrypoint
+  ---
+  duration_ms: 11.135573
+  type: 'test'
+  ...
+# Subtest: /index.html serves the shipped file, not stale content or a replacement entrypoint
+ok 3 - /index.html serves the shipped file, not stale content or a replacement entrypoint
+  ---
+  duration_ms: 7.119922
+  type: 'test'
+  ...
+# Subtest: /rules.js serves the shipped file, not stale content or a replacement entrypoint
+ok 4 - /rules.js serves the shipped file, not stale content or a replacement entrypoint
+  ---
+  duration_ms: 2.05046
+  type: 'test'
+  ...
+# Subtest: invite query keeps the same game entrypoint
+ok 5 - invite query keeps the same game entrypoint
+  ---
+  duration_ms: 4.233018
+  type: 'test'
+  ...
+# Subtest: /server.js is not exposed as a public file
+ok 6 - /server.js is not exposed as a public file
+  ---
+  duration_ms: 1.013477
+  type: 'test'
+  ...
+# Subtest: /package.json is not exposed as a public file
+ok 7 - /package.json is not exposed as a public file
+  ---
+  duration_ms: 1.481753
+  type: 'test'
+  ...
+# Subtest: /missing-file.js is not exposed as a public file
+ok 8 - /missing-file.js is not exposed as a public file
+  ---
+  duration_ms: 1.241661
+  type: 'test'
+  ...
+# Subtest: malformed encoded path is rejected without crashing the server
+ok 9 - malformed encoded path is rejected without crashing the server
+  ---
+  duration_ms: 1.537276
+  type: 'test'
+  ...
+# Subtest: encoded directory traversal cannot read a repository file
+ok 10 - encoded directory traversal cannot read a repository file
+  ---
+  duration_ms: 1.22147
+  type: 'test'
+  ...
+# Subtest: /socket keeps the existing WebSocket greeting
+ok 11 - /socket keeps the existing WebSocket greeting
+  ---
+  duration_ms: 3.379752
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 197.210805

@@ -1,0 +1,27 @@
+{
+  "before": {
+    "code": "H456HK",
+    "id": "7c043678-299a-49b3-9eff-9723cb76069e",
+    "modal": "Round 3 reward",
+    "pending": 0
+  },
+  "after": {
+    "connected": true,
+    "code": "H456HK",
+    "id": "7c043678-299a-49b3-9eff-9723cb76069e",
+    "modal": "Connection interrupted",
+    "pending": 0,
+    "phase": "planning"
+  },
+  "peerSeats": [
+    {
+      "id": "7c043678-299a-49b3-9eff-9723cb76069e",
+      "connected": false
+    },
+    {
+      "id": "0bdc97e4-55a6-4ea3-9df5-951103fa20ba",
+      "connected": true
+    }
+  ],
+  "pageErrors": []
+}

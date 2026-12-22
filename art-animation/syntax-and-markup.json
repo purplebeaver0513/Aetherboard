@@ -1,0 +1,10 @@
+{
+  "index.html": {
+    "unique_ids": 78,
+    "inline_js_syntax": "pass"
+  },
+  "art-gallery.html": {
+    "unique_ids": 11,
+    "inline_js_syntax": "pass"
+  }
+}

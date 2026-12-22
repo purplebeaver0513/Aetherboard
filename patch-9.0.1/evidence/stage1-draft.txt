@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: expedition: each unfinished draft pick survives save/reload
+ok 1 - expedition: each unfinished draft pick survives save/reload
+  ---
+  duration_ms: 22.301357
+  type: 'test'
+  ...
+# Subtest: endless: each unfinished draft pick survives save/reload
+ok 2 - endless: each unfinished draft pick survives save/reload
+  ---
+  duration_ms: 14.545669
+  type: 'test'
+  ...
+# Subtest: hardcore: each unfinished draft pick survives save/reload
+ok 3 - hardcore: each unfinished draft pick survives save/reload
+  ---
+  duration_ms: 14.697753
+  type: 'test'
+  ...
+# Subtest: local Duel: both private starter drafts persist independently
+ok 4 - local Duel: both private starter drafts persist independently
+  ---
+  duration_ms: 27.555985
+  type: 'test'
+  ...
+# Subtest: local Hardcore Duel: both private starter drafts persist independently
+ok 5 - local Hardcore Duel: both private starter drafts persist independently
+  ---
+  duration_ms: 27.667062
+  type: 'test'
+  ...
+# Subtest: online draft continues using its existing private snapshot envelope
+ok 6 - online draft continues using its existing private snapshot envelope
+  ---
+  duration_ms: 5.488271
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 172.747041

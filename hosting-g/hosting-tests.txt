@@ -1,0 +1,19 @@
+✔ Build delivers the complete game under a GitHub repository subpath with invite queries (408.806748ms)
+✔ Every deployed asset has unchanged bytes and stays inside the repository prefix (880.605704ms)
+✔ Pages artifact omits server/source tools and disables same-origin WebSocket guessing (5.737571ms)
+✔ HTTP server addresses normalize to secure WebSocket paths; unsafe configurations fail clearly (0.88611ms)
+✔ Node hosting retains same-origin endpoints; unconfigured GitHub/custom static sites stay offline (0.443913ms)
+✔ Unconfigured static client reports the missing host without touching saves or starting a socket (44.656587ms)
+✔ Actual client connects from a separate Pages-style origin and receives the Node greeting (77.585991ms)
+✔ Invite URLs preserve the project folder and select the same configured backend (8.453337ms)
+✔ A configured build embeds the backend without changing source and validates before writing (288.331369ms)
+✔ Node health and public hosting files are served by the existing production server (12.124324ms)
+✔ The included live-host checker verifies static assets, health and a real WebSocket greeting (23.944359ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1938.031483

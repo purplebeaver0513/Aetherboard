@@ -1,0 +1,48 @@
+{
+  "transport": "real local WebSockets; seeded reward entitlement; source-loaded DOM and in-memory storage",
+  "results": [
+    {
+      "reward": "pendingBlackMarketRewards",
+      "sameSeat": true,
+      "peerConfirmsConnected": true,
+      "pendingBeforeSelection": 1,
+      "afterSelection": {
+        "pending": 0,
+        "saved": 0,
+        "hp": 40,
+        "items": 0,
+        "blessings": 0,
+        "passes": 1
+      }
+    },
+    {
+      "reward": "pendingBlessingRewards",
+      "sameSeat": true,
+      "peerConfirmsConnected": true,
+      "pendingBeforeSelection": 1,
+      "afterSelection": {
+        "pending": 0,
+        "saved": 0,
+        "hp": 40,
+        "items": 0,
+        "blessings": 1,
+        "passes": 1
+      }
+    },
+    {
+      "reward": "pendingItemRewards",
+      "sameSeat": true,
+      "peerConfirmsConnected": true,
+      "pendingBeforeSelection": 1,
+      "afterSelection": {
+        "pending": 0,
+        "saved": 0,
+        "hp": 40,
+        "items": 1,
+        "blessings": 1,
+        "passes": 1
+      }
+    }
+  ],
+  "pageErrors": []
+}
